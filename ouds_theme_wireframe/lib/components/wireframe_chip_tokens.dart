@@ -145,11 +145,6 @@ class WireframeChipTokens extends OudsChipTokens {
   Color get colorBorderUnselectedPressed =>
       providersTokens.colorScheme.actionPressed;
 
-  /// Has for value token colorScheme.borderOnBrandPrimary (= light: "#FFFFFFFF" / dark: "#08090DFF")
-  @override
-  Color get colorContentSelectedBorderAsset =>
-      providersTokens.colorScheme.borderOnBrandPrimary;
-
   /// Has for value token colorScheme.contentOnActionDisabled (= light: "#FFFFFFFF" / dark: "#08090DFF")
   @override
   Color get colorContentSelectedDisabled =>
@@ -179,11 +174,6 @@ class WireframeChipTokens extends OudsChipTokens {
   @override
   Color get colorContentSelectedTickEnabled =>
       providersTokens.colorScheme.contentOnActionSelected;
-
-  /// Has for value token colorScheme.borderMuted (= light: "#05052E1F" / dark: "#EFF5FF1F")
-  @override
-  Color get colorContentUnselectedBorderAsset =>
-      providersTokens.colorScheme.borderMuted;
 
   /// Has for value token colorScheme.actionDisabled (= light: "#05052E33" / dark: "#EFF5FF33")
   @override

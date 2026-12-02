@@ -146,11 +146,6 @@ class OrangeChipTokens extends OudsChipTokens {
   Color get colorBorderUnselectedPressed =>
       providersTokens.colorScheme.actionPressed;
 
-  /// Has for value token colorScheme.borderMuted (= light: "#0000001F" / dark: "#FFFFFF1F")
-  @override
-  Color get colorContentSelectedBorderAsset =>
-      providersTokens.colorScheme.borderMuted;
-
   /// Has for value token colorScheme.actionDisabled (= light: "#00000033" / dark: "#FFFFFF33")
   @override
   Color get colorContentSelectedDisabled =>
@@ -180,11 +175,6 @@ class OrangeChipTokens extends OudsChipTokens {
   @override
   Color get colorContentSelectedTickEnabled =>
       providersTokens.colorScheme.actionSelected;
-
-  /// Has for value token colorScheme.borderMuted (= light: "#0000001F" / dark: "#FFFFFF1F")
-  @override
-  Color get colorContentUnselectedBorderAsset =>
-      providersTokens.colorScheme.borderMuted;
 
   /// Has for value token colorScheme.actionDisabled (= light: "#00000033" / dark: "#FFFFFF33")
   @override

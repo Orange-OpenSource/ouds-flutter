@@ -42,14 +42,12 @@ abstract class OudsChipTokens {
   late Color colorBorderUnselectedFocus;
   late Color colorBorderUnselectedHover;
   late Color colorBorderUnselectedPressed;
-  late Color colorContentSelectedBorderAsset;
   late Color colorContentSelectedDisabled;
   late Color colorContentSelectedEnabled;
   late Color colorContentSelectedFocus;
   late Color colorContentSelectedHover;
   late Color colorContentSelectedPressed;
   late Color colorContentSelectedTickEnabled;
-  late Color colorContentUnselectedBorderAsset;
   late Color colorContentUnselectedDisabled;
   late Color colorContentUnselectedEnabled;
   late Color colorContentUnselectedFocus;

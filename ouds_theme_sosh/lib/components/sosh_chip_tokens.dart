@@ -145,11 +145,6 @@ class SoshChipTokens extends OudsChipTokens {
   Color get colorBorderUnselectedPressed =>
       providersTokens.colorScheme.actionPressed;
 
-  /// Has for value token colorScheme.borderOnBrandPrimary (= light: "#FFFFFFFF" / dark: "#001524FF")
-  @override
-  Color get colorContentSelectedBorderAsset =>
-      providersTokens.colorScheme.borderOnBrandPrimary;
-
   /// Has for value token colorScheme.contentOnActionDisabled (= light: "#FFFFFFFF" / dark: "#001524FF")
   @override
   Color get colorContentSelectedDisabled =>
@@ -179,11 +174,6 @@ class SoshChipTokens extends OudsChipTokens {
   @override
   Color get colorContentSelectedTickEnabled =>
       providersTokens.colorScheme.contentOnActionSelected;
-
-  /// Has for value token colorScheme.borderMuted (= light: "#000F191F" / dark: "#EDF6FC1F")
-  @override
-  Color get colorContentUnselectedBorderAsset =>
-      providersTokens.colorScheme.borderMuted;
 
   /// Has for value token colorScheme.actionDisabled (= light: "#000F1933" / dark: "#EDF6FC33")
   @override
