@@ -158,8 +158,8 @@ class OudsBadge extends StatefulWidget {
     this.enabled = true,
     this.semanticsLabel,
     this.status = const Negative(),
-    this._withIcon = true,
-  }) : label = null;
+  }) : label = null,
+        _withIcon = true;
 
   const OudsBadge.standard({
     super.key,

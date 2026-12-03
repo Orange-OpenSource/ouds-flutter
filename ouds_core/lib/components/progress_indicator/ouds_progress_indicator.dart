@@ -128,9 +128,9 @@ class OudsCircularProgressIndicator extends OudsProgressIndicator {
     super.track = true,
     super.semanticsLabel,
     this.helperText,
-  }) : _color = null;
+  }) : color = null;
 
-  /// Creates an [OudsCircularProgressIndicator] with an explicit [_color], bypassing the
+  /// Creates an [OudsCircularProgressIndicator] with an explicit [color], bypassing the
   /// [status]-based color resolution.
   ///
   /// This constructor is **internal** and reserved for other OUDS components (e.g. [OudsButton])
@@ -148,13 +148,13 @@ class OudsCircularProgressIndicator extends OudsProgressIndicator {
     super.gapSize = OudsProgressIndicatorGapSize.defaultSize,
     super.track = true,
     super.semanticsLabel,
-    this._color,
+    this.color,
   }) : helperText = null;
 
   /// Explicit color override used instead of resolving [OudsProgressIndicator.status].
   ///
   /// `null` when created via the public constructor, in which case [status] is used.
-  final Color? _color;
+  final Color? color;
 
   /// Optional helper text displayed below the indicator, combining the
   /// progress percentage and/or a label. Always centered — see
@@ -181,7 +181,7 @@ class _OudsCircularProgressIndicatorState
       widget.value,
     );
     final indicatorColor =
-        widget._color ?? statusModifier.getStatusColor(widget.status);
+        widget.color ?? statusModifier.getStatusColor(widget.status);
     final backgroundColor = styleModifier.getTrackColor(widget.track);
     final gapSize = styleModifier.computeGapSize(widget.gapSize);
     final strokeCap = styleModifier.getStrokeCap(widget.gapSize);
