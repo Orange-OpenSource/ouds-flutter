@@ -107,7 +107,7 @@ List<AnnotatedTextSegment> annotatedTextSegmentsFor(
       return const [
         AnnotatedTextSegment('import ', 'contentStatusPositive'),
         AnnotatedTextSegment(
-          "'package:flutter/material.dart'",
+          "'package:material_ui/material_ui.dart'",
           'contentStatusPositive',
         ),
         AnnotatedTextSegment(';\n\n'),

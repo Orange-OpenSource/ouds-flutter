@@ -958,10 +958,6 @@ class _OudsListItemState extends State<OudsListItem> {
             size: size.assetSize,
             format: format,
             rounded: rounded,
-            semanticsLabel: semanticsLabel,
-            backgroundColor: OudsTheme.of(context)
-                .colorScheme(context)
-                .surfaceBrandPrimary,
           ),
           size,
           format,

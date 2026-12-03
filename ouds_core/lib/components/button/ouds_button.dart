@@ -1274,7 +1274,6 @@ class OudsNavigationButton extends StatelessWidget {
       loader: loader,
       isLoading: isLoading,
       semanticsLabel: semanticsLabel,
-      size: size,
       skeleton: skeleton,
     );
   }

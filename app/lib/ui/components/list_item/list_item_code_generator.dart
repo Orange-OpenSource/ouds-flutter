@@ -9,6 +9,7 @@
 // Software description: Flutter library of reusable graphical components
 
 import 'package:material_ui/material_ui.dart';
+import 'package:ouds_flutter_demo/ui/components/badge/badge_enum.dart';
 import 'package:ouds_flutter_demo/ui/components/list_item/list_item_customization.dart';
 import 'package:ouds_flutter_demo/ui/components/list_item/list_item_enum.dart';
 import 'package:ouds_flutter_demo/ui/components/tag/tag_enum.dart';
