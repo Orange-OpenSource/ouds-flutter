@@ -20,101 +20,337 @@ import 'package:ouds_theme_wireframe/raw/wireframe_color_raw_tokens.dart';
 
 class WireframeMaterialColorTokens extends OudsMaterialColorTokens {
   const WireframeMaterialColorTokens({
+    /// Has for value token WireframeColorRawTokens.colorFunctionalGrayDark880 (= "#101319FF")
     super.backgroundDark = WireframeColorRawTokens.colorFunctionalGrayDark880,
+
+    /// Has for value token ColorRawTokens.colorFunctionalWhite (= "#FFFFFFFF")
     super.backgroundLight = ColorRawTokens.colorFunctionalWhite,
+
+    /// This token has a forbidden color value (#FF000000 in tokenator) and **must not be used**.
     super.errorContainerDark = const Color(0x00ff0000),
+
+    /// Has for value token ColorRawTokens.colorFunctionalScarlet100 (= "#FFE5E6FF")
     super.errorContainerLight = ColorRawTokens.colorFunctionalScarlet100,
+
+    /// Has for value token ColorRawTokens.colorFunctionalScarlet300 (= "#FF8081FF")
     super.errorDark = ColorRawTokens.colorFunctionalScarlet300,
+
+    /// Has for value token ColorRawTokens.colorFunctionalScarlet600 (= "#DB0002FF")
     super.errorLight = ColorRawTokens.colorFunctionalScarlet600,
-    super.inverseOnSurfaceDark = WireframeColorRawTokens.colorFunctionalGrayDark960,
+
+    /// Has for value token WireframeColorRawTokens.colorFunctionalGrayDark960 (= "#08090DFF")
+    super.inverseOnSurfaceDark =
+        WireframeColorRawTokens.colorFunctionalGrayDark960,
+
+    /// Has for value token ColorRawTokens.colorFunctionalWhite (= "#FFFFFFFF")
     super.inverseOnSurfaceLight = ColorRawTokens.colorFunctionalWhite,
-    super.inversePrimaryDark = WireframeColorRawTokens.colorFunctionalGrayDark960,
+
+    /// Has for value token WireframeColorRawTokens.colorFunctionalGrayDark960 (= "#08090DFF")
+    super.inversePrimaryDark =
+        WireframeColorRawTokens.colorFunctionalGrayDark960,
+
+    /// Has for value token ColorRawTokens.colorFunctionalWhite (= "#FFFFFFFF")
     super.inversePrimaryLight = ColorRawTokens.colorFunctionalWhite,
-    super.inverseSurfaceDark = WireframeColorRawTokens.colorFunctionalGrayLight160,
-    super.inverseSurfaceLight = WireframeColorRawTokens.colorFunctionalGrayDark720,
-    super.onBackgroundDark = WireframeColorRawTokens.colorFunctionalGrayLight160,
-    super.onBackgroundLight = WireframeColorRawTokens.colorFunctionalGrayDark960,
-    super.onErrorContainerDark = WireframeColorRawTokens.colorFunctionalGrayLight160,
-    super.onErrorContainerLight = WireframeColorRawTokens.colorFunctionalGrayDark960,
+
+    /// Has for value token WireframeColorRawTokens.colorFunctionalGrayLight160 (= "#E9ECF1FF")
+    super.inverseSurfaceDark =
+        WireframeColorRawTokens.colorFunctionalGrayLight160,
+
+    /// Has for value token WireframeColorRawTokens.colorFunctionalGrayDark720 (= "#1F2632FF")
+    super.inverseSurfaceLight =
+        WireframeColorRawTokens.colorFunctionalGrayDark720,
+
+    /// Has for value token WireframeColorRawTokens.colorFunctionalGrayLight160 (= "#E9ECF1FF")
+    super.onBackgroundDark =
+        WireframeColorRawTokens.colorFunctionalGrayLight160,
+
+    /// Has for value token WireframeColorRawTokens.colorFunctionalGrayDark960 (= "#08090DFF")
+    super.onBackgroundLight =
+        WireframeColorRawTokens.colorFunctionalGrayDark960,
+
+    /// Has for value token WireframeColorRawTokens.colorFunctionalGrayLight160 (= "#E9ECF1FF")
+    super.onErrorContainerDark =
+        WireframeColorRawTokens.colorFunctionalGrayLight160,
+
+    /// Has for value token WireframeColorRawTokens.colorFunctionalGrayDark960 (= "#08090DFF")
+    super.onErrorContainerLight =
+        WireframeColorRawTokens.colorFunctionalGrayDark960,
+
+    /// Has for value token WireframeColorRawTokens.colorFunctionalGrayDark960 (= "#08090DFF")
     super.onErrorDark = WireframeColorRawTokens.colorFunctionalGrayDark960,
+
+    /// Has for value token ColorRawTokens.colorFunctionalWhite (= "#FFFFFFFF")
     super.onErrorLight = ColorRawTokens.colorFunctionalWhite,
-    super.onPrimaryContainerDark = WireframeColorRawTokens.colorFunctionalGrayDark960,
+
+    /// Has for value token WireframeColorRawTokens.colorFunctionalGrayDark960 (= "#08090DFF")
+    super.onPrimaryContainerDark =
+        WireframeColorRawTokens.colorFunctionalGrayDark960,
+
+    /// Has for value token ColorRawTokens.colorFunctionalWhite (= "#FFFFFFFF")
     super.onPrimaryContainerLight = ColorRawTokens.colorFunctionalWhite,
+
+    /// Has for value token WireframeColorRawTokens.colorFunctionalGrayDark960 (= "#08090DFF")
     super.onPrimaryDark = WireframeColorRawTokens.colorFunctionalGrayDark960,
+
+    /// Has for value token ColorRawTokens.colorFunctionalWhite (= "#FFFFFFFF")
     super.onPrimaryFixedDark = ColorRawTokens.colorFunctionalWhite,
+
+    /// Has for value token ColorRawTokens.colorFunctionalWhite (= "#FFFFFFFF")
     super.onPrimaryFixedLight = ColorRawTokens.colorFunctionalWhite,
-    super.onPrimaryFixedVariantDark = WireframeColorRawTokens.colorOpacityWhite640,
-    super.onPrimaryFixedVariantLight = WireframeColorRawTokens.colorOpacityWhite640,
+
+    /// Has for value token WireframeColorRawTokens.colorOpacityWhite640 (= "#EFF5FFA3")
+    super.onPrimaryFixedVariantDark =
+        WireframeColorRawTokens.colorOpacityWhite640,
+
+    /// Has for value token WireframeColorRawTokens.colorOpacityWhite640 (= "#EFF5FFA3")
+    super.onPrimaryFixedVariantLight =
+        WireframeColorRawTokens.colorOpacityWhite640,
+
+    /// Has for value token WireframeColorRawTokens.colorFunctionalGrayLight160 (= "#E9ECF1FF")
     super.onPrimaryLight = WireframeColorRawTokens.colorFunctionalGrayLight160,
-    super.onSecondaryContainerDark = WireframeColorRawTokens.colorFunctionalGrayLight160,
-    super.onSecondaryContainerLight = WireframeColorRawTokens.colorFunctionalGrayDark960,
+
+    /// Has for value token WireframeColorRawTokens.colorFunctionalGrayLight160 (= "#E9ECF1FF")
+    super.onSecondaryContainerDark =
+        WireframeColorRawTokens.colorFunctionalGrayLight160,
+
+    /// Has for value token WireframeColorRawTokens.colorFunctionalGrayDark960 (= "#08090DFF")
+    super.onSecondaryContainerLight =
+        WireframeColorRawTokens.colorFunctionalGrayDark960,
+
+    /// Has for value token WireframeColorRawTokens.colorFunctionalGrayDark960 (= "#08090DFF")
     super.onSecondaryDark = WireframeColorRawTokens.colorFunctionalGrayDark960,
+
+    /// Has for value token ColorRawTokens.colorFunctionalWhite (= "#FFFFFFFF")
     super.onSecondaryFixedDark = ColorRawTokens.colorFunctionalWhite,
+
+    /// Has for value token ColorRawTokens.colorFunctionalWhite (= "#FFFFFFFF")
     super.onSecondaryFixedLight = ColorRawTokens.colorFunctionalWhite,
-    super.onSecondaryFixedVariantDark = WireframeColorRawTokens.colorOpacityWhite640,
-    super.onSecondaryFixedVariantLight = WireframeColorRawTokens.colorOpacityWhite640,
-    super.onSecondaryLight = WireframeColorRawTokens.colorFunctionalGrayLight160,
+
+    /// Has for value token WireframeColorRawTokens.colorOpacityWhite640 (= "#EFF5FFA3")
+    super.onSecondaryFixedVariantDark =
+        WireframeColorRawTokens.colorOpacityWhite640,
+
+    /// Has for value token WireframeColorRawTokens.colorOpacityWhite640 (= "#EFF5FFA3")
+    super.onSecondaryFixedVariantLight =
+        WireframeColorRawTokens.colorOpacityWhite640,
+
+    /// Has for value token WireframeColorRawTokens.colorFunctionalGrayLight160 (= "#E9ECF1FF")
+    super.onSecondaryLight =
+        WireframeColorRawTokens.colorFunctionalGrayLight160,
+
+    /// Has for value token WireframeColorRawTokens.colorFunctionalGrayLight160 (= "#E9ECF1FF")
     super.onSurfaceDark = WireframeColorRawTokens.colorFunctionalGrayLight160,
+
+    /// Has for value token WireframeColorRawTokens.colorFunctionalGrayDark960 (= "#08090DFF")
     super.onSurfaceLight = WireframeColorRawTokens.colorFunctionalGrayDark960,
+
+    /// Has for value token WireframeColorRawTokens.colorOpacityWhite640 (= "#EFF5FFA3")
     super.onSurfaceVariantDark = WireframeColorRawTokens.colorOpacityWhite640,
+
+    /// Has for value token WireframeColorRawTokens.colorOpacityBlack680 (= "#05052EAD")
     super.onSurfaceVariantLight = WireframeColorRawTokens.colorOpacityBlack680,
-    super.onTertiaryContainerDark = WireframeColorRawTokens.colorFunctionalGrayLight160,
-    super.onTertiaryContainerLight = WireframeColorRawTokens.colorFunctionalGrayDark960,
+
+    /// Has for value token WireframeColorRawTokens.colorFunctionalGrayLight160 (= "#E9ECF1FF")
+    super.onTertiaryContainerDark =
+        WireframeColorRawTokens.colorFunctionalGrayLight160,
+
+    /// Has for value token WireframeColorRawTokens.colorFunctionalGrayDark960 (= "#08090DFF")
+    super.onTertiaryContainerLight =
+        WireframeColorRawTokens.colorFunctionalGrayDark960,
+
+    /// Has for value token WireframeColorRawTokens.colorFunctionalGrayLight160 (= "#E9ECF1FF")
     super.onTertiaryDark = WireframeColorRawTokens.colorFunctionalGrayLight160,
-    super.onTertiaryFixedDark = WireframeColorRawTokens.colorFunctionalGrayDark960,
-    super.onTertiaryFixedLight = WireframeColorRawTokens.colorFunctionalGrayDark960,
-    super.onTertiaryFixedVariantDark = WireframeColorRawTokens.colorOpacityBlack680,
-    super.onTertiaryFixedVariantLight = WireframeColorRawTokens.colorOpacityBlack680,
+
+    /// Has for value token WireframeColorRawTokens.colorFunctionalGrayDark960 (= "#08090DFF")
+    super.onTertiaryFixedDark =
+        WireframeColorRawTokens.colorFunctionalGrayDark960,
+
+    /// Has for value token WireframeColorRawTokens.colorFunctionalGrayDark960 (= "#08090DFF")
+    super.onTertiaryFixedLight =
+        WireframeColorRawTokens.colorFunctionalGrayDark960,
+
+    /// Has for value token WireframeColorRawTokens.colorOpacityBlack680 (= "#05052EAD")
+    super.onTertiaryFixedVariantDark =
+        WireframeColorRawTokens.colorOpacityBlack680,
+
+    /// Has for value token WireframeColorRawTokens.colorOpacityBlack680 (= "#05052EAD")
+    super.onTertiaryFixedVariantLight =
+        WireframeColorRawTokens.colorOpacityBlack680,
+
+    /// Has for value token WireframeColorRawTokens.colorFunctionalGrayDark960 (= "#08090DFF")
     super.onTertiaryLight = WireframeColorRawTokens.colorFunctionalGrayDark960,
+
+    /// Has for value token WireframeColorRawTokens.colorFunctionalGrayLight160 (= "#E9ECF1FF")
     super.outlineDark = WireframeColorRawTokens.colorFunctionalGrayLight160,
+
+    /// Has for value token WireframeColorRawTokens.colorFunctionalGrayDark960 (= "#08090DFF")
     super.outlineLight = WireframeColorRawTokens.colorFunctionalGrayDark960,
+
+    /// Has for value token WireframeColorRawTokens.colorOpacityWhite200 (= "#EFF5FF33")
     super.outlineVariantDark = WireframeColorRawTokens.colorOpacityWhite200,
+
+    /// Has for value token WireframeColorRawTokens.colorOpacityBlack200 (= "#05052E33")
     super.outlineVariantLight = WireframeColorRawTokens.colorOpacityBlack200,
-    super.primaryContainerDark = WireframeColorRawTokens.colorFunctionalGrayLight160,
-    super.primaryContainerLight = WireframeColorRawTokens.colorFunctionalGrayDark960,
+
+    /// Has for value token WireframeColorRawTokens.colorFunctionalGrayLight160 (= "#E9ECF1FF")
+    super.primaryContainerDark =
+        WireframeColorRawTokens.colorFunctionalGrayLight160,
+
+    /// Has for value token WireframeColorRawTokens.colorFunctionalGrayDark960 (= "#08090DFF")
+    super.primaryContainerLight =
+        WireframeColorRawTokens.colorFunctionalGrayDark960,
+
+    /// Has for value token WireframeColorRawTokens.colorFunctionalGrayLight160 (= "#E9ECF1FF")
     super.primaryDark = WireframeColorRawTokens.colorFunctionalGrayLight160,
+
+    /// Has for value token WireframeColorRawTokens.colorFunctionalGrayDark960 (= "#08090DFF")
     super.primaryFixedDark = WireframeColorRawTokens.colorFunctionalGrayDark960,
-    super.primaryFixedDimDark = WireframeColorRawTokens.colorFunctionalGrayDark960,
-    super.primaryFixedDimLight = WireframeColorRawTokens.colorFunctionalGrayDark960,
-    super.primaryFixedLight = WireframeColorRawTokens.colorFunctionalGrayDark960,
+
+    /// Has for value token WireframeColorRawTokens.colorFunctionalGrayDark960 (= "#08090DFF")
+    super.primaryFixedDimDark =
+        WireframeColorRawTokens.colorFunctionalGrayDark960,
+
+    /// Has for value token WireframeColorRawTokens.colorFunctionalGrayDark960 (= "#08090DFF")
+    super.primaryFixedDimLight =
+        WireframeColorRawTokens.colorFunctionalGrayDark960,
+
+    /// Has for value token WireframeColorRawTokens.colorFunctionalGrayDark960 (= "#08090DFF")
+    super.primaryFixedLight =
+        WireframeColorRawTokens.colorFunctionalGrayDark960,
+
+    /// Has for value token WireframeColorRawTokens.colorFunctionalGrayDark960 (= "#08090DFF")
     super.primaryLight = WireframeColorRawTokens.colorFunctionalGrayDark960,
+
+    /// Has for value token WireframeColorRawTokens.colorFunctionalGrayDark960 (= "#08090DFF")
     super.scrimDark = WireframeColorRawTokens.colorFunctionalGrayDark960,
+
+    /// Has for value token WireframeColorRawTokens.colorFunctionalGrayDark960 (= "#08090DFF")
     super.scrimLight = WireframeColorRawTokens.colorFunctionalGrayDark960,
+
+    /// Has for value token WireframeColorRawTokens.colorOpacityWhite80 (= "#EFF5FF14")
     super.secondaryContainerDark = WireframeColorRawTokens.colorOpacityWhite80,
+
+    /// Has for value token WireframeColorRawTokens.colorOpacityBlack40 (= "#05052E0A")
     super.secondaryContainerLight = WireframeColorRawTokens.colorOpacityBlack40,
+
+    /// Has for value token WireframeColorRawTokens.colorFunctionalGrayLight160 (= "#E9ECF1FF")
     super.secondaryDark = WireframeColorRawTokens.colorFunctionalGrayLight160,
-    super.secondaryFixedDark = WireframeColorRawTokens.colorFunctionalGrayDark960,
-    super.secondaryFixedDimDark = WireframeColorRawTokens.colorFunctionalGrayDark960,
-    super.secondaryFixedDimLight = WireframeColorRawTokens.colorFunctionalGrayDark960,
-    super.secondaryFixedLight = WireframeColorRawTokens.colorFunctionalGrayDark960,
+
+    /// Has for value token WireframeColorRawTokens.colorFunctionalGrayDark960 (= "#08090DFF")
+    super.secondaryFixedDark =
+        WireframeColorRawTokens.colorFunctionalGrayDark960,
+
+    /// Has for value token WireframeColorRawTokens.colorFunctionalGrayDark960 (= "#08090DFF")
+    super.secondaryFixedDimDark =
+        WireframeColorRawTokens.colorFunctionalGrayDark960,
+
+    /// Has for value token WireframeColorRawTokens.colorFunctionalGrayDark960 (= "#08090DFF")
+    super.secondaryFixedDimLight =
+        WireframeColorRawTokens.colorFunctionalGrayDark960,
+
+    /// Has for value token WireframeColorRawTokens.colorFunctionalGrayDark960 (= "#08090DFF")
+    super.secondaryFixedLight =
+        WireframeColorRawTokens.colorFunctionalGrayDark960,
+
+    /// Has for value token WireframeColorRawTokens.colorFunctionalGrayDark960 (= "#08090DFF")
     super.secondaryLight = WireframeColorRawTokens.colorFunctionalGrayDark960,
-    super.surfaceBrightDark = WireframeColorRawTokens.colorFunctionalGrayDark640,
+
+    /// Has for value token WireframeColorRawTokens.colorFunctionalGrayDark640 (= "#272F3FFF")
+    super.surfaceBrightDark =
+        WireframeColorRawTokens.colorFunctionalGrayDark640,
+
+    /// Has for value token ColorRawTokens.colorFunctionalWhite (= "#FFFFFFFF")
     super.surfaceBrightLight = ColorRawTokens.colorFunctionalWhite,
+
+    /// Has for value token WireframeColorRawTokens.colorFunctionalGrayDark880 (= "#101319FF")
     super.surfaceDark = WireframeColorRawTokens.colorFunctionalGrayDark880,
+
+    /// Has for value token WireframeColorRawTokens.colorFunctionalGrayDark960 (= "#08090DFF")
     super.surfaceDimDark = WireframeColorRawTokens.colorFunctionalGrayDark960,
+
+    /// Has for value token WireframeColorRawTokens.colorFunctionalGrayLight80 (= "#F7F8FAFF")
     super.surfaceDimLight = WireframeColorRawTokens.colorFunctionalGrayLight80,
+
+    /// Has for value token ColorRawTokens.colorFunctionalWhite (= "#FFFFFFFF")
     super.surfaceLight = ColorRawTokens.colorFunctionalWhite,
+
+    /// Has for value token WireframeColorRawTokens.colorFunctionalGrayDark720 (= "#1F2632FF")
     super.surfaceTintDark = WireframeColorRawTokens.colorFunctionalGrayDark720,
+
+    /// Has for value token WireframeColorRawTokens.colorFunctionalGrayLight80 (= "#F7F8FAFF")
     super.surfaceTintLight = WireframeColorRawTokens.colorFunctionalGrayLight80,
-    super.surfaceVariantDark = WireframeColorRawTokens.colorFunctionalGrayDark720,
-    super.surfaceVariantLight = WireframeColorRawTokens.colorFunctionalGrayLight80,
-    super.surfContainerDark = WireframeColorRawTokens.colorFunctionalGrayDark720,
-    super.surfContainerHighDark = WireframeColorRawTokens.colorFunctionalGrayDark720,
-    super.surfContainerHighestDark = WireframeColorRawTokens.colorFunctionalGrayDark720,
-    super.surfContainerHighestLight = WireframeColorRawTokens.colorFunctionalGrayLight80,
-    super.surfContainerHighLight = WireframeColorRawTokens.colorFunctionalGrayLight80,
-    super.surfContainerLight = WireframeColorRawTokens.colorFunctionalGrayLight80,
-    super.surfContainerLowDark = WireframeColorRawTokens.colorFunctionalGrayDark720,
-    super.surfContainerLowestDark = WireframeColorRawTokens.colorFunctionalGrayDark720,
+
+    /// Has for value token WireframeColorRawTokens.colorFunctionalGrayDark720 (= "#1F2632FF")
+    super.surfaceVariantDark =
+        WireframeColorRawTokens.colorFunctionalGrayDark720,
+
+    /// Has for value token WireframeColorRawTokens.colorFunctionalGrayLight80 (= "#F7F8FAFF")
+    super.surfaceVariantLight =
+        WireframeColorRawTokens.colorFunctionalGrayLight80,
+
+    /// Has for value token WireframeColorRawTokens.colorFunctionalGrayDark720 (= "#1F2632FF")
+    super.surfContainerDark =
+        WireframeColorRawTokens.colorFunctionalGrayDark720,
+
+    /// Has for value token WireframeColorRawTokens.colorFunctionalGrayDark720 (= "#1F2632FF")
+    super.surfContainerHighDark =
+        WireframeColorRawTokens.colorFunctionalGrayDark720,
+
+    /// Has for value token WireframeColorRawTokens.colorFunctionalGrayDark720 (= "#1F2632FF")
+    super.surfContainerHighestDark =
+        WireframeColorRawTokens.colorFunctionalGrayDark720,
+
+    /// Has for value token WireframeColorRawTokens.colorFunctionalGrayLight80 (= "#F7F8FAFF")
+    super.surfContainerHighestLight =
+        WireframeColorRawTokens.colorFunctionalGrayLight80,
+
+    /// Has for value token WireframeColorRawTokens.colorFunctionalGrayLight80 (= "#F7F8FAFF")
+    super.surfContainerHighLight =
+        WireframeColorRawTokens.colorFunctionalGrayLight80,
+
+    /// Has for value token WireframeColorRawTokens.colorFunctionalGrayLight80 (= "#F7F8FAFF")
+    super.surfContainerLight =
+        WireframeColorRawTokens.colorFunctionalGrayLight80,
+
+    /// Has for value token WireframeColorRawTokens.colorFunctionalGrayDark720 (= "#1F2632FF")
+    super.surfContainerLowDark =
+        WireframeColorRawTokens.colorFunctionalGrayDark720,
+
+    /// Has for value token WireframeColorRawTokens.colorFunctionalGrayDark720 (= "#1F2632FF")
+    super.surfContainerLowestDark =
+        WireframeColorRawTokens.colorFunctionalGrayDark720,
+
+    /// Has for value token ColorRawTokens.colorFunctionalWhite (= "#FFFFFFFF")
     super.surfContainerLowestLight = ColorRawTokens.colorFunctionalWhite,
+
+    /// Has for value token ColorRawTokens.colorFunctionalWhite (= "#FFFFFFFF")
     super.surfContainerLowLight = ColorRawTokens.colorFunctionalWhite,
-    super.tertiaryContainerDark = WireframeColorRawTokens.colorFunctionalGrayDark880,
+
+    /// Has for value token WireframeColorRawTokens.colorFunctionalGrayDark880 (= "#101319FF")
+    super.tertiaryContainerDark =
+        WireframeColorRawTokens.colorFunctionalGrayDark880,
+
+    /// Has for value token ColorRawTokens.colorFunctionalWhite (= "#FFFFFFFF")
     super.tertiaryContainerLight = ColorRawTokens.colorFunctionalWhite,
+
+    /// Has for value token WireframeColorRawTokens.colorFunctionalGrayDark880 (= "#101319FF")
     super.tertiaryDark = WireframeColorRawTokens.colorFunctionalGrayDark880,
+
+    /// Has for value token ColorRawTokens.colorFunctionalWhite (= "#FFFFFFFF")
     super.tertiaryFixedDark = ColorRawTokens.colorFunctionalWhite,
-    super.tertiaryFixedDimDark = WireframeColorRawTokens.colorFunctionalGrayLight80,
-    super.tertiaryFixedDimLight = WireframeColorRawTokens.colorFunctionalGrayLight80,
+
+    /// Has for value token WireframeColorRawTokens.colorFunctionalGrayLight80 (= "#F7F8FAFF")
+    super.tertiaryFixedDimDark =
+        WireframeColorRawTokens.colorFunctionalGrayLight80,
+
+    /// Has for value token WireframeColorRawTokens.colorFunctionalGrayLight80 (= "#F7F8FAFF")
+    super.tertiaryFixedDimLight =
+        WireframeColorRawTokens.colorFunctionalGrayLight80,
+
+    /// Has for value token ColorRawTokens.colorFunctionalWhite (= "#FFFFFFFF")
     super.tertiaryFixedLight = ColorRawTokens.colorFunctionalWhite,
+
+    /// Has for value token ColorRawTokens.colorFunctionalWhite (= "#FFFFFFFF")
     super.tertiaryLight = ColorRawTokens.colorFunctionalWhite,
   });
 }

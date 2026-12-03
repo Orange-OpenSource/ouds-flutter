@@ -20,101 +20,299 @@ import 'package:ouds_theme_sosh/raw/sosh_color_raw_tokens.dart';
 
 class SoshMaterialColorTokens extends OudsMaterialColorTokens {
   const SoshMaterialColorTokens({
+    /// Has for value token SoshColorRawTokens.colorFunctionalGrayDark880 (= "#101519FF")
     super.backgroundDark = SoshColorRawTokens.colorFunctionalGrayDark880,
+
+    /// Has for value token ColorRawTokens.colorFunctionalWhite (= "#FFFFFFFF")
     super.backgroundLight = ColorRawTokens.colorFunctionalWhite,
+
+    /// This token has a forbidden color value (#FF000000 in tokenator) and **must not be used**.
     super.errorContainerDark = const Color(0x00ff0000),
+
+    /// Has for value token ColorRawTokens.colorFunctionalScarlet100 (= "#FFE5E6FF")
     super.errorContainerLight = ColorRawTokens.colorFunctionalScarlet100,
+
+    /// Has for value token ColorRawTokens.colorFunctionalScarlet300 (= "#FF8081FF")
     super.errorDark = ColorRawTokens.colorFunctionalScarlet300,
+
+    /// Has for value token ColorRawTokens.colorFunctionalScarlet600 (= "#DB0002FF")
     super.errorLight = ColorRawTokens.colorFunctionalScarlet600,
+
+    /// Has for value token ColorRawTokens.colorFunctionalBlack (= "#000000FF")
     super.inverseOnSurfaceDark = ColorRawTokens.colorFunctionalBlack,
+
+    /// Has for value token ColorRawTokens.colorFunctionalWhite (= "#FFFFFFFF")
     super.inverseOnSurfaceLight = ColorRawTokens.colorFunctionalWhite,
+
+    /// Has for value token ColorRawTokens.colorFunctionalBlack (= "#000000FF")
     super.inversePrimaryDark = ColorRawTokens.colorFunctionalBlack,
+
+    /// Has for value token ColorRawTokens.colorFunctionalWhite (= "#FFFFFFFF")
     super.inversePrimaryLight = ColorRawTokens.colorFunctionalWhite,
+
+    /// Has for value token SoshColorRawTokens.colorFunctionalGrayLight160 (= "#E9EEF1FF")
     super.inverseSurfaceDark = SoshColorRawTokens.colorFunctionalGrayLight160,
+
+    /// Has for value token SoshColorRawTokens.colorFunctionalGrayDark720 (= "#1F2B32FF")
     super.inverseSurfaceLight = SoshColorRawTokens.colorFunctionalGrayDark720,
+
+    /// Has for value token SoshColorRawTokens.colorFunctionalGrayLight160 (= "#E9EEF1FF")
     super.onBackgroundDark = SoshColorRawTokens.colorFunctionalGrayLight160,
+
+    /// Has for value token ColorRawTokens.colorFunctionalBlack (= "#000000FF")
     super.onBackgroundLight = ColorRawTokens.colorFunctionalBlack,
+
+    /// Has for value token SoshColorRawTokens.colorFunctionalGrayLight160 (= "#E9EEF1FF")
     super.onErrorContainerDark = SoshColorRawTokens.colorFunctionalGrayLight160,
+
+    /// Has for value token ColorRawTokens.colorFunctionalBlack (= "#000000FF")
     super.onErrorContainerLight = ColorRawTokens.colorFunctionalBlack,
+
+    /// Has for value token ColorRawTokens.colorFunctionalBlack (= "#000000FF")
     super.onErrorDark = ColorRawTokens.colorFunctionalBlack,
+
+    /// Has for value token ColorRawTokens.colorFunctionalWhite (= "#FFFFFFFF")
     super.onErrorLight = ColorRawTokens.colorFunctionalWhite,
+
+    /// Has for value token ColorRawTokens.colorFunctionalBlack (= "#000000FF")
     super.onPrimaryContainerDark = ColorRawTokens.colorFunctionalBlack,
+
+    /// Has for value token ColorRawTokens.colorFunctionalWhite (= "#FFFFFFFF")
     super.onPrimaryContainerLight = ColorRawTokens.colorFunctionalWhite,
+
+    /// Has for value token ColorRawTokens.colorFunctionalBlack (= "#000000FF")
     super.onPrimaryDark = ColorRawTokens.colorFunctionalBlack,
+
+    /// Has for value token ColorRawTokens.colorFunctionalWhite (= "#FFFFFFFF")
     super.onPrimaryFixedDark = ColorRawTokens.colorFunctionalWhite,
+
+    /// Has for value token ColorRawTokens.colorFunctionalWhite (= "#FFFFFFFF")
     super.onPrimaryFixedLight = ColorRawTokens.colorFunctionalWhite,
+
+    /// Has for value token SoshColorRawTokens.colorOpacityWhite640 (= "#EDF6FCA3")
     super.onPrimaryFixedVariantDark = SoshColorRawTokens.colorOpacityWhite640,
+
+    /// Has for value token SoshColorRawTokens.colorOpacityWhite640 (= "#EDF6FCA3")
     super.onPrimaryFixedVariantLight = SoshColorRawTokens.colorOpacityWhite640,
+
+    /// Has for value token SoshColorRawTokens.colorFunctionalGrayLight160 (= "#E9EEF1FF")
     super.onPrimaryLight = SoshColorRawTokens.colorFunctionalGrayLight160,
-    super.onSecondaryContainerDark = SoshColorRawTokens.colorFunctionalGrayLight160,
+
+    /// Has for value token SoshColorRawTokens.colorFunctionalGrayLight160 (= "#E9EEF1FF")
+    super.onSecondaryContainerDark =
+        SoshColorRawTokens.colorFunctionalGrayLight160,
+
+    /// Has for value token ColorRawTokens.colorFunctionalBlack (= "#000000FF")
     super.onSecondaryContainerLight = ColorRawTokens.colorFunctionalBlack,
+
+    /// Has for value token ColorRawTokens.colorFunctionalBlack (= "#000000FF")
     super.onSecondaryDark = ColorRawTokens.colorFunctionalBlack,
+
+    /// Has for value token ColorRawTokens.colorFunctionalWhite (= "#FFFFFFFF")
     super.onSecondaryFixedDark = ColorRawTokens.colorFunctionalWhite,
+
+    /// Has for value token ColorRawTokens.colorFunctionalWhite (= "#FFFFFFFF")
     super.onSecondaryFixedLight = ColorRawTokens.colorFunctionalWhite,
+
+    /// Has for value token SoshColorRawTokens.colorOpacityWhite640 (= "#EDF6FCA3")
     super.onSecondaryFixedVariantDark = SoshColorRawTokens.colorOpacityWhite640,
-    super.onSecondaryFixedVariantLight = SoshColorRawTokens.colorOpacityWhite640,
+
+    /// Has for value token SoshColorRawTokens.colorOpacityWhite640 (= "#EDF6FCA3")
+    super.onSecondaryFixedVariantLight =
+        SoshColorRawTokens.colorOpacityWhite640,
+
+    /// Has for value token SoshColorRawTokens.colorFunctionalGrayLight160 (= "#E9EEF1FF")
     super.onSecondaryLight = SoshColorRawTokens.colorFunctionalGrayLight160,
+
+    /// Has for value token SoshColorRawTokens.colorFunctionalGrayLight160 (= "#E9EEF1FF")
     super.onSurfaceDark = SoshColorRawTokens.colorFunctionalGrayLight160,
+
+    /// Has for value token ColorRawTokens.colorFunctionalBlack (= "#000000FF")
     super.onSurfaceLight = ColorRawTokens.colorFunctionalBlack,
+
+    /// Has for value token SoshColorRawTokens.colorOpacityWhite640 (= "#EDF6FCA3")
     super.onSurfaceVariantDark = SoshColorRawTokens.colorOpacityWhite640,
+
+    /// Has for value token SoshColorRawTokens.colorOpacityBlack720 (= "#000F19B8")
     super.onSurfaceVariantLight = SoshColorRawTokens.colorOpacityBlack720,
-    super.onTertiaryContainerDark = SoshColorRawTokens.colorFunctionalGrayLight160,
+
+    /// Has for value token SoshColorRawTokens.colorFunctionalGrayLight160 (= "#E9EEF1FF")
+    super.onTertiaryContainerDark =
+        SoshColorRawTokens.colorFunctionalGrayLight160,
+
+    /// Has for value token ColorRawTokens.colorFunctionalBlack (= "#000000FF")
     super.onTertiaryContainerLight = ColorRawTokens.colorFunctionalBlack,
+
+    /// Has for value token SoshColorRawTokens.colorFunctionalGrayLight160 (= "#E9EEF1FF")
     super.onTertiaryDark = SoshColorRawTokens.colorFunctionalGrayLight160,
+
+    /// Has for value token ColorRawTokens.colorFunctionalBlack (= "#000000FF")
     super.onTertiaryFixedDark = ColorRawTokens.colorFunctionalBlack,
+
+    /// Has for value token ColorRawTokens.colorFunctionalBlack (= "#000000FF")
     super.onTertiaryFixedLight = ColorRawTokens.colorFunctionalBlack,
+
+    /// Has for value token SoshColorRawTokens.colorOpacityBlack720 (= "#000F19B8")
     super.onTertiaryFixedVariantDark = SoshColorRawTokens.colorOpacityBlack720,
+
+    /// Has for value token SoshColorRawTokens.colorOpacityBlack720 (= "#000F19B8")
     super.onTertiaryFixedVariantLight = SoshColorRawTokens.colorOpacityBlack720,
+
+    /// Has for value token ColorRawTokens.colorFunctionalBlack (= "#000000FF")
     super.onTertiaryLight = ColorRawTokens.colorFunctionalBlack,
+
+    /// Has for value token SoshColorRawTokens.colorFunctionalGrayLight160 (= "#E9EEF1FF")
     super.outlineDark = SoshColorRawTokens.colorFunctionalGrayLight160,
+
+    /// Has for value token ColorRawTokens.colorFunctionalBlack (= "#000000FF")
     super.outlineLight = ColorRawTokens.colorFunctionalBlack,
+
+    /// Has for value token SoshColorRawTokens.colorOpacityWhite200 (= "#EDF6FC33")
     super.outlineVariantDark = SoshColorRawTokens.colorOpacityWhite200,
+
+    /// Has for value token SoshColorRawTokens.colorOpacityBlack200 (= "#000F1933")
     super.outlineVariantLight = SoshColorRawTokens.colorOpacityBlack200,
+
+    /// Has for value token SoshColorRawTokens.colorFunctionalGrayLight160 (= "#E9EEF1FF")
     super.primaryContainerDark = SoshColorRawTokens.colorFunctionalGrayLight160,
+
+    /// Has for value token ColorRawTokens.colorFunctionalBlack (= "#000000FF")
     super.primaryContainerLight = ColorRawTokens.colorFunctionalBlack,
+
+    /// Has for value token SoshColorRawTokens.colorFunctionalGrayLight160 (= "#E9EEF1FF")
     super.primaryDark = SoshColorRawTokens.colorFunctionalGrayLight160,
+
+    /// Has for value token ColorRawTokens.colorFunctionalBlack (= "#000000FF")
     super.primaryFixedDark = ColorRawTokens.colorFunctionalBlack,
+
+    /// Has for value token ColorRawTokens.colorFunctionalBlack (= "#000000FF")
     super.primaryFixedDimDark = ColorRawTokens.colorFunctionalBlack,
+
+    /// Has for value token ColorRawTokens.colorFunctionalBlack (= "#000000FF")
     super.primaryFixedDimLight = ColorRawTokens.colorFunctionalBlack,
+
+    /// Has for value token ColorRawTokens.colorFunctionalBlack (= "#000000FF")
     super.primaryFixedLight = ColorRawTokens.colorFunctionalBlack,
+
+    /// Has for value token ColorRawTokens.colorFunctionalBlack (= "#000000FF")
     super.primaryLight = ColorRawTokens.colorFunctionalBlack,
+
+    /// Has for value token ColorRawTokens.colorFunctionalBlack (= "#000000FF")
     super.scrimDark = ColorRawTokens.colorFunctionalBlack,
+
+    /// Has for value token ColorRawTokens.colorFunctionalBlack (= "#000000FF")
     super.scrimLight = ColorRawTokens.colorFunctionalBlack,
+
+    /// Has for value token SoshColorRawTokens.colorOpacityWhite80 (= "#EDF6FC14")
     super.secondaryContainerDark = SoshColorRawTokens.colorOpacityWhite80,
+
+    /// Has for value token SoshColorRawTokens.colorOpacityBlack40 (= "#000F190A")
     super.secondaryContainerLight = SoshColorRawTokens.colorOpacityBlack40,
+
+    /// Has for value token SoshColorRawTokens.colorFunctionalGrayLight160 (= "#E9EEF1FF")
     super.secondaryDark = SoshColorRawTokens.colorFunctionalGrayLight160,
+
+    /// Has for value token ColorRawTokens.colorFunctionalBlack (= "#000000FF")
     super.secondaryFixedDark = ColorRawTokens.colorFunctionalBlack,
+
+    /// Has for value token ColorRawTokens.colorFunctionalBlack (= "#000000FF")
     super.secondaryFixedDimDark = ColorRawTokens.colorFunctionalBlack,
+
+    /// Has for value token ColorRawTokens.colorFunctionalBlack (= "#000000FF")
     super.secondaryFixedDimLight = ColorRawTokens.colorFunctionalBlack,
+
+    /// Has for value token ColorRawTokens.colorFunctionalBlack (= "#000000FF")
     super.secondaryFixedLight = ColorRawTokens.colorFunctionalBlack,
+
+    /// Has for value token ColorRawTokens.colorFunctionalBlack (= "#000000FF")
     super.secondaryLight = ColorRawTokens.colorFunctionalBlack,
+
+    /// Has for value token SoshColorRawTokens.colorFunctionalGrayDark640 (= "#27353FFF")
     super.surfaceBrightDark = SoshColorRawTokens.colorFunctionalGrayDark640,
+
+    /// Has for value token ColorRawTokens.colorFunctionalWhite (= "#FFFFFFFF")
     super.surfaceBrightLight = ColorRawTokens.colorFunctionalWhite,
+
+    /// Has for value token SoshColorRawTokens.colorFunctionalGrayDark880 (= "#101519FF")
     super.surfaceDark = SoshColorRawTokens.colorFunctionalGrayDark880,
+
+    /// Has for value token ColorRawTokens.colorFunctionalBlack (= "#000000FF")
     super.surfaceDimDark = ColorRawTokens.colorFunctionalBlack,
+
+    /// Has for value token SoshColorRawTokens.colorFunctionalGrayLight80 (= "#F7F9FAFF")
     super.surfaceDimLight = SoshColorRawTokens.colorFunctionalGrayLight80,
+
+    /// Has for value token ColorRawTokens.colorFunctionalWhite (= "#FFFFFFFF")
     super.surfaceLight = ColorRawTokens.colorFunctionalWhite,
+
+    /// Has for value token SoshColorRawTokens.colorFunctionalGrayDark720 (= "#1F2B32FF")
     super.surfaceTintDark = SoshColorRawTokens.colorFunctionalGrayDark720,
+
+    /// Has for value token SoshColorRawTokens.colorFunctionalGrayLight80 (= "#F7F9FAFF")
     super.surfaceTintLight = SoshColorRawTokens.colorFunctionalGrayLight80,
+
+    /// Has for value token SoshColorRawTokens.colorFunctionalGrayDark720 (= "#1F2B32FF")
     super.surfaceVariantDark = SoshColorRawTokens.colorFunctionalGrayDark720,
+
+    /// Has for value token SoshColorRawTokens.colorFunctionalGrayLight80 (= "#F7F9FAFF")
     super.surfaceVariantLight = SoshColorRawTokens.colorFunctionalGrayLight80,
+
+    /// Has for value token SoshColorRawTokens.colorFunctionalGrayDark720 (= "#1F2B32FF")
     super.surfContainerDark = SoshColorRawTokens.colorFunctionalGrayDark720,
+
+    /// Has for value token SoshColorRawTokens.colorFunctionalGrayDark720 (= "#1F2B32FF")
     super.surfContainerHighDark = SoshColorRawTokens.colorFunctionalGrayDark720,
-    super.surfContainerHighestDark = SoshColorRawTokens.colorFunctionalGrayDark720,
-    super.surfContainerHighestLight = SoshColorRawTokens.colorFunctionalGrayLight80,
-    super.surfContainerHighLight = SoshColorRawTokens.colorFunctionalGrayLight80,
+
+    /// Has for value token SoshColorRawTokens.colorFunctionalGrayDark720 (= "#1F2B32FF")
+    super.surfContainerHighestDark =
+        SoshColorRawTokens.colorFunctionalGrayDark720,
+
+    /// Has for value token SoshColorRawTokens.colorFunctionalGrayLight80 (= "#F7F9FAFF")
+    super.surfContainerHighestLight =
+        SoshColorRawTokens.colorFunctionalGrayLight80,
+
+    /// Has for value token SoshColorRawTokens.colorFunctionalGrayLight80 (= "#F7F9FAFF")
+    super.surfContainerHighLight =
+        SoshColorRawTokens.colorFunctionalGrayLight80,
+
+    /// Has for value token SoshColorRawTokens.colorFunctionalGrayLight80 (= "#F7F9FAFF")
     super.surfContainerLight = SoshColorRawTokens.colorFunctionalGrayLight80,
+
+    /// Has for value token SoshColorRawTokens.colorFunctionalGrayDark720 (= "#1F2B32FF")
     super.surfContainerLowDark = SoshColorRawTokens.colorFunctionalGrayDark720,
-    super.surfContainerLowestDark = SoshColorRawTokens.colorFunctionalGrayDark720,
+
+    /// Has for value token SoshColorRawTokens.colorFunctionalGrayDark720 (= "#1F2B32FF")
+    super.surfContainerLowestDark =
+        SoshColorRawTokens.colorFunctionalGrayDark720,
+
+    /// Has for value token ColorRawTokens.colorFunctionalWhite (= "#FFFFFFFF")
     super.surfContainerLowestLight = ColorRawTokens.colorFunctionalWhite,
+
+    /// Has for value token ColorRawTokens.colorFunctionalWhite (= "#FFFFFFFF")
     super.surfContainerLowLight = ColorRawTokens.colorFunctionalWhite,
+
+    /// Has for value token SoshColorRawTokens.colorFunctionalGrayDark880 (= "#101519FF")
     super.tertiaryContainerDark = SoshColorRawTokens.colorFunctionalGrayDark880,
+
+    /// Has for value token ColorRawTokens.colorFunctionalWhite (= "#FFFFFFFF")
     super.tertiaryContainerLight = ColorRawTokens.colorFunctionalWhite,
+
+    /// Has for value token SoshColorRawTokens.colorFunctionalGrayDark880 (= "#101519FF")
     super.tertiaryDark = SoshColorRawTokens.colorFunctionalGrayDark880,
+
+    /// Has for value token ColorRawTokens.colorFunctionalWhite (= "#FFFFFFFF")
     super.tertiaryFixedDark = ColorRawTokens.colorFunctionalWhite,
+
+    /// Has for value token SoshColorRawTokens.colorFunctionalGrayLight80 (= "#F7F9FAFF")
     super.tertiaryFixedDimDark = SoshColorRawTokens.colorFunctionalGrayLight80,
+
+    /// Has for value token SoshColorRawTokens.colorFunctionalGrayLight80 (= "#F7F9FAFF")
     super.tertiaryFixedDimLight = SoshColorRawTokens.colorFunctionalGrayLight80,
+
+    /// Has for value token ColorRawTokens.colorFunctionalWhite (= "#FFFFFFFF")
     super.tertiaryFixedLight = ColorRawTokens.colorFunctionalWhite,
+
+    /// Has for value token ColorRawTokens.colorFunctionalWhite (= "#FFFFFFFF")
     super.tertiaryLight = ColorRawTokens.colorFunctionalWhite,
   });
 }
