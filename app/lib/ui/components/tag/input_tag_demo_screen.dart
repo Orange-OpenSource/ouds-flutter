@@ -114,9 +114,7 @@ class _InputTagDemoState extends State<_InputTagDemo> {
       child: OudsInputTag(
         label: customizationState?.labelText ?? "",
         onPressed: customizationState?.hasEnabled == true ? () {} : null,
-        skeleton: customizationState?.hasSkeleton == true
-            ? OudsSkeleton()
-            : null,
+        skeleton: customizationState?.hasSkeleton == true,
       ),
     );
   }

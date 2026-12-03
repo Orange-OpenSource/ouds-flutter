@@ -124,9 +124,7 @@ class _SwitchDemoState extends State<_SwitchDemo> {
                       }
                     : null,
                 readOnly: customizationState.hasReadOnly ? true : false,
-                skeleton: customizationState.hasSkeleton
-                    ? OudsSkeleton()
-                    : null,
+                skeleton: customizationState.hasSkeleton,
               ),
             ],
           ),
