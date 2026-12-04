@@ -171,11 +171,11 @@ class ComponentLifeCycle {
       ComponentType.textInput => [OudsComponentVersion.textInput],
       ComponentType.topAppBar => [OudsComponentVersion.appBar],
       ComponentType.typography => [
-        OudsComponentVersion.body,
-        OudsComponentVersion.code,
-        OudsComponentVersion.display,
-        OudsComponentVersion.heading,
-        OudsComponentVersion.label,
+        OudsComponentVersion.typographyBody,
+        OudsComponentVersion.typographyCode,
+        OudsComponentVersion.typographyDisplay,
+        OudsComponentVersion.typographyHeading,
+        OudsComponentVersion.typographyLabel,
       ],
     };
     return fromVersions(versions);
