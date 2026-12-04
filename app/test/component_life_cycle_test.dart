@@ -34,19 +34,27 @@ String expectedAlert(ComponentType type) =>
       ComponentLifeCycleStatus.production => '',
     };
 
-Component component(ComponentType type, {bool withVariants = true}) {
+VariantListComponent variantComponent(ComponentType type) {
   const illustration = SizedBox(key: ValueKey('illustration'), height: 100);
-  if (withVariants) {
-    return Component.withVariant('Example', illustration, 'Description', type, [
+  return VariantListComponent(
+    'Example',
+    illustration,
+    'Description',
+    type,
+    [
       VariantComponent(
         'Variant',
         const Scaffold(
           body: DetailScreenDescription(description: 'Variant demo'),
         ),
       ),
-    ]);
-  }
-  return Component(
+    ],
+  );
+}
+
+SingleScreenComponent singleScreenComponent(ComponentType type) {
+  const illustration = SizedBox(key: ValueKey('illustration'), height: 100);
+  return SingleScreenComponent(
     'Example',
     illustration,
     'Description',
@@ -142,9 +150,9 @@ void main() {
         Scaffold(
           body: ComponentsScreen(
             oudsComponents: [
-              component(ComponentType.bottomSheet),
-              component(ComponentType.listItem),
-              component(ComponentType.button),
+              variantComponent(ComponentType.bottomSheet),
+              variantComponent(ComponentType.listItem),
+              variantComponent(ComponentType.button),
             ],
           ),
         ),
@@ -197,7 +205,7 @@ void main() {
           controller,
           Scaffold(
             body: ComponentsScreen(
-              oudsComponents: [component(entry.key, withVariants: false)],
+              oudsComponents: [singleScreenComponent(entry.key)],
             ),
           ),
         ),
@@ -231,7 +239,7 @@ void main() {
         controller,
         Scaffold(
           body: ComponentsScreen(
-            oudsComponents: [component(ComponentType.bottomSheet)],
+            oudsComponents: [variantComponent(ComponentType.bottomSheet)],
           ),
         ),
       ),
@@ -262,7 +270,7 @@ void main() {
         await tester.pumpWidget(
           testApp(
             controller,
-            ComponentVariantsScreen(component: component(entry.key)),
+            ComponentVariantsScreen(component: variantComponent(entry.key)),
             locale: locale,
           ),
         );

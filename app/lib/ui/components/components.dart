@@ -93,7 +93,7 @@ List<Component> components(BuildContext context) {
   );
 
   return [
-    Component.withVariant(
+    VariantListComponent(
       context.l10n.app_components_alert_tech,
       ComponentContainer(
         child: OudsAlertMessage(label: 'Label', onClose: () {}),
@@ -115,7 +115,7 @@ List<Component> components(BuildContext context) {
         ),
       ],
     ),
-    Component(
+    SingleScreenComponent(
       context.l10n.app_components_badge_label,
       ComponentContainer(
         child: Column(
@@ -134,7 +134,7 @@ List<Component> components(BuildContext context) {
         previousPageTitle: context.l10n.app_bottomBar_components_label,
       ),
     ),
-    Component.withVariant(
+    VariantListComponent(
       context.l10n.app_components_bottomSheet_tech,
       ComponentContainer(
         child: ClipRect(
@@ -162,7 +162,7 @@ List<Component> components(BuildContext context) {
         ),
       ],
     ),
-    Component(
+    SingleScreenComponent(
       context.l10n.app_components_navigationBar_label,
       ComponentContainer(
         child: Column(
@@ -185,7 +185,7 @@ List<Component> components(BuildContext context) {
         previousPageTitle: context.l10n.app_bottomBar_components_label,
       ),
     ),
-    Component.withVariant(
+    VariantListComponent(
       context.l10n.app_components_button_label,
       ComponentContainer(
         child: Column(
@@ -221,7 +221,7 @@ List<Component> components(BuildContext context) {
         ),
       ],
     ),
-    Component.withVariant(
+    VariantListComponent(
       context.l10n.app_components_checkbox_label,
       ComponentContainer(
         child: Column(
@@ -263,7 +263,7 @@ List<Component> components(BuildContext context) {
         ),
       ],
     ),
-    Component.withVariant(
+    VariantListComponent(
       context.l10n.app_components_chip_label,
       ComponentContainer(
         child: Row(
@@ -301,7 +301,7 @@ List<Component> components(BuildContext context) {
         ),
       ],
     ),
-    Component.withVariant(
+    VariantListComponent(
       context.l10n.app_components_divider_label,
       ComponentContainer(
         child: Column(children: [OudsDivider.horizontal(length: 300)]),
@@ -325,7 +325,7 @@ List<Component> components(BuildContext context) {
         ),
       ],
     ),
-    Component(
+    SingleScreenComponent(
       context.l10n.app_components_link_tech,
       ComponentContainer(
         child: Column(
@@ -338,7 +338,7 @@ List<Component> components(BuildContext context) {
         previousPageTitle: context.l10n.app_bottomBar_components_label,
       ),
     ),
-    Component.withVariant(
+    VariantListComponent(
       context.l10n.app_components_listItem_tech,
       ComponentContainer(
         child: Column(
@@ -389,7 +389,7 @@ List<Component> components(BuildContext context) {
         ),
       ],
     ),
-    Component(
+    SingleScreenComponent(
       context.l10n.app_components_passwordInput_label,
       ComponentContainer(
         child: OudsPasswordInput(
@@ -406,7 +406,7 @@ List<Component> components(BuildContext context) {
         previousPageTitle: context.l10n.app_bottomBar_components_label,
       ),
     ),
-    Component(
+    SingleScreenComponent(
       context.l10n.app_components_phoneNumberInput_label,
       ComponentContainer(
         child: OudsPhoneNumberInput(
@@ -427,7 +427,7 @@ List<Component> components(BuildContext context) {
         previousPageTitle: context.l10n.app_bottomBar_components_label,
       ),
     ),
-    Component(
+    SingleScreenComponent(
       context.l10n.app_components_pinCodeInput_label,
       ComponentContainer(
         child: OudsPinCodeInput(
@@ -451,7 +451,7 @@ List<Component> components(BuildContext context) {
         previousPageTitle: context.l10n.app_bottomBar_components_label,
       ),
     ),
-    Component.withVariant(
+    VariantListComponent(
       context.l10n.app_components_progressIndicator_tech,
       ComponentContainer(
         child: OudsCircularProgressIndicator(
@@ -483,7 +483,7 @@ List<Component> components(BuildContext context) {
         ),
       ],
     ),
-    Component.withVariant(
+    VariantListComponent(
       context.l10n.app_components_radioButton_label,
       ComponentContainer(
         child: Column(
@@ -519,7 +519,7 @@ List<Component> components(BuildContext context) {
         ),
       ],
     ),
-    Component(
+    SingleScreenComponent(
       context.l10n.app_components_skeleton_label,
       ComponentContainer(
         child: SizedBox(width: 200, height: 62, child: const OudsSkeleton()),
@@ -530,7 +530,7 @@ List<Component> components(BuildContext context) {
         previousPageTitle: context.l10n.app_bottomBar_components_label,
       ),
     ),
-    Component.withVariant(
+    VariantListComponent(
       context.l10n.app_components_switch_label,
       ComponentContainer(
         child: Column(
@@ -558,7 +558,7 @@ List<Component> components(BuildContext context) {
         ),
       ],
     ),
-    Component.withVariant(
+    VariantListComponent(
       context.l10n.app_components_tag_label,
       ComponentContainer(
         child: OudsTag.text(
@@ -583,7 +583,7 @@ List<Component> components(BuildContext context) {
         ),
       ],
     ),
-    Component(
+    SingleScreenComponent(
       context.l10n.app_components_textInput_label,
       ComponentContainer(
         child: OudsTextField(
@@ -600,7 +600,7 @@ List<Component> components(BuildContext context) {
         previousPageTitle: context.l10n.app_bottomBar_components_label,
       ),
     ),
-    Component(
+    SingleScreenComponent(
       context.l10n.app_components_topAppBar_label,
       ComponentContainer(
         child: SizedBox(
@@ -631,7 +631,7 @@ List<Component> components(BuildContext context) {
         previousPageTitle: context.l10n.app_bottomBar_components_label,
       ),
     ),
-    Component.withVariant(
+    VariantListComponent(
       context.l10n.app_components_typography_tech,
       ComponentContainer(
         child: OudsHeadingText(

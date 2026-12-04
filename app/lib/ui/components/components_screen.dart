@@ -55,22 +55,20 @@ class ComponentsScreen extends StatelessWidget {
                   component.type,
                 ),
                 onClick: () {
-                  if (component.variants == null) {
-                    Get.to(
-                      ComponentLifeCycle.demoScreen(
-                        component.type,
-                        component.screen!,
-                      ),
-                      transition: Transition.rightToLeft,
-                    );
-                  } else {
-                    Get.to(
-                      ComponentVariantsScreen(
-                        component: component,
-                        previousPageTitle:
-                            context.l10n.app_bottomBar_components_label,
-                      ),
-                    );
+                  switch (component) {
+                    case SingleScreenComponent(:final screen):
+                      Get.to(
+                        ComponentLifeCycle.demoScreen(component.type, screen),
+                        transition: Transition.rightToLeft,
+                      );
+                    case VariantListComponent():
+                      Get.to(
+                        ComponentVariantsScreen(
+                          component: component,
+                          previousPageTitle:
+                              context.l10n.app_bottomBar_components_label,
+                        ),
+                      );
                   }
                 },
               ),

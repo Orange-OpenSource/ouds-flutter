@@ -21,7 +21,7 @@ import 'package:ouds_flutter_demo/ui/utilities/component_life_cycle.dart';
 import 'package:provider/provider.dart';
 
 class ComponentVariantsScreen extends StatelessWidget {
-  final Component component;
+  final VariantListComponent component;
   final String? previousPageTitle;
 
   const ComponentVariantsScreen({
@@ -62,17 +62,12 @@ class ComponentVariantsScreen extends StatelessWidget {
               ListView.builder(
                 shrinkWrap: true,
                 physics: NeverScrollableScrollPhysics(),
-                itemCount: component.variants?.length,
+                itemCount: component.variants.length,
                 itemBuilder: (BuildContext context, int index) {
-                  if (component.variants != null &&
-                      index < component.variants!.length) {
-                    return VariantEntry(
-                      variant: component.variants![index],
-                      previousPageTitle: component.title,
-                    );
-                  } else {
-                    return Container();
-                  }
+                  return VariantEntry(
+                    variant: component.variants[index],
+                    previousPageTitle: component.title,
+                  );
                 },
               ),
             ],
