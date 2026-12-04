@@ -10,6 +10,7 @@
 //
 
 /// @nodoc
+library;
 
 import 'package:ouds_core/components/card/internal/ouds_card_scope.dart';
 import 'package:flutter/material.dart';

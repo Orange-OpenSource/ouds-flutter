@@ -32,7 +32,7 @@ It is intended to replace internal frameworks and the previous [ODS](https://git
 
 ## Tokens version
 
-- **OUDS core token version**: 1.11.0.
+- **OUDS core token version**: 1.12.0.
 
 ## Other OUDS Libraries
 
@@ -91,10 +91,6 @@ It is intended to replace internal frameworks and the previous [ODS](https://git
       <td>1.2.0</td>
     </tr>
     <tr>
-      <td style="padding:10px;">Circular progress indicator</td>
-      <td>1.2.0</td>
-    </tr>
-    <tr>
       <td style="padding:10px;">Divider</td>
       <td>1.0.0</td>
     </tr>
@@ -109,10 +105,6 @@ It is intended to replace internal frameworks and the previous [ODS](https://git
     <tr>
       <td style="padding:10px;">Input tag</td>
       <td>1.2.0</td>
-    </tr>
-    <tr>
-      <td style="padding:10px;">Linear progress indicator</td>
-      <td>1.1.0</td>
     </tr>
     <tr>
       <td style="padding:10px;">Linear progress indicator</td>
@@ -226,17 +218,17 @@ It is intended to replace internal frameworks and the previous [ODS](https://git
 
 ```yaml
   # Core
-  ouds_core: ^3.2.0
+  ouds_core: ^4.0.0
   # Orange Theme contract
-  ouds_theme_contract: ^3.2.0
+  ouds_theme_contract: ^4.0.0
   # Orange Theme
-  ouds_theme_orange: ^3.2.0
+  ouds_theme_orange: ^4.0.0
   # Orange Theme Compact
-  ouds_theme_orange_compact: ^3.2.0
+  ouds_theme_orange_compact: ^4.0.0
   # Sosh Theme
-  ouds_theme_sosh: ^3.2.0
+  ouds_theme_sosh: ^4.0.0
   # Wireframe Theme
-  ouds_theme_wireframe: ^3.2.0
+  ouds_theme_wireframe: ^4.0.0
   
 dependency_overrides:
   intl: ^0.20.2
