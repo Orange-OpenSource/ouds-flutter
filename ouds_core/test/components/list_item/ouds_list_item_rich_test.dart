@@ -171,7 +171,7 @@ void main() {
       final helper = tester.widgetList<OudsLabelText>(
         find.byType(OudsLabelText),
       ).last;
-      expect(helper.color, colors.contentMuted);
+      expect(resolvedLabelColor(tester, helper), colors.contentMuted);
       final rendered = tester.widgetList<Text>(find.byType(Text))
           .singleWhere(
             (text) => text.textSpan?.toPlainText() == 'Complete this step',
@@ -217,7 +217,7 @@ void main() {
       final labels = tester.widgetList<OudsLabelText>(
         find.byType(OudsLabelText),
       ).toList();
-      expect(labels.map((label) => label.color), [
+      expect(labels.map((label) => resolvedLabelColor(tester, label)), [
         labelColor,
         descriptionColor,
         mutedColor,
@@ -235,7 +235,7 @@ void main() {
       final defaults = tester.widgetList<OudsLabelText>(
         find.byType(OudsLabelText),
       ).toList();
-      expect(defaults.map((label) => label.color), [
+      expect(defaults.map((label) => resolvedLabelColor(tester, label)), [
         colors.contentDefault,
         colors.contentMuted,
         colors.contentMuted,
@@ -293,7 +293,7 @@ void main() {
       final labels = tester.widgetList<OudsLabelText>(
         find.byType(OudsLabelText),
       ).toList();
-      expect(labels.map((label) => label.color), expectedColors);
+      expect(labels.map((label) => resolvedLabelColor(tester, label)), expectedColors);
       expect(labels.map((label) => label.size), [
         OudsLabelTextSize.small,
         OudsLabelTextSize.large,
@@ -342,7 +342,7 @@ void main() {
       final labels = tester.widgetList<OudsLabelText>(
         find.byType(OudsLabelText),
       ).toList();
-      expect(labels.first.color, label.color);
+      expect(resolvedLabelColor(tester, labels.first), label.color);
       expect(find.text('Services activated', findRichText: true), findsOneWidget);
       expect(find.text(
         'Your eSIM will be activated on 24 July',
@@ -402,3 +402,8 @@ void main() {
     }
   });
 }
+
+/// Resolves the effective color of [label] from its own element context,
+/// mirroring the `color` getter replaced by `colorBuilder`.
+Color? resolvedLabelColor(WidgetTester tester, OudsLabelText label) =>
+    label.colorBuilder?.call(tester.element(find.byWidget(label)));

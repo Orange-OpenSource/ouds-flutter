@@ -203,7 +203,7 @@ void main() {
         expect(label.size, OudsLabelTextSize.medium);
         expect(label.weight, OudsTextWeight.defaultWeight);
         expect(
-          label.color,
+          resolvedLabelColor(tester, label),
           OudsTheme.of(context).colorScheme(context).contentStatusNegative,
         );
       },
@@ -745,3 +745,8 @@ TextSpan? _findTextSpan(InlineSpan span, String text) {
   }
   return null;
 }
+
+/// Resolves the effective color of [label] from its own element context,
+/// mirroring the `color` getter replaced by `colorBuilder`.
+Color? resolvedLabelColor(WidgetTester tester, OudsLabelText label) =>
+    label.colorBuilder?.call(tester.element(find.byWidget(label)));

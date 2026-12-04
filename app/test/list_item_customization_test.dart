@@ -276,7 +276,13 @@ void main() {
             ],
           ];
           for (var index = 0; index < fields.length; index++) {
-            expect(fields[index]!.color, enabled ? expected[index] : null);
+            final field = fields[index]!;
+            // The demo colors fields through a lazy segment resolver so each
+            // preview box follows its own theme; resolve it from this context.
+            final resolved =
+                field.color ??
+                field.text.resolveSpans(context).first.style?.color;
+            expect(resolved, enabled ? expected[index] : null);
           }
         }
         final coloredCode = switch (variant) {

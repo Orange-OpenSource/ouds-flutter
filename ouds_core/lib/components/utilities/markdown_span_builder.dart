@@ -26,18 +26,21 @@ class ListItemMarkdownScope extends InheritedWidget {
   const ListItemMarkdownScope({
     super.key,
     required this.allowStrong,
-    this.colorOverride,
+    this.colorBuilder,
     required super.child,
   });
 
   final bool allowStrong;
-  /// Forces the field color for disabled items and uncolored helper text.
-  final Color? colorOverride;
+
+  /// When non-null, applies this color to every span, ignoring field and
+  /// segment colors (used for disabled items and uncolored helper text).
+  /// Resolved lazily against the rendering text widget's own context.
+  final Color Function(BuildContext context)? colorBuilder;
 
   @override
   bool updateShouldNotify(ListItemMarkdownScope oldWidget) =>
       allowStrong != oldWidget.allowStrong ||
-      colorOverride != oldWidget.colorOverride;
+      colorBuilder != oldWidget.colorBuilder;
 }
 
 /// A lightweight markdown span builder for Flutter `RichText`.
@@ -150,9 +153,10 @@ class MarkdownSpanBuilder {
     final listItemScope =
         context.dependOnInheritedWidgetOfExactType<ListItemMarkdownScope>();
     if (listItemScope != null) {
-      final style = listItemScope.colorOverride == null
+      final scopeColor = listItemScope.colorBuilder?.call(context);
+      final style = scopeColor == null
           ? baseStyle
-          : baseStyle.copyWith(color: listItemScope.colorOverride);
+          : baseStyle.copyWith(color: scopeColor);
       if (!listItemScope.allowStrong) {
         return TextSpan(text: text, style: style);
       }
