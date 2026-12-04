@@ -65,7 +65,8 @@ Its use should be limited to content that requires an accurate code-like represe
 the text is displayed on a colored surface:</p>
 <pre class="language-dart"><code class="language-dart">OudsCodeText(
   text: 'const x = 1;',
-  color: OudsTheme.of(context).colorScheme(context).contentDefault,
+  colorBuilder: (context) =&gt;
+      OudsTheme.of(context).colorScheme(context).contentDefault,
 )
 </code></pre>
 <p>Multiple colors can be used simultaneously within the same text.</p>
@@ -113,14 +114,14 @@ and that the colors align with the brand’s and its entity’s visual identity.
     <h2>Constructors</h2>
     <dl class="constructor-summary-list">
         <dt id="OudsCodeText.new" class="callable">
-          <span class="name"><a href="../components_typography_ouds_code_text/OudsCodeText/OudsCodeText.html">OudsCodeText</a></span><span class="signature">({<span class="parameter" id="param-key"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/foundation/Key-class.html">Key</a>?</span> <span class="parameter-name">key</span>, </span><span class="parameter" id="param-text"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">text</span>, </span><span class="parameter" id="param-color"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-ui/Color-class.html">Color</a>?</span> <span class="parameter-name">color</span></span>})</span>
+          <span class="name"><a href="../components_typography_ouds_code_text/OudsCodeText/OudsCodeText.html">OudsCodeText</a></span><span class="signature">({<span class="parameter" id="param-key"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/foundation/Key-class.html">Key</a>?</span> <span class="parameter-name">key</span>, </span><span class="parameter" id="param-text"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">text</span>, </span><span class="parameter" id="param-colorBuilder"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-ui/Color-class.html">Color</a>?</span> <span class="parameter-name">colorBuilder</span>(<span class="parameter" id="param-context"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/BuildContext-class.html">BuildContext</a></span> <span class="parameter-name">context</span></span>)?</span>})</span>
         </dt>
         <dd>
           Creates an <a href="../components_typography_ouds_code_text/OudsCodeText-class.html">OudsCodeText</a>.
             <div class="constructor-modifier features">const</div>
         </dd>
         <dt id="OudsCodeText.rich" class="callable">
-          <span class="name"><a href="../components_typography_ouds_code_text/OudsCodeText/OudsCodeText.rich.html">OudsCodeText.rich</a></span><span class="signature">({<span class="parameter" id="rich-param-key"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/foundation/Key-class.html">Key</a>?</span> <span class="parameter-name">key</span>, </span><span class="parameter" id="rich-param-color"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-ui/Color-class.html">Color</a>?</span> <span class="parameter-name">color</span>, </span><span class="parameter" id="rich-param-text"><span>required</span> <span class="type-annotation"><a href="../components_typography_ouds_annotated_text/OudsAnnotatedText-class.html">OudsAnnotatedText</a></span> <span class="parameter-name">text</span>, </span><span class="parameter" id="rich-param-maxLines"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a>?</span> <span class="parameter-name">maxLines</span>, </span><span class="parameter" id="rich-param-textAlign"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-ui/TextAlign.html">TextAlign</a>?</span> <span class="parameter-name">textAlign</span>, </span><span class="parameter" id="rich-param-overflow"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/painting/TextOverflow.html">TextOverflow</a>?</span> <span class="parameter-name">overflow</span>, </span><span class="parameter" id="rich-param-softWrap"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a>?</span> <span class="parameter-name">softWrap</span></span>})</span>
+          <span class="name"><a href="../components_typography_ouds_code_text/OudsCodeText/OudsCodeText.rich.html">OudsCodeText.rich</a></span><span class="signature">({<span class="parameter" id="rich-param-key"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/foundation/Key-class.html">Key</a>?</span> <span class="parameter-name">key</span>, </span><span class="parameter" id="rich-param-colorBuilder"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-ui/Color-class.html">Color</a>?</span> <span class="parameter-name">colorBuilder</span>(<span class="parameter" id="param-context"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/BuildContext-class.html">BuildContext</a></span> <span class="parameter-name">context</span></span>)?, </span><span class="parameter" id="rich-param-text"><span>required</span> <span class="type-annotation"><a href="../components_typography_ouds_annotated_text/OudsAnnotatedText-class.html">OudsAnnotatedText</a></span> <span class="parameter-name">text</span>, </span><span class="parameter" id="rich-param-maxLines"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a>?</span> <span class="parameter-name">maxLines</span>, </span><span class="parameter" id="rich-param-textAlign"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-ui/TextAlign.html">TextAlign</a>?</span> <span class="parameter-name">textAlign</span>, </span><span class="parameter" id="rich-param-overflow"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/painting/TextOverflow.html">TextOverflow</a>?</span> <span class="parameter-name">overflow</span>, </span><span class="parameter" id="rich-param-softWrap"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a>?</span> <span class="parameter-name">softWrap</span></span>})</span>
         </dt>
         <dd>
           Creates an <a href="../components_typography_ouds_code_text/OudsCodeText-class.html">OudsCodeText</a> whose content is composed of multiple spans, some of which can be
@@ -136,14 +137,14 @@ of the text, e.g. to highlight a word or phrase.
       id="instance-properties">
     <h2>Properties</h2>
     <dl class="properties">
-        <dt id="color" class="property">
-  <span class="name"><a href="../components_typography_ouds_code_text/OudsCodeText/color.html">color</a></span>
-  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-ui/Color-class.html">Color</a>?</span>
+        <dt id="colorBuilder" class="property">
+  <span class="name"><a href="../components_typography_ouds_code_text/OudsCodeText/colorBuilder.html">colorBuilder</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-ui/Color-class.html">Color</a>? Function<span class="signature">(<span class="parameter" id="param-context"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/BuildContext-class.html">BuildContext</a></span> <span class="parameter-name">context</span></span>)</span>?</span>
   
 
 </dt>
 <dd>
-  An optional color override. When null, the theme's <code>contentDefault</code> color is used.
+  Resolves the base color with this widget's context on each build.
   <div class="features"><span class="feature">final</span></div>
 
 </dd>
