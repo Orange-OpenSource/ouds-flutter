@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased](https://github.com/Orange-OpenSource/ouds-flutter/compare/3.2.0...develop)
 ### Added
 ### Changed
+- [DemoApp][Library] In library, update pack icons to v2.4 ([#1045](https://github.com/Orange-OpenSource/ouds-flutter/issues/1045))
+- [Library] For documentation, update DSM references ([#996](https://github.com/Orange-OpenSource/ouds-flutter/issues/996))
+- [DemoApp][Library] update tokens 2.8.0 ([#1044](https://github.com/Orange-OpenSource/ouds-flutter/issues/1044))
 ### Fixed
 - [Library] Fix `typography` color resolution to respect the local context ([#1082](https://github.com/Orange-OpenSource/ouds-flutter/issues/1082))
 
