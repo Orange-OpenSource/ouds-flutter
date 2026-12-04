@@ -83,7 +83,7 @@ class OudsListItemDefaults {
 // Widget
 // ---------------------------------------------------------------------------
 
-/// [OUDS List Item Design Guidelines](https://r.orange.fr/r/S-ouds-doc-static-list-item)
+/// [OUDS Static List Item Design Guidelines](https://r.orange.fr/r/S-ouds-doc-static-list-item)
 ///
 /// [OUDS Navigation List Item Design Guidelines](https://r.orange.fr/r/S-ouds-doc-navigation-list-item)
 ///
@@ -1372,7 +1372,7 @@ class _OudsListItemState extends State<OudsListItem> {
         text: text.text,
         size: size,
         weight: weight,
-        color: colorOverride ?? text.color ?? color,
+        colorBuilder: (context) => colorOverride ?? text.color ?? color,
       ),
     );
   }

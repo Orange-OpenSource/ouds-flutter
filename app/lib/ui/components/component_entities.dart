@@ -13,22 +13,51 @@
 import 'dart:core';
 
 import 'package:flutter/material.dart';
+import 'package:ouds_flutter_demo/ui/utilities/component_life_cycle.dart';
 
-class Component {
-  String title;
-  Widget? customComponent;
-  String description;
-  Widget? screen;
-  List<VariantComponent>? variants;
-
-  Component(this.title, this.customComponent, this.description, this.screen);
-
-  Component.withVariant(
+/// An entry registered in the demo app component list.
+///
+/// A component exposes either a single demo screen ([SingleScreenComponent])
+/// or a list of variant demo screens ([VariantListComponent]). Registering a
+/// component with neither is impossible by construction.
+sealed class Component {
+  const Component(
     this.title,
     this.customComponent,
     this.description,
+    this.type,
+  );
+
+  final String title;
+  final Widget? customComponent;
+  final String description;
+  final ComponentType type;
+}
+
+/// A component registered with one demo [screen].
+class SingleScreenComponent extends Component {
+  const SingleScreenComponent(
+    super.title,
+    super.customComponent,
+    super.description,
+    super.type,
+    this.screen,
+  );
+
+  final Widget screen;
+}
+
+/// A component registered with a list of variant demo screens.
+class VariantListComponent extends Component {
+  const VariantListComponent(
+    super.title,
+    super.customComponent,
+    super.description,
+    super.type,
     this.variants,
   );
+
+  final List<VariantComponent> variants;
 }
 
 class VariantComponent {
