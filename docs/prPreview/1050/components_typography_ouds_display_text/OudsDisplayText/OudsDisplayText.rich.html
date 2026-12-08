@@ -56,7 +56,8 @@
       const
       <span class="name ">OudsDisplayText.rich</span>(<wbr>{<ol class="parameter-list"> <li><span class="parameter" id="rich-param-key"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/foundation/Key-class.html">Key</a>?</span> <span class="parameter-name">key</span>, </span></li>
 <li><span class="parameter" id="rich-param-text"><span>required</span> <span class="type-annotation"><a href="../../components_typography_ouds_annotated_text/OudsAnnotatedText-class.html">OudsAnnotatedText</a></span> <span class="parameter-name">text</span>, </span></li>
-<li><span class="parameter" id="rich-param-color"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-ui/Color-class.html">Color</a>?</span> <span class="parameter-name">color</span>, </span></li>
+<li><span class="parameter" id="rich-param-colorBuilder"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-ui/Color-class.html">Color</a>?</span> <span class="parameter-name">colorBuilder</span>(<ol class="parameter-list single-line"> <li><span class="parameter" id="param-context"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/BuildContext-class.html">BuildContext</a></span> <span class="parameter-name">context</span></span></li>
+</ol>)?, </span></li>
 <li><span class="parameter" id="rich-param-size"><span class="type-annotation"><a href="../../components_typography_ouds_display_text/OudsDisplayTextSize.html">OudsDisplayTextSize</a></span> <span class="parameter-name">size</span> = <span class="default-value">OudsDisplayTextSize.large</span>, </span></li>
 <li><span class="parameter" id="rich-param-maxLines"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a>?</span> <span class="parameter-name">maxLines</span>, </span></li>
 <li><span class="parameter" id="rich-param-textAlign"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-ui/TextAlign.html">TextAlign</a>?</span> <span class="parameter-name">textAlign</span>, </span></li>
@@ -78,7 +79,7 @@ part of the text, e.g. to highlight a word or phrase.</p>
   <pre class="language-dart"><code class="language-dart">const OudsDisplayText.rich({
   super.key,
   required OudsAnnotatedText text,
-  this.color,
+  this.colorBuilder,
   this.size = OudsDisplayTextSize.large,
   this.maxLines,
   this.textAlign,
@@ -113,7 +114,7 @@ part of the text, e.g. to highlight a word or phrase.</p>
 <footer>
   <span class="no-break">
     ouds_core
-      3.2.0
+      4.0.0
   </span>
   
 </footer>

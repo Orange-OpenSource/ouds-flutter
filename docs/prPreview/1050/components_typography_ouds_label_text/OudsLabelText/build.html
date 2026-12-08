@@ -115,12 +115,9 @@ Widget build(BuildContext context) {
   &#47;&#47; A disabled card always dims its text, even when a color is provided.
   final definedColor = !cardEnabled
       ? colorScheme.contentDisabled
-      : color ?? colorScheme.contentDefault;
+      : colorBuilder?.call(context) ?? colorScheme.contentDefault;
   final annotatedText = _annotatedText;
-
   final List&lt;InlineSpan&gt; children;
-  &#47;&#47; Every span (or the plain text) is run through the markdown span builder so bold, underline
-  &#47;&#47; bold and links are always supported, whether the text is plain or annotated with colors.
   if (annotatedText != null) {
     children = annotatedText.resolveSpans(context).map((span) {
       final segmentColor = cardEnabled
@@ -190,7 +187,7 @@ Widget build(BuildContext context) {
 <footer>
   <span class="no-break">
     ouds_core
-      3.2.0
+      4.0.0
   </span>
   
 </footer>
