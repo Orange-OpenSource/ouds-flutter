@@ -12,12 +12,12 @@
  */
 
 import 'package:flutter/material.dart';
+import 'package:ouds_core/components/card/internal/ouds_card_on_background_color.dart';
 import 'package:ouds_flutter_demo/l10n/app_localizations.dart';
 import 'package:ouds_flutter_demo/ui/utilities/global_enum.dart';
 
-
 enum CardContentEnum {
-  simpleContent,
+  empty,
 
   useCase;
 
@@ -32,14 +32,13 @@ extension CustomElementAppearance on CardContentEnum {
   /// Returns the display label for this content option.
   String stringValue(BuildContext context) {
     switch (this) {
-      case CardContentEnum.simpleContent:
-        return capitalizeEnumValue(CardContentEnum.simpleContent);
+      case CardContentEnum.empty:
+        return capitalizeEnumValue(CardContentEnum.empty);
       case CardContentEnum.useCase:
         return capitalizeEnumValue(CardContentEnum.useCase);
     }
   }
 }
-
 
 enum CardStyleEnum {
   filled,
@@ -64,4 +63,9 @@ extension CustomElementStyle on CardStyleEnum {
         return context.l10n.app_components_card_style_elevated_tech;
     }
   }
+}
+
+extension CardOnBackgroundColorLabel on OudsCardOnBackgroundColor {
+  /// Returns a readable label for this background option.
+  String stringValue() => capitalizeEnumValue(this);
 }

@@ -226,17 +226,34 @@ List<Component> components(BuildContext context) {
     VariantListComponent(
       context.l10n.app_components_card_tech,
       ComponentContainer(
-        child: OudsCard.filled(
-          child: SizedBox(
-            width: 360,
-            height: 124,
-            child: Padding(
-              padding: EdgeInsetsDirectional.all(
-                theme.spaceScheme(context).fixedMedium,
+        child: Column(
+          children: [
+            OudsCard.filled(
+              child: SizedBox(
+                width: 260,
+                height: 60,
+                child: Padding(
+                  padding: EdgeInsetsDirectional.all(
+                    theme.spaceScheme(context).fixedMedium,
+                  ),
+                  child: SizedBox(),
+                ),
               ),
-              child: SizedBox(),
             ),
-          ),
+            SizedBox(height: theme.spaceScheme(context).fixedSmall),
+            OudsCard.outlined(
+              child: SizedBox(
+                width: 260,
+                height: 60,
+                child: Padding(
+                  padding: EdgeInsetsDirectional.all(
+                    theme.spaceScheme(context).fixedMedium,
+                  ),
+                  child: SizedBox(),
+                ),
+              ),
+            ),
+          ],
         ),
       ),
       context.l10n.app_components_card_description_text,

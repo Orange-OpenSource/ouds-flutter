@@ -135,7 +135,7 @@ class OudsCodeText extends StatelessWidget {
     // A disabled card always dims its text, even when a color is provided.
     final definedColor = !cardEnabled
         ? colorScheme.contentDisabled
-        : colorBuilder?.call(context) ?? ?? colorScheme.contentDefault;
+        : colorBuilder?.call(context) ?? colorScheme.contentDefault;
     final annotatedText = _annotatedText;
 
     final List<InlineSpan> children;

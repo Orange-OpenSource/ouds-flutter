@@ -16,6 +16,7 @@ import 'package:flutter/material.dart';
 import 'package:ouds_core/components/bottom_sheet/internal/ouds_bottom_sheet_constants.dart';
 import 'package:ouds_core/components/bottom_sheet/internal/ouds_bottom_sheet_defaults.dart';
 import 'package:ouds_core/components/bottom_sheet/internal/ouds_bottom_sheet_theme_helper.dart';
+import 'package:ouds_core/components/card/internal/ouds_card_on_background_color.dart';
 import 'package:ouds_core/l10n/gen/ouds_localizations.dart';
 import 'package:ouds_theme_contract/ouds_theme.dart';
 
@@ -303,7 +304,14 @@ class OudsBottomSheetScaffoldState extends State<OudsBottomSheetScaffold>
                                     context,
                                     onTap: _isExpanded ? partialExpand : expand,
                                   ),
-                                Flexible(child: widget.sheetContent(context)),
+                                Flexible(
+                                  child: OudsCardOnBackgroundColorScope(
+                                    color: theme
+                                        .colorScheme(context)
+                                        .overlayModal,
+                                    child: widget.sheetContent(context),
+                                  ),
+                                ),
                               ],
                             ),
                           ),

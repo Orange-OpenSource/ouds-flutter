@@ -853,6 +853,18 @@ abstract class AppLocalizations {
   /// **'Background'**
   String get app_components_card_backgroundColor_tech;
 
+  /// No description provided for @app_components_card_onBackgroundColor_tech.
+  ///
+  /// In en, this message translates to:
+  /// **'Card on background'**
+  String get app_components_card_onBackgroundColor_tech;
+
+  /// No description provided for @app_components_card_alternativeBackground_tech.
+  ///
+  /// In en, this message translates to:
+  /// **'Alternative background'**
+  String get app_components_card_alternativeBackground_tech;
+
   /// No description provided for @app_components_card_loading_tech.
   ///
   /// In en, this message translates to:

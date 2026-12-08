@@ -12,7 +12,7 @@
  */
 
 import 'package:flutter/material.dart';
-import 'package:ouds_flutter_demo/l10n/app_localizations.dart';
+import 'package:ouds_core/components/card/internal/ouds_card_on_background_color.dart';
 import 'package:ouds_flutter_demo/ui/components/card/card_enum.dart';
 
 class _CardCustomization extends InheritedWidget {
@@ -42,9 +42,12 @@ class CardCustomization extends StatefulWidget {
 
 class CardCustomizationState extends State<CardCustomization> {
   CardStyleEnum style = CardStyleEnum.filled;
-  CardContentEnum content = CardContentEnum.useCase;
+  CardContentEnum content = CardContentEnum.empty;
   bool enabled = true;
   bool coloredBackground = true;
+  bool alternativeBackground = false;
+  OudsCardOnBackgroundColor onBackgroundColor =
+      OudsCardOnBackgroundColor.defaultColor;
   bool divider = false;
   bool skeleton = false;
   bool loading = false;
@@ -63,6 +66,16 @@ class CardCustomizationState extends State<CardCustomization> {
   /// Updates whether the card uses a colored background.
   void updateColoredBackground(bool value) {
     setState(() => coloredBackground = value);
+  }
+
+  /// Updates whether the elevated card uses its alternative background.
+  void updateAlternativeBackground(bool value) {
+    setState(() => alternativeBackground = value);
+  }
+
+  /// Updates the background shown behind an elevated card.
+  void updateOnBackgroundColor(OudsCardOnBackgroundColor value) {
+    setState(() => onBackgroundColor = value);
   }
 
   /// Updates whether the filled card displays a divider.

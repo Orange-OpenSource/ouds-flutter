@@ -32,6 +32,7 @@ class OudsCardModifier {
     required bool focused,
     required bool hovered,
     required bool backgroundColor,
+    required bool alternativeBackground,
   }) {
     final colors = OudsTheme.of(context).colorScheme(context);
     if (style == OudsCardStyle.outlined) {
@@ -48,6 +49,24 @@ class OudsCardModifier {
             ? colors.actionHover
             : colors.borderDefault,
         overlayColor: null,
+      );
+    }
+    if (style == OudsCardStyle.elevated) {
+      return (
+        borderColor: null,
+        overlayColor: !enabled
+            ? (alternativeBackground ? colors.actionSupportDisabled : null)
+            : loading
+            ? colors.actionSupportLoading
+            : pressed
+            ? colors.actionSupportPressed
+            : focused
+            ? colors.actionSupportFocus
+            : hovered
+            ? colors.actionSupportHover
+            : alternativeBackground
+            ? colors.actionSupportEnabled
+            : null,
       );
     }
     return (
@@ -69,10 +88,17 @@ class OudsCardModifier {
   }
 
   /// Returns the background color based on the card.
-  Color getBackgroundColor(OudsCardStyle style) {
-    final colorTheme = OudsTheme.of(context).colorScheme(context);
+  Color? getBackgroundColor(
+    OudsCardStyle style,
+    bool enabled,
+    bool alternativeBackground,
+  ) {
     if (style == OudsCardStyle.elevated) {
-      return colorTheme.surfacePrimary;
+
+      final cardTokens = OudsTheme.of(context).componentsTokens(context).card;
+      return enabled
+          ? cardTokens.colorBgElevatedEnabled
+          : cardTokens.colorBgElevatedDisabled;
     }
     return Colors.transparent;
   }
@@ -80,18 +106,17 @@ class OudsCardModifier {
   /// Static method to get the border radius for an action card in focus state based on the border parameter.
   /// Returns a [BorderRadius] object with the appropriate radius value.
   static BorderRadius getBorderRadiusFocus(BuildContext context) {
-    //todo will changed with the tokens of card when available 2.8
-    final button = OudsTheme.of(context).componentsTokens(context).button;
-    final buttonRounded =
+    final card = OudsTheme.of(context).componentsTokens(context).card;
+    final cardRounded =
         OudsThemeConfigModel.of(context)?.card?.rounded ?? false;
-    switch (buttonRounded) {
+    switch (cardRounded) {
       case true:
         return BorderRadius.circular(
-          button.borderRadiusRounded +
+          card.borderRadiusRounded +
               (OudsTheme.of(context).borderTokens.widthFocus / 1.2),
         );
       case false:
-        return BorderRadius.circular(button.borderRadiusDefault);
+        return BorderRadius.circular(card.borderRadiusDefault);
     }
   }
 }

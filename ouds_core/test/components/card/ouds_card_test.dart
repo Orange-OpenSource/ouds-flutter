@@ -11,11 +11,16 @@ import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:ouds_core/components/bottom_sheet/ouds_bottom_sheet_scaffold.dart';
+import 'package:ouds_core/components/bottom_sheet/ouds_modal_bottom_sheet.dart';
 import 'package:ouds_core/components/button/ouds_button.dart';
+import 'package:ouds_core/components/button/internal/ouds_button_background_modifier.dart';
+import 'package:ouds_core/components/card/internal/ouds_card_on_background_color.dart';
 import 'package:ouds_core/components/card/internal/ouds_card_surface.dart';
 import 'package:ouds_core/components/card/ouds_action_card.dart';
 import 'package:ouds_core/components/card/ouds_card.dart';
 import 'package:ouds_core/components/link/ouds_link.dart';
+import 'package:ouds_core/components/ouds_colored_box.dart';
 import 'package:ouds_core/components/progress_indicator/ouds_progress_indicator.dart';
 import 'package:ouds_core/components/skeleton/ouds_skeleton.dart';
 import 'package:ouds_core/components/switch/ouds_switch_item.dart';
@@ -68,6 +73,11 @@ Material _surface(WidgetTester tester) => tester.widget<Material>(
       )
       .first,
 );
+
+Color _defaultOnBackgroundColor(WidgetTester tester, Key key) {
+  final context = tester.element(find.byKey(key));
+  return OudsCardOnBackgroundColor.defaultColor.getValue(context);
+}
 
 void main() {
   group('OudsCard', () {
@@ -210,6 +220,42 @@ void main() {
       await tester.pumpAndSettle();
       expect(textColor(tester, 'Nested'), colors.contentDisabled);
     });
+
+    testWidgets(
+      'elevated status colors are backgrounds, not content overlays',
+      (tester) async {
+        for (final enabled in [true, false]) {
+          await tester.pumpWidget(
+            _host(
+              OudsCard.elevated(
+                enabled: enabled,
+                child: const OudsBodyText(text: 'Plan'),
+              ),
+            ),
+          );
+          final context = tester.element(find.byType(OudsCard));
+          final cardTokens = OudsTheme.of(
+            context,
+          ).componentsTokens(context).card;
+          final expectedColor = enabled
+              ? cardTokens.colorBgElevatedEnabled
+              : cardTokens.colorBgElevatedDisabled;
+
+          expect(_surface(tester).color, expectedColor);
+          expect(find.text('Plan'), findsOneWidget);
+          expect(
+            find.descendant(
+              of: find.byType(OudsCardSurface),
+              matching: find.byWidgetPredicate(
+                (widget) =>
+                    widget is ColoredBox && widget.color == expectedColor,
+              ),
+            ),
+            findsNothing,
+          );
+        }
+      },
+    );
 
     testWidgets('disabled card disables control items', (tester) async {
       var changes = 0;
@@ -393,11 +439,12 @@ void main() {
     });
 
     testWidgets(
-      'has one named semantic action, with presentation-only slot',
+      'keeps the card action and exposes interactive child actions',
       (tester) async {
         final handle = tester.ensureSemantics();
         var primary = 0;
-        var nested = 0;
+        var buttonAction = 0;
+        var linkAction = 0;
         await tester.pumpWidget(
           _host(
             OudsActionCard.elevated(
@@ -410,7 +457,11 @@ void main() {
                   OudsButton(
                     label: 'Activate',
                     appearance: OudsButtonAppearance.strong,
-                    onPressed: () => nested++,
+                    onPressed: () => buttonAction++,
+                  ),
+                  OudsLink(
+                    label: 'Manage options',
+                    onPressed: () => linkAction++,
                   ),
                 ],
               ),
@@ -424,16 +475,50 @@ void main() {
         expect(node.label, 'Activate your eSIM');
         expect(node.flagsCollection.isButton, isTrue);
         expect(node.getSemanticsData().hasAction(SemanticsAction.tap), isTrue);
-        expect(find.bySemanticsLabel('Activate'), findsNothing);
+        expect(find.bySemanticsLabel('Activate'), findsOneWidget);
+        expect(find.bySemanticsLabel('Manage options'), findsOneWidget);
         expect(
-          find.bySemanticsLabel('Instructions for activating your eSIM'),
-          findsNothing,
+          tester
+              .getSemantics(find.bySemanticsLabel('Activate'))
+              .getSemanticsData()
+              .hasAction(SemanticsAction.tap),
+          isTrue,
+        );
+        final buttonNode = tester.getSemantics(
+          find.bySemanticsLabel('Activate'),
+        );
+        final linkNode = tester.getSemantics(
+          find.bySemanticsLabel('Manage options'),
         );
 
         await tester.tap(find.text('Activate'));
         await tester.pumpAndSettle();
+        expect(primary, 0);
+        expect(buttonAction, 1);
+        expect(linkAction, 0);
+        await tester.tap(find.text('Manage options'));
+        await tester.pumpAndSettle();
+        expect(primary, 0);
+        expect(buttonAction, 1);
+        expect(linkAction, 1);
+        for (final node in [buttonNode, linkNode]) {
+          tester.binding.performSemanticsAction(
+            SemanticsActionEvent(
+              type: SemanticsAction.tap,
+              viewId: tester.view.viewId,
+              nodeId: node.id,
+            ),
+          );
+        }
+        await tester.pumpAndSettle();
+        expect(primary, 0);
+        expect(buttonAction, 2);
+        expect(linkAction, 2);
+
+        await tester.tap(find.text('Instructions for activating your eSIM'));
+        await tester.pumpAndSettle();
         expect(primary, 1);
-        expect(nested, 0);
+
         tester.binding.performSemanticsAction(
           SemanticsActionEvent(
             type: SemanticsAction.tap,
@@ -443,17 +528,8 @@ void main() {
         );
         await tester.pumpAndSettle();
         expect(primary, 2);
-        expect(nested, 0);
-
-        await tester.sendKeyEvent(LogicalKeyboardKey.tab);
-        await tester.sendKeyEvent(LogicalKeyboardKey.enter);
-        await tester.pumpAndSettle();
-        expect(primary, 3);
-        expect(nested, 0);
-        await tester.sendKeyEvent(LogicalKeyboardKey.space);
-        await tester.pumpAndSettle();
-        expect(primary, 4);
-        expect(nested, 0);
+        expect(buttonAction, 2);
+        expect(linkAction, 2);
         handle.dispose();
       },
       variant: TargetPlatformVariant({
@@ -720,7 +796,6 @@ void main() {
             ),
             OudsCardStyle.elevated => OudsCard.elevated(
               divider: true,
-              backgroundColor: true,
               child: const SizedBox(height: 100),
             ),
           };
@@ -745,7 +820,8 @@ void main() {
           expect(material.color, switch (style) {
             OudsCardStyle.filled ||
             OudsCardStyle.outlined => Colors.transparent,
-            OudsCardStyle.elevated => theme.colorScheme(context).surfacePrimary,
+            OudsCardStyle.elevated =>
+              theme.componentsTokens(context).card.colorBgElevatedEnabled,
           });
           final shape = material.shape! as RoundedRectangleBorder;
           expect(
@@ -798,6 +874,121 @@ void main() {
       expect(
         tester.getSize(find.byType(OudsActionCard)).height,
         greaterThan(48),
+      );
+    });
+  });
+
+  group('OudsCardOnBackgroundColor', () {
+    testWidgets('keeps strong button press state orange on inverse-low', (
+      tester,
+    ) async {
+      const key = ValueKey('inverse-low-button-probe');
+      await tester.pumpWidget(
+        _host(
+          OudsColoredBox(
+            color: OudsColoredBoxColor.backgroundInverseLow,
+            child: Builder(key: key, builder: (context) => const SizedBox()),
+          ),
+          mode: ThemeMode.dark,
+        ),
+      );
+
+      final context = tester.element(find.byKey(key));
+      final theme = OudsTheme.of(context);
+      final pressedColor = OudsButtonBackgroundModifier.resolveBackgroundColor(
+        context,
+        OudsButtonAppearance.strong,
+        null,
+      ).resolve({WidgetState.pressed});
+
+      expect(pressedColor, theme.colorScheme(context).actionPressed);
+    });
+
+    testWidgets('keeps inverse-low elevated card surfaces gray in dark mode', (
+      tester,
+    ) async {
+      await tester.pumpWidget(
+        _host(
+          OudsColoredBox(
+            color: OudsColoredBoxColor.backgroundInverseLow,
+            child: OudsCard.elevated(
+              child: const SizedBox(height: 48, child: Text('Card')),
+            ),
+          ),
+          mode: ThemeMode.dark,
+        ),
+      );
+
+      final cardContext = tester.element(find.byType(OudsCard));
+      expect(OudsTheme.modeOf(cardContext), ThemeMode.dark);
+      expect(_surface(tester).color, const Color(0x0affffff));
+    });
+
+    testWidgets('detects an OudsColoredBox background', (tester) async {
+      const key = ValueKey('colored-box-probe');
+      await tester.pumpWidget(
+        _host(
+          OudsColoredBox(
+            color: OudsColoredBoxColor.backgroundSecondary,
+            child: Builder(key: key, builder: (context) => const SizedBox()),
+          ),
+        ),
+      );
+
+      final context = tester.element(find.byKey(key));
+      expect(
+        _defaultOnBackgroundColor(tester, key),
+        OudsTheme.of(context).colorScheme(context).bgSecondary,
+      );
+    });
+
+    testWidgets('uses the modal overlay in a persistent bottom sheet', (
+      tester,
+    ) async {
+      const key = ValueKey('persistent-sheet-probe');
+      await tester.pumpWidget(
+        _host(
+          OudsBottomSheetScaffold(
+            sheetContent: (_) =>
+                Builder(key: key, builder: (context) => const SizedBox()),
+            content: (_) => const SizedBox(),
+          ),
+        ),
+      );
+
+      final context = tester.element(find.byKey(key));
+      expect(
+        _defaultOnBackgroundColor(tester, key),
+        OudsTheme.of(context).colorScheme(context).overlayModal,
+      );
+    });
+
+    testWidgets('uses the modal overlay in a modal bottom sheet', (
+      tester,
+    ) async {
+      const key = ValueKey('modal-sheet-probe');
+      await tester.pumpWidget(
+        _host(
+          Builder(
+            builder: (context) => TextButton(
+              onPressed: () async {
+                await OudsModalBottomSheet(
+                  builder: (_) =>
+                      Builder(key: key, builder: (context) => const SizedBox()),
+                ).show(context: context);
+              },
+              child: const Text('Open sheet'),
+            ),
+          ),
+        ),
+      );
+      await tester.tap(find.text('Open sheet'));
+      await tester.pumpAndSettle();
+
+      final context = tester.element(find.byKey(key));
+      expect(
+        _defaultOnBackgroundColor(tester, key),
+        OudsTheme.of(context).colorScheme(context).overlayModal,
       );
     });
   });

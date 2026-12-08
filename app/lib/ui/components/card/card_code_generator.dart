@@ -11,10 +11,7 @@
  * //
  */
 
-import 'dart:convert';
-
 import 'package:flutter/material.dart';
-import 'package:ouds_flutter_demo/l10n/app_localizations.dart';
 import 'package:ouds_flutter_demo/ui/components/card/card_customization.dart';
 import 'package:ouds_flutter_demo/ui/components/card/card_enum.dart';
 
@@ -31,28 +28,24 @@ class CardCodeGenerator {
       (false, CardStyleEnum.outlined) => 'OudsCard.outlined',
       (false, CardStyleEnum.elevated) => 'OudsCard.elevated',
     };
-    final semanticsLabel =
-        context.l10n.app_components_card_actionCard_semantics_a11y;
+
     final properties = <String>[
-      if (actionCard)
-        'semanticsLabel: ${_stringLiteral(semanticsLabel)}'
       'enabled: ${state.enabled}',
-      if (style != CardStyleEnum.outlined)
+      if (style == CardStyleEnum.filled)
         'backgroundColor: ${state.coloredBackground}',
+      if (style == CardStyleEnum.elevated)
+        'onBackgroundColor: OudsCardOnBackgroundColor.${state.onBackgroundColor.name}',
+      if (style == CardStyleEnum.elevated)
+        'alternativeBackground: ${state.alternativeBackground}',
       if (style == CardStyleEnum.filled) 'divider: ${state.divider}',
       if (state.skeleton) 'skeleton: OudsSkeleton()',
       if (actionCard) ...[
         'onPressed: () {}',
-        if (state.loading)
-          'loader: OudsCardLoader()',
+        if (state.loading) 'loader: OudsCardLoader()',
       ],
-      'child: /* custom widget */ ',
+      'child: /* custom content */ ',
     ];
 
     return '$component(\n${properties.map((line) => '  $line').join(',\n')}\n)';
   }
-
-  /// Escapes [value] as a Dart string literal.
-  static String _stringLiteral(String value) =>
-      jsonEncode(value).replaceAll(r'$', r'\$');
 }

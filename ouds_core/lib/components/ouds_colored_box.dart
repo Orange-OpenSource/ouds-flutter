@@ -22,6 +22,10 @@ import 'package:ouds_theme_contract/ouds_theme.dart';
 ///
 /// Moreover, the colors of several OUDS components are also automatically adjusted.
 /// Some tokens associated with these specific colors can be customized and are identified with the `Mono` suffix (for instance [OudsButtonTokens.colorBgDefaultEnabledMono]).
+/// Descendants are marked as being on a colored surface, and inverse background
+/// and surface colors switch the content to the opposite theme mode.
+/// Descendant elevated cards using `OudsCardOnBackgroundColor.defaultColor`
+/// automatically resolve this box's background color.
 ///
 /// [color] The background color of the colored box.
 /// [child] content The content of this colored box.
@@ -65,7 +69,17 @@ class OudsColoredBox extends StatelessWidget {
 
 ///Represents the possible background colors of an [OudsColoredBox].
 enum OudsColoredBoxColor {
+  backgroundInverseHigh,
+  backgroundInverseLow,
+  backgroundPrimary,
+  backgroundSecondary,
+  backgroundTertiary,
   brandPrimary,
+  brandSecondary,
+  brandTertiary,
+  overlayDropdown,
+  overlayModal,
+  overlayTooltip,
   statusAccentEmphasized,
   statusAccentMuted,
   statusInfoEmphasized,
@@ -77,7 +91,12 @@ enum OudsColoredBoxColor {
   statusPositiveEmphasized,
   statusPositiveMuted,
   statusWarningEmphasized,
-  statusWarningMuted;
+  statusWarningMuted,
+  surfaceInverseHigh,
+  surfaceInverseLow,
+  surfacePrimary,
+  surfaceSecondary,
+  surfaceTertiary;
 
   Color getValue(BuildContext context) {
     final theme = OudsTheme.of(context);
@@ -109,6 +128,36 @@ enum OudsColoredBoxColor {
         return theme.colorScheme(context).surfaceStatusWarningEmphasized;
       case OudsColoredBoxColor.statusWarningMuted:
         return theme.colorScheme(context).surfaceStatusWarningMuted;
+      case OudsColoredBoxColor.backgroundInverseHigh:
+        return theme.colorScheme(context).bgInverseHigh;
+      case OudsColoredBoxColor.backgroundInverseLow:
+        return theme.colorScheme(context).bgInverseLow;
+      case OudsColoredBoxColor.backgroundPrimary:
+        return theme.colorScheme(context).bgPrimary;
+      case OudsColoredBoxColor.backgroundSecondary:
+        return theme.colorScheme(context).bgSecondary;
+      case OudsColoredBoxColor.backgroundTertiary:
+        return theme.colorScheme(context).bgTertiary;
+      case OudsColoredBoxColor.brandSecondary:
+        return theme.colorScheme(context).surfaceBrandSecondary;
+      case OudsColoredBoxColor.brandTertiary:
+        return theme.colorScheme(context).surfaceBrandTertiary;
+      case OudsColoredBoxColor.overlayDropdown:
+        return theme.colorScheme(context).overlayDropdown;
+      case OudsColoredBoxColor.overlayModal:
+        return theme.colorScheme(context).overlayModal;
+      case OudsColoredBoxColor.overlayTooltip:
+        return theme.colorScheme(context).overlayTooltip;
+      case OudsColoredBoxColor.surfaceInverseHigh:
+        return theme.colorScheme(context).surfaceInverseHigh;
+      case OudsColoredBoxColor.surfaceInverseLow:
+        return theme.colorScheme(context).surfaceInverseLow;
+      case OudsColoredBoxColor.surfacePrimary:
+        return theme.colorScheme(context).surfacePrimary;
+      case OudsColoredBoxColor.surfaceSecondary:
+        return theme.colorScheme(context).surfaceSecondary;
+      case OudsColoredBoxColor.surfaceTertiary:
+        return theme.colorScheme(context).surfaceTertiary;
     }
   }
 }

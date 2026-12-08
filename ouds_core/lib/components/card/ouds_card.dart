@@ -10,6 +10,7 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:ouds_core/components/card/internal/ouds_card_on_background_color.dart';
 import 'package:ouds_core/components/card/internal/ouds_card_surface.dart';
 import 'package:ouds_core/components/card/internal/ouds_card_style.dart';
 import 'package:ouds_core/components/skeleton/ouds_skeleton.dart';
@@ -57,11 +58,13 @@ class OudsCard extends StatelessWidget {
     super.key,
     required this.child,
     this.enabled = true,
-    this.backgroundColor = true,
+    this.onBackgroundColor,
+    this.alternativeBackground = false,
     this.divider = false,
     this.skeleton,
     this.semanticsLabel,
   }) : _style = OudsCardStyle.elevated,
+       backgroundColor = true,
        assert(semanticsLabel == null || semanticsLabel != '');
 
   /// Creates a filled content card.
@@ -74,6 +77,8 @@ class OudsCard extends StatelessWidget {
     this.skeleton,
     this.semanticsLabel,
   }) : _style = OudsCardStyle.filled,
+       onBackgroundColor = null,
+       alternativeBackground = false,
        assert(semanticsLabel == null || semanticsLabel != '');
 
   /// Creates an outlined content card.
@@ -86,6 +91,8 @@ class OudsCard extends StatelessWidget {
     this.skeleton,
     this.semanticsLabel,
   }) : _style = OudsCardStyle.outlined,
+       onBackgroundColor = null,
+       alternativeBackground = false,
        assert(semanticsLabel == null || semanticsLabel != '');
 
   /// Content with independently accessible actions and caller-defined padding.
@@ -110,6 +117,12 @@ class OudsCard extends StatelessWidget {
   /// A placeholder displayed instead of the card while content is loading.
   final OudsSkeleton? skeleton;
 
+  /// The background color on which the elevated card is displayed among [OudsCardOnBackgroundColor].
+  final OudsCardOnBackgroundColor? onBackgroundColor;
+
+  /// Controls the display of the alternative color background which provide a different visual appearance. Defaults to `false`.
+  final bool alternativeBackground;
+
   @override
   Widget build(BuildContext context) => OudsCardSurface(
     semanticsLabel: semanticsLabel,
@@ -118,6 +131,8 @@ class OudsCard extends StatelessWidget {
     backgroundColor: backgroundColor,
     divider: divider,
     skeleton: skeleton,
+    onBackgroundColor: onBackgroundColor,
+    alternativeBackground: alternativeBackground,
     child: child,
   );
 }

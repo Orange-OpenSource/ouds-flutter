@@ -13,13 +13,14 @@
 
 import 'package:flutter/material.dart';
 import 'package:ouds_core/components/button/ouds_button.dart';
+import 'package:ouds_core/components/card/internal/ouds_card_on_background_color.dart';
 import 'package:ouds_core/components/card/ouds_action_card.dart';
 import 'package:ouds_core/components/card/ouds_card.dart';
 import 'package:ouds_core/components/common/ouds_icon_status.dart';
+import 'package:ouds_core/components/ouds_colored_box.dart';
 import 'package:ouds_core/components/skeleton/ouds_skeleton.dart';
 import 'package:ouds_core/components/tag/ouds_tag.dart';
 import 'package:ouds_core/components/typography/ouds_annotated_text.dart';
-import 'package:ouds_core/components/typography/ouds_body_text.dart';
 import 'package:ouds_core/components/typography/ouds_heading_text.dart';
 import 'package:ouds_core/components/typography/ouds_label_text.dart';
 import 'package:ouds_flutter_demo/l10n/app_localizations.dart';
@@ -29,6 +30,7 @@ import 'package:ouds_flutter_demo/ui/components/card/card_customization.dart';
 import 'package:ouds_flutter_demo/ui/components/card/card_enum.dart';
 import 'package:ouds_flutter_demo/ui/utilities/code.dart';
 import 'package:ouds_flutter_demo/ui/utilities/customizable/customizable_chips.dart';
+import 'package:ouds_flutter_demo/ui/utilities/customizable/customizable_dropdown_menu.dart';
 import 'package:ouds_flutter_demo/ui/utilities/customizable/customizable_section.dart';
 import 'package:ouds_flutter_demo/ui/utilities/customizable/customizable_switch.dart';
 import 'package:ouds_flutter_demo/ui/utilities/detail_screen_header.dart';
@@ -37,6 +39,23 @@ import 'package:ouds_flutter_demo/ui/utilities/light_dark_box.dart';
 import 'package:ouds_flutter_demo/ui/utilities/reference_design_version_component.dart';
 import 'package:ouds_flutter_demo/ui/utilities/sheets_bottom/customize_bottom_sheet.dart';
 import 'package:ouds_theme_contract/ouds_theme.dart';
+
+OudsColoredBoxColor? _toOudsColoredBoxColor(OudsCardOnBackgroundColor color) =>
+    switch (color) {
+      OudsCardOnBackgroundColor.defaultColor => null,
+      OudsCardOnBackgroundColor.backgroundPrimary =>
+        OudsColoredBoxColor.backgroundPrimary,
+      OudsCardOnBackgroundColor.backgroundSecondary =>
+        OudsColoredBoxColor.backgroundSecondary,
+      OudsCardOnBackgroundColor.backgroundTertiary =>
+        OudsColoredBoxColor.backgroundTertiary,
+      OudsCardOnBackgroundColor.backgroundInverseLow =>
+        OudsColoredBoxColor.backgroundInverseLow,
+      OudsCardOnBackgroundColor.backgroundInverseHigh =>
+        OudsColoredBoxColor.backgroundInverseHigh,
+      OudsCardOnBackgroundColor.overlayModalSheet =>
+        OudsColoredBoxColor.overlayModal,
+    };
 
 /// Demo and customization screen for either card variant.
 class CardDemoScreen extends StatelessWidget {
@@ -114,8 +133,15 @@ class _CardDemo extends StatelessWidget {
     final card = actionCard
         ? _buildActionCard(context, state, backgroundColor)
         : _buildContentCard(context, state, backgroundColor);
+    final demoContentOnColor = state.style == CardStyleEnum.elevated
+        ? _toOudsColoredBoxColor(state.onBackgroundColor)
+        : null;
 
-    return LightDarkBox(hasConstrainedMaxWidthOption: true, child: card);
+    if (demoContentOnColor != null) {
+      return OudsColoredBox(color: demoContentOnColor, child: card);
+    }
+
+    return LightDarkBox(hasConstrainedMaxWidthOption: false, child: card);
   }
 
   /// Builds the selected action-card variant.
@@ -126,9 +152,7 @@ class _CardDemo extends StatelessWidget {
   ) {
     final semanticsLabel =
         context.l10n.app_components_card_actionCard_semantics_a11y;
-    final loader = state.loading
-        ? OudsCardLoader()
-        : null;
+    final loader = state.loading ? OudsCardLoader() : null;
     final skeleton = state.skeleton ? OudsSkeleton() : null;
     return switch (state.style) {
       CardStyleEnum.filled => OudsActionCard.filled(
@@ -155,7 +179,8 @@ class _CardDemo extends StatelessWidget {
         semanticsLabel: semanticsLabel,
         onPressed: () {},
         enabled: state.enabled,
-        backgroundColor: backgroundColor,
+        onBackgroundColor: state.onBackgroundColor,
+        alternativeBackground: state.alternativeBackground,
         divider: state.divider,
         loader: loader,
         skeleton: skeleton,
@@ -188,7 +213,8 @@ class _CardDemo extends StatelessWidget {
       ),
       CardStyleEnum.elevated => OudsCard.elevated(
         enabled: state.enabled,
-        backgroundColor: backgroundColor,
+        onBackgroundColor: state.onBackgroundColor,
+        alternativeBackground: state.alternativeBackground,
         divider: state.divider,
         skeleton: skeleton,
         child: _CardContent(state),
@@ -205,31 +231,20 @@ class _CardContent extends StatelessWidget {
   /// Sizes and displays the card's selected example content.
   @override
   Widget build(BuildContext context) {
-    return SizedBox(width: 360, child: _cardContent(context));
+    return SizedBox(width: 300, child: _cardContent(context));
   }
 
   /// Chooses between the use-case example and the simple content placeholder.
   Widget _cardContent(BuildContext context) {
-    if(state.content == CardContentEnum.useCase) {
+    if (state.content == CardContentEnum.useCase) {
       return _content(context);
-    }else{
-      final theme = OudsTheme.of(context);
-      return SizedBox(
-        width: double.infinity,
-        child: Container(
-          padding: EdgeInsetsDirectional.all(
-            theme.spaceScheme(context).fixedFiveExtraLarge,
-          ),
-          alignment: Alignment.center,
-          color: theme.colorScheme(context).surfaceStatusInfoMuted,
-          child: OudsLabelText(text: context.l10n.app_components_common_content_tech, weight: OudsTextWeight.moderate,),
-        ),
-      );
+    } else {
+      return SizedBox(height: 80);
     }
   }
 
   /// Builds the product example shown inside the card.
-  Widget _content(BuildContext context){
+  Widget _content(BuildContext context) {
     final theme = OudsTheme.of(context);
 
     return Column(
@@ -280,6 +295,8 @@ class _CustomizationContentState extends State<_CustomizationContent> {
   @override
   Widget build(BuildContext context) {
     final state = CardCustomization.of(context)!;
+    final theme = OudsTheme.of(context);
+
     return CustomizableSection(
       children: [
         CustomizableChips<CardStyleEnum>(
@@ -294,11 +311,41 @@ class _CustomizationContentState extends State<_CustomizationContent> {
           value: state.enabled,
           onChanged: state.updateEnabled,
         ),
-        if (state.style != CardStyleEnum.outlined)
+        if (state.style == CardStyleEnum.filled)
           CustomizableSwitch(
             title: context.l10n.app_components_card_backgroundColor_tech,
             value: state.coloredBackground,
             onChanged: state.enabled ? state.updateColoredBackground : null,
+          ),
+        if (state.style == CardStyleEnum.elevated)
+          CustomizationDropdownMenu<OudsCardOnBackgroundColor>(
+            label: context.l10n.app_components_card_onBackgroundColor_tech,
+            options: OudsCardOnBackgroundColor.values,
+            selectedItemIndex: state.onBackgroundColor.index,
+            selectedOption: state.onBackgroundColor,
+            getText: (option) => option.stringValue(),
+            onSelectionChange: (value, _) {
+              state.updateOnBackgroundColor(value);
+            },
+            itemLeadingIcons: OudsCardOnBackgroundColor.values.map((option) {
+              return () => Container(
+                width: theme.spaceScheme(context).fixedSmall,
+                height: theme.spaceScheme(context).fixedSmall,
+                decoration: BoxDecoration(
+                  color: option.getValue(context),
+                  border: Border.all(
+                    color: theme.colorScheme(context).actionEnabled,
+                    width: 1,
+                  ),
+                ),
+              );
+            }).toList(),
+          ),
+        if (state.style == CardStyleEnum.elevated)
+          CustomizableSwitch(
+            title: context.l10n.app_components_card_alternativeBackground_tech,
+            value: state.alternativeBackground,
+            onChanged: state.enabled ? state.updateAlternativeBackground : null,
           ),
         if (state.style == CardStyleEnum.filled)
           CustomizableSwitch(

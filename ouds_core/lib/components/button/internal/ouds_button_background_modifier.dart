@@ -17,6 +17,7 @@ import 'package:flutter/material.dart';
 import 'package:ouds_core/components/button/internal/ouds_button_control_state.dart';
 import 'package:ouds_core/components/button/internal/ouds_button_loading_modifier.dart';
 import 'package:ouds_core/components/button/ouds_button.dart';
+import 'package:ouds_core/components/internal/ouds_colored_box_scope.dart';
 import 'package:ouds_theme_contract/ouds_theme.dart';
 
 /// Used to apply the right background color associated to the appearance and style
@@ -138,6 +139,9 @@ class OudsButtonBackgroundModifier {
     final onColoredSurface = OudsTheme.isOnColoredSurfaceOf(context);
     switch (appearance) {
       case OudsButtonAppearance.strong:
+        if (OudsColoredBoxScope.isOnInverseLowSurfaceOf(context)) {
+          return theme.colorScheme(context).actionPressed;
+        }
         return onColoredSurface
             ? theme.componentsTokens(context).buttonMono.colorBgStrongPressed
             : theme.colorScheme(context).actionPressed;

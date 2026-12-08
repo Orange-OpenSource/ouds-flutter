@@ -428,6 +428,13 @@ class AppLocalizationsFr extends AppLocalizations {
   String get app_components_card_backgroundColor_tech => 'Background';
 
   @override
+  String get app_components_card_onBackgroundColor_tech => 'Card on background';
+
+  @override
+  String get app_components_card_alternativeBackground_tech =>
+      'Alternative background';
+
+  @override
   String get app_components_card_loading_tech => 'Loading';
 
   @override

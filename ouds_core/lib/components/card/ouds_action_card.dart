@@ -10,6 +10,7 @@
 library;
 
 import 'package:flutter/material.dart';
+import 'package:ouds_core/components/card/internal/ouds_card_on_background_color.dart';
 import 'package:ouds_core/components/card/internal/ouds_card_surface.dart';
 import 'package:ouds_core/components/card/internal/ouds_card_style.dart';
 import 'package:ouds_core/components/skeleton/ouds_skeleton.dart';
@@ -31,7 +32,6 @@ export 'package:ouds_core/components/card/internal/ouds_card_style.dart';
 class OudsCardLoader {
   /// Creates an or indeterminate card loading indicator.
   const OudsCardLoader();
-
 }
 
 ///
@@ -40,7 +40,8 @@ class OudsCardLoader {
 /// **Reference design version: 1.0.0.**
 ///
 /// An action card groups related information in an interactive surface and
-/// performs one primary action or navigates to a destination.
+/// performs one primary action or navigates to a destination. Interactive
+/// controls in [child], such as buttons and links, remain independently usable.
 ///
 /// A null [onPressed] or false [enabled] disables the card. A [loader] replaces
 /// content without changing layout and temporarily prevents activation.
@@ -77,11 +78,13 @@ class OudsActionCard extends StatelessWidget {
     required this.onPressed,
     required this.child,
     this.enabled = true,
-    this.backgroundColor = true,
+    this.onBackgroundColor,
+    this.alternativeBackground = false,
     this.divider = false,
     this.loader,
     this.skeleton,
   }) : _style = OudsCardStyle.elevated,
+       backgroundColor = true,
        assert(semanticsLabel != '');
 
   /// Creates a filled single-action card.
@@ -96,6 +99,8 @@ class OudsActionCard extends StatelessWidget {
     this.loader,
     this.skeleton,
   }) : _style = OudsCardStyle.filled,
+       onBackgroundColor = null,
+       alternativeBackground = false,
        assert(semanticsLabel != '');
 
   /// Creates an outlined single-action card.
@@ -110,6 +115,8 @@ class OudsActionCard extends StatelessWidget {
     this.loader,
     this.skeleton,
   }) : _style = OudsCardStyle.outlined,
+       onBackgroundColor = null,
+       alternativeBackground = false,
        assert(semanticsLabel != '');
 
   /// A concise, localized accessible name describing the card's action.
@@ -140,17 +147,25 @@ class OudsActionCard extends StatelessWidget {
   /// A placeholder displayed instead of the card while content is loading.
   final OudsSkeleton? skeleton;
 
+  /// The background color on which the elevated card is displayed among [OudsCardOnBackgroundColor].
+  final OudsCardOnBackgroundColor? onBackgroundColor;
+
+  /// Controls the display of the alternative color background which provide a different visual appearance. Defaults to `false`.
+  final bool alternativeBackground;
+
   @override
   Widget build(BuildContext context) => OudsCardSurface(
     semanticsLabel: semanticsLabel,
     actionable: true,
     onPressed: onPressed,
     style: _style,
+    onBackgroundColor: onBackgroundColor,
     enabled: enabled,
     backgroundColor: backgroundColor,
     divider: divider,
     loader: loader,
     skeleton: skeleton,
+    alternativeBackground: alternativeBackground,
     child: child,
   );
 }

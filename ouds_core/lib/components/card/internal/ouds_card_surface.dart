@@ -11,11 +11,11 @@ library;
 
 import 'package:flutter/material.dart';
 import 'package:ouds_core/components/card/internal/ouds_card_modifier.dart';
+import 'package:ouds_core/components/card/internal/ouds_card_on_background_color.dart';
 import 'package:ouds_core/components/card/internal/ouds_card_scope.dart';
 import 'package:ouds_core/components/card/ouds_action_card.dart';
 import 'package:ouds_core/components/common/OudsBorder.dart';
 import 'package:ouds_core/components/common/ouds_icon_status.dart';
-import 'package:ouds_core/components/progress_indicator/internal/ouds_progress_indicator_utils.dart';
 import 'package:ouds_core/components/progress_indicator/ouds_progress_indicator.dart';
 import 'package:ouds_core/components/skeleton/internal/ouds_skeleton_layout.dart';
 import 'package:ouds_core/components/skeleton/ouds_skeleton.dart';
@@ -31,11 +31,13 @@ class OudsCardSurface extends StatefulWidget {
     this.actionable = false,
     this.onPressed,
     this.style = OudsCardStyle.filled,
+    this.onBackgroundColor = OudsCardOnBackgroundColor.defaultColor,
     this.enabled = true,
     this.backgroundColor = true,
     this.divider = false,
     this.loader,
     this.skeleton,
+    this.alternativeBackground = false,
   });
 
   final String? semanticsLabel;
@@ -48,6 +50,8 @@ class OudsCardSurface extends StatefulWidget {
   final bool divider;
   final OudsCardLoader? loader;
   final OudsSkeleton? skeleton;
+  final OudsCardOnBackgroundColor? onBackgroundColor;
+  final bool alternativeBackground;
 
   @override
   State<OudsCardSurface> createState() => _OudsCardSurfaceState();
@@ -113,6 +117,7 @@ class _OudsCardSurfaceState extends State<OudsCardSurface> {
                 focused: focused,
                 hovered: hovered,
                 backgroundColor: widget.backgroundColor,
+                alternativeBackground: widget.alternativeBackground,
               );
 
           final surfaceShape = shape.copyWith(
@@ -127,12 +132,19 @@ class _OudsCardSurfaceState extends State<OudsCardSurface> {
           final cardBorderRadius = OudsCardModifier.getBorderRadiusFocus(
             context,
           );
+
+          final cardColor = cardModifier.getBackgroundColor(
+            widget.style,
+            enabled,
+            widget.alternativeBackground,
+          );
+
           final content = ExcludeFocus(
-            excluding: widget.actionable || !interactive,
+            excluding: !interactive,
             child: AbsorbPointer(
-              absorbing: widget.actionable || !interactive,
+              absorbing: !interactive,
               child: ExcludeSemantics(
-                excluding: widget.actionable || loading,
+                excluding: (widget.actionable && !interactive) || loading,
                 child: Visibility(
                   visible: !loading,
                   maintainSize: true,
@@ -226,14 +238,10 @@ class _OudsCardSurfaceState extends State<OudsCardSurface> {
                   child: body,
                 )
               : body;
-          final cardColor = cardModifier.getBackgroundColor(widget.style);
-          final shadowColor = theme
-              .colorScheme(context)
-              .contentOnActionSelected; //todo change to ouds/elevation/color/raised
+
           final card = switch (widget.style) {
             OudsCardStyle.filled => Card.filled(
               color: cardColor,
-              shadowColor: shadowColor,
               surfaceTintColor: Colors.transparent,
               elevation: theme.elevationTokens.none,
               shape: surfaceShape,
@@ -243,7 +251,6 @@ class _OudsCardSurfaceState extends State<OudsCardSurface> {
             ),
             OudsCardStyle.outlined => Card.outlined(
               color: cardColor,
-              shadowColor: shadowColor,
               surfaceTintColor: Colors.transparent,
               elevation: theme.elevationTokens.none,
               shape: surfaceShape,
@@ -253,7 +260,6 @@ class _OudsCardSurfaceState extends State<OudsCardSurface> {
             ),
             OudsCardStyle.elevated => Card(
               color: cardColor,
-              shadowColor: shadowColor,
               surfaceTintColor: Colors.transparent,
               elevation: theme.elevationTokens.raised,
               shape: surfaceShape,
@@ -265,7 +271,7 @@ class _OudsCardSurfaceState extends State<OudsCardSurface> {
 
           return Semantics(
             container: true,
-            explicitChildNodes: !widget.actionable,
+            explicitChildNodes: true,
             label: widget.semanticsLabel,
             button: widget.actionable ? true : null,
             enabled: widget.actionable || !enabled ? interactive : null,
