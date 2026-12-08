@@ -111,7 +111,8 @@ and</li>
 Widget build(BuildContext context) {
   final style = textStyle(context);
   final definedColor =
-      color ?? OudsTheme.of(context).colorScheme(context).contentDefault;
+      colorBuilder?.call(context) ??
+      OudsTheme.of(context).colorScheme(context).contentDefault;
   final annotatedText = _annotatedText;
   final Text textWidget;
   &#47;&#47; Every span (or the plain text) is run through the markdown span builder so bold, underline
