@@ -31,7 +31,7 @@ void main() {
     testWidgets('applies the color override when provided', (tester) async {
       await tester.pumpWidget(
         testableWidget(
-          const OudsCodeText(text: 'Colored text', color: Colors.red),
+          OudsCodeText(text: 'Colored text', colorBuilder: (_) => Colors.red),
         ),
       );
 

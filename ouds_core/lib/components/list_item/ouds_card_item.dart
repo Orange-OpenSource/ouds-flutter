@@ -20,7 +20,6 @@ import 'package:ouds_core/components/list_item/internal/ouds_list_item_types.dar
 import 'package:ouds_core/components/list_item/leading/ouds_list_item_leading.dart';
 import 'package:ouds_core/components/list_item/ouds_list_item.dart';
 import 'package:ouds_core/components/list_item/trailing/ouds_list_item_trailing.dart';
-import 'package:ouds_core/components/skeleton/ouds_skeleton.dart';
 
 /// Default values for [OudsCardItem].
 class OudsCardItemDefaults {
@@ -37,7 +36,7 @@ class OudsCardItemDefaults {
       OudsListItemDecorationBackground();
 }
 
-/// [OUDS Card Item Design Guidelines](https://r.orange.fr/r/S-ouds-doc-static-card-item)
+/// [OUDS Static Card Item Design Guidelines](https://r.orange.fr/r/S-ouds-doc-static-card-item)
 ///
 /// [OUDS Navigation Card Item Design Guidelines](https://r.orange.fr/r/S-ouds-doc-navigation-card-item)
 ///

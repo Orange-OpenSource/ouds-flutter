@@ -14,13 +14,12 @@
 
 ### Overview
 
-This release updates the Flutter SDK requirement from `>=3.35.0` to `>=3.47.0`. As a direct consequence of this update, the minimum supported OS versions enforced by the Flutter tooling are raised: **Android API 24 (Android 7.0)** instead of API 21 (Android 5.0), and **iOS 15.0** instead of iOS 13.0.
+This release updates the Flutter SDK requirement from `>=3.35.0` to `>=3.47.0`. As a direct consequence of this update, the minimum supported OS versions enforced by the Flutter tooling are raised: **Android API 24 (Android 7.0)** instead of API 21 (Android 5.0), and **iOS 15.0** instead of iOS 13.0. Also replaces typography color overrides with context-aware color builders.
 
 ### Before You Begin
 
 #### Prerequisites
 
-- Use version 3.2.0 or older
 - Upgrade your local Flutter SDK to `>=3.47.0`
 
 ### Breaking Changes
@@ -52,6 +51,50 @@ Flutter 3.47.0 decouples the Material design system from the core SDK into the s
 - If you still depend on other third-party packages that haven't migrated to `material_ui`, wrap only their specific widget subtrees with `material_ui`'s `MaterialUiCompatibilityBridge` instead of replacing your whole app root
 
 **Reason for Change**: Follow the official Flutter SDK migration path ahead of the formal deprecation of `package:flutter/material.dart`, and get independent, faster-shipping bug fixes/updates for Material widgets via `material_ui`
+
+### Typography — replace `color` with `colorBuilder` (breaking)
+
+`OudsDisplayText`, `OudsHeadingText`, `OudsBodyText`, `OudsLabelText` and
+`OudsCodeText` replace the `color` parameter and property with an optional
+`Color? Function(BuildContext context)? colorBuilder` in both plain and `.rich`
+constructors. **The `color` parameter is removed**, not deprecated.
+Calls without a color override are unchanged, and constructors remain `const`.
+**Use `colorBuilder` to apply an OUDS color token.** Resolve the token inside
+the callback using the supplied context, not a captured ancestor context or
+a pre-resolved color. This ensures the correct value under light/dark theme
+overrides, even when the same widget is reused. The app chooses the token;
+the library only invokes the callback at build time.
+
+Before (no longer supported):
+
+```dart
+OudsHeadingText(
+  text: 'Saved',
+  color: OudsTheme.of(context).colorScheme(context).contentStatusPositive,
+)
+```
+
+After:
+
+```dart
+OudsHeadingText(
+  text: 'Saved',
+  colorBuilder: (context) =>
+      OudsTheme.of(context).colorScheme(context).contentStatusPositive,
+)
+```
+
+**Required actions:** replace every typography `color: ...` argument with
+`colorBuilder: (context) => ...`. Remove `const` from calls using inline
+callbacks (or supply a top-level/static function tear-off). For an explicit
+fixed color, return it from the callback: `colorBuilder: (_) => fixedColor`.
+
+Priority is: annotated segment color, non-null `colorBuilder` result,
+then the theme's `contentDefault`. An absent callback or null result uses
+`contentDefault`.
+For individual annotated segments, use
+`builder.withColor((context) => OudsTheme.of(context).colorScheme(context).contentStatusPositive, ...)`
+with the same deferred resolution rule.
 
 ## v3.1.0 → v3.2.0
 

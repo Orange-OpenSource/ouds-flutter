@@ -15,7 +15,6 @@
 library;
 
 import 'package:material_ui/material_ui.dart';
-import 'package:ouds_core/components/avatar/ouds_avatar.dart';
 // TODO[v1.0]: Uncomment when avatar support is implemented.
 // import 'package:ouds_core/components/avatar/ouds_avatar.dart';
 import 'package:ouds_core/components/common/ouds_icon_status.dart';
