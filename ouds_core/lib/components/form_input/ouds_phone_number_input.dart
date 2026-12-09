@@ -280,6 +280,7 @@ class _OudsPhoneNumberInputState extends State<OudsPhoneNumberInput> {
     final helperText = isError
         ? widget.decoration.errorText ?? ""
         : widget.decoration.helperText ?? "";
+    final accessibleHelperText = MarkdownSpanBuilder.toPlainText(helperText);
 
     // Determine disabled/readOnly label
     final isEnabled = widget.enabled ?? true;
@@ -306,7 +307,7 @@ class _OudsPhoneNumberInputState extends State<OudsPhoneNumberInput> {
       prefixSemantics,
       contentText,
       suffixText,
-      helperText,
+      accessibleHelperText,
       statusLabel,
       hintLabel,
     ].where((s) => s != null && s.isNotEmpty).join(", ");
