@@ -15,7 +15,7 @@
 library;
 
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:ouds_core/components/common/ouds_icon_status.dart';
 import 'package:ouds_core/components/list_item/internal/ouds_list_item_asset_builder.dart';
@@ -542,9 +542,8 @@ class _OudsListItemState extends State<OudsListItem> {
                             // The focus ring is drawn around the complete navigation
                             // target as required by the OUDS spec.
                             decoration: BoxDecoration(
-                              color: OudsListItemBackgroundModifier(
-                                context,
-                              ).getBackgroundColor(state, decoration),
+                              color: OudsListItemBackgroundModifier(context)
+                                  .getBackgroundColor(state, decoration),
                               border: _resolveBorder(
                                 colorScheme: colorScheme,
                                 tokens: tokens,
@@ -1129,9 +1128,9 @@ class _OudsListItemState extends State<OudsListItem> {
     required OudsListItemContentAlignment contentAlignment,
     required OudsListItemSize size,
   }) {
-    final tokens = OudsTheme.of(
-      context,
-    ).componentsTokens(context).controlListItem;
+    final tokens = OudsTheme.of(context)
+        .componentsTokens(context)
+        .controlListItem;
     final typography = OudsTheme.of(context).typographyTokens;
     final foreground = OudsListItemForegroundModifier(context);
     final contentColor = foreground.contentColor(enable);
@@ -1308,9 +1307,9 @@ class _OudsListItemState extends State<OudsListItem> {
     Color mutedColor,
     OudsListItemControlState state,
   ) {
-    final tokens = OudsTheme.of(
-      context,
-    ).componentsTokens(context).controlListItem;
+    final tokens = OudsTheme.of(context)
+        .componentsTokens(context)
+        .controlListItem;
     final topPadding =
         widget.contentAlignment == OudsListItemContentAlignment.top
         ? switch (widget.size) {
