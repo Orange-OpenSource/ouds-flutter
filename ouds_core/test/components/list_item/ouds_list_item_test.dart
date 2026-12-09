@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:ouds_core/components/common/ouds_icon_status.dart';
 import 'package:ouds_core/components/list_item/internal/ouds_list_item_types.dart';
 import 'package:ouds_core/components/list_item/leading/ouds_list_item_leading.dart';
@@ -30,17 +30,14 @@ void main() {
   });
 
   group('OudsListItemImageSize', () {
-    test(
-      'exposes exactly the medium, large and extraLarge sizes for default-size items',
-      () {
-        // Default-size list/card items support three image sizes only.
-        expect(OudsListItemImageSize.values, [
-          OudsListItemImageSize.medium,
-          OudsListItemImageSize.large,
-          OudsListItemImageSize.extraLarge,
-        ]);
-      },
-    );
+    test('exposes exactly the medium, large and extraLarge sizes for default-size items', () {
+      // Default-size list/card items support three image sizes only.
+      expect(OudsListItemImageSize.values, [
+        OudsListItemImageSize.medium,
+        OudsListItemImageSize.large,
+        OudsListItemImageSize.extraLarge,
+      ]);
+    });
   });
 
   group('OudsListItem', () {
@@ -143,9 +140,10 @@ void main() {
         final annotatedText = buildOudsAnnotatedText((builder) {
           builder.append('Activated on ');
           builder.withColor(
-            (context) => OudsTheme.of(
-              context,
-            ).colorScheme(context).contentStatusPositive,
+            (context) =>
+                OudsTheme.of(context)
+                    .colorScheme(context)
+                    .contentStatusPositive,
             () => builder.append('**24 July**'),
           );
         });
@@ -161,9 +159,9 @@ void main() {
                 ),
                 description: OudsListItemText.rich(
                   text: annotatedText,
-                  color: OudsTheme.of(
-                    context,
-                  ).colorScheme(context).contentStatusNegative,
+                  color: OudsTheme.of(context)
+                      .colorScheme(context)
+                      .contentStatusNegative,
                 ),
               ),
             ),
@@ -178,9 +176,8 @@ void main() {
                   text.textSpan?.toPlainText().contains('24 July') ?? false,
             );
         final dateSpan = _findTextSpan(textWidget.textSpan!, '24 July')!;
-        final expectedStyle = OudsTheme.of(
-          context,
-        ).typographyTokens.typeLabelStrongMedium(context);
+        final expectedStyle = OudsTheme.of(context).typographyTokens
+            .typeLabelStrongMedium(context);
 
         expect(
           dateSpan.style?.color,
@@ -189,9 +186,9 @@ void main() {
         expect(
           dateSpan.style,
           expectedStyle.copyWith(
-            color: OudsTheme.of(
-              context,
-            ).colorScheme(context).contentStatusPositive,
+            color: OudsTheme.of(context)
+                .colorScheme(context)
+                .contentStatusPositive,
           ),
         );
         final label = tester.widget<OudsLabelText>(

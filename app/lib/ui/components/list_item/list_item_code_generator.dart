@@ -8,7 +8,7 @@
 //
 // Software description: Flutter library of reusable graphical components
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:ouds_flutter_demo/ui/components/badge/badge_enum.dart';
 import 'package:ouds_flutter_demo/ui/components/list_item/list_item_customization.dart';
 import 'package:ouds_flutter_demo/ui/components/list_item/list_item_enum.dart';
@@ -76,14 +76,12 @@ class ListItemCodeGenerator {
         "  extraLabel: ${_textCode(state.extraLabel.trim(), state, 'contentStatusAccent')},",
       if (state.description.trim().isNotEmpty)
         "  description: ${_textCode(state.description.trim(), state, 'contentStatusWarning')},",
-      if (state.belowTextContentEnabled)
-        '  belowTextContent: (context, state) => const SizedBox.shrink(), // Replace with custom content.',
+      if (state.belowTextContentEnabled) '  belowTextContent: (context, state) => const SizedBox.shrink(), // Replace with custom content.',
       if (state.leading != ListItemLeadingEnum.none)
         '  leading: ${_leadingCode(state.leading, state)},',
       if (state.trailing != ListItemTrailingEnum.none)
         '  trailing: ${_trailingCode(state.trailing, state.trailingTextStyle, state.trailingTextLabel, state.trailingTextExtraLabel, state)},',
-      if (state.bottomContentEnabled)
-        '  bottomContent: (context, state) => const SizedBox.shrink(), // Replace with custom content.',
+      if (state.bottomContentEnabled) '  bottomContent: (context, state) => const SizedBox.shrink(), // Replace with custom content.',
       if (!state.divider) '  divider: false,',
       if (state.background) '  background: true,',
       if (state.helperText.trim().isNotEmpty)
@@ -150,14 +148,12 @@ class ListItemCodeGenerator {
         "  extraLabel: ${_textCode(state.extraLabel.trim(), state, 'contentStatusAccent')},",
       if (state.description.trim().isNotEmpty)
         "  description: ${_textCode(state.description.trim(), state, 'contentStatusWarning')},",
-      if (state.belowTextContentEnabled)
-        '  belowTextContent: (context, state) => const SizedBox.shrink(), // Replace with custom content.',
+      if (state.belowTextContentEnabled) '  belowTextContent: (context, state) => const SizedBox.shrink(), // Replace with custom content.',
       if (state.leading != ListItemLeadingEnum.none)
         '  leading: ${_leadingCode(state.leading, state)},',
       if (state.trailing != ListItemTrailingEnum.none)
         '  trailing: ${_trailingCode(state.trailing, state.trailingTextStyle, state.trailingTextLabel, state.trailingTextExtraLabel, state)},',
-      if (state.bottomContentEnabled)
-        '  bottomContent: (context, state) => const SizedBox.shrink(), // Replace with custom content.',
+      if (state.bottomContentEnabled) '  bottomContent: (context, state) => const SizedBox.shrink(), // Replace with custom content.',
       if (state.helperText.trim().isNotEmpty)
         '  helperText: OudsListItemText(text: ${_stringLiteral(state.helperText.trim())}),',
       if (state.boldLabel) '  boldLabel: true,',
@@ -339,8 +335,7 @@ class ListItemCodeGenerator {
       format: state.trailingImageFormat,
       rounded: state.trailingImageRounded,
     ),
-    ListItemTrailingEnum.content =>
-      'OudsListItemTrailingContent((context, state) => const SizedBox.shrink())',
+    ListItemTrailingEnum.content => 'OudsListItemTrailingContent((context, state) => const SizedBox.shrink())',
     // TODO[v1.0]: uncomment avatar when available
     // TODO[v1.0]: uncomment flag when available
   };
@@ -409,11 +404,17 @@ class ListItemCodeGenerator {
         'OudsSmallListItemTrailingText(${_stringLiteral(trailingTextLabel)})',
       ListItemTrailingTextStyleEnum.labelMuted => _call(
         'OudsSmallListItemTrailingText',
-        ['${_stringLiteral(trailingTextLabel)},', 'style: OudsListItemTextStyle.labelMuted,'],
+        [
+          '${_stringLiteral(trailingTextLabel)},',
+          'style: OudsListItemTextStyle.labelMuted,',
+        ],
       ),
       ListItemTrailingTextStyleEnum.labelStrong => _call(
         'OudsSmallListItemTrailingText',
-        ['${_stringLiteral(trailingTextLabel)},', 'style: OudsListItemTextStyle.labelStrong,'],
+        [
+          '${_stringLiteral(trailingTextLabel)},',
+          'style: OudsListItemTextStyle.labelStrong,',
+        ],
       ),
       // labelAndExtraLabel is not supported in small — falls back to label
       ListItemTrailingTextStyleEnum.labelAndExtraLabel =>

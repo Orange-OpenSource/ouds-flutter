@@ -15,7 +15,7 @@
 library;
 
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:ouds_core/components/common/ouds_icon_status.dart';
 import 'package:ouds_core/components/list_item/internal/ouds_list_item_asset_builder.dart';
@@ -543,9 +543,8 @@ class _OudsListItemState extends State<OudsListItem> {
                             // The focus ring is drawn around the complete navigation
                             // target as required by the OUDS spec.
                             decoration: BoxDecoration(
-                              color: OudsListItemBackgroundModifier(
-                                context,
-                              ).getBackgroundColor(state, decoration),
+                              color: OudsListItemBackgroundModifier(context)
+                                  .getBackgroundColor(state, decoration),
                               border: _resolveBorder(
                                 colorScheme: colorScheme,
                                 tokens: tokens,
@@ -682,9 +681,9 @@ class _OudsListItemState extends State<OudsListItem> {
     bool showPreviousIndicator,
     bool showNextIndicator,
   ) {
-    final tokens = OudsTheme.of(
-      context,
-    ).componentsTokens(context).controlListItem;
+    final tokens = OudsTheme.of(context)
+        .componentsTokens(context)
+        .controlListItem;
     return Row(
       crossAxisAlignment: _rowCrossAxisAlignment(),
       children: [
@@ -869,9 +868,10 @@ class _OudsListItemState extends State<OudsListItem> {
   /// Shared by the leading and trailing Content variants; typed slots
   /// (icon, image, flag, avatar…) keep their own token-based sizing.
   static Widget _buildContentSlot(BuildContext context, Widget content) {
-    final maxSize = OudsTheme.of(
-      context,
-    ).componentsTokens(context).controlListItem.sizeMaxSizeLeadingTrailingSlot;
+    final maxSize = OudsTheme.of(context)
+        .componentsTokens(context)
+        .controlListItem
+        .sizeMaxSizeLeadingTrailingSlot;
     return ConstrainedBox(
       constraints: BoxConstraints(maxWidth: maxSize, maxHeight: maxSize),
       child: content,
@@ -1108,9 +1108,9 @@ class _OudsListItemState extends State<OudsListItem> {
     required OudsListItemContentAlignment contentAlignment,
     required OudsListItemSize size,
   }) {
-    final tokens = OudsTheme.of(
-      context,
-    ).componentsTokens(context).controlListItem;
+    final tokens = OudsTheme.of(context)
+        .componentsTokens(context)
+        .controlListItem;
     final typography = OudsTheme.of(context).typographyTokens;
     final foreground = OudsListItemForegroundModifier(context);
     final contentColor = foreground.contentColor(enable);
@@ -1282,9 +1282,9 @@ class _OudsListItemState extends State<OudsListItem> {
   /// / `...Small`) is applied on top of the row-level counterweight padding,
   /// so the first line of text aligns visually with the leading/trailing assets.
   Widget _buildContent(BuildContext context, OudsListItemControlState state) {
-    final tokens = OudsTheme.of(
-      context,
-    ).componentsTokens(context).controlListItem;
+    final tokens = OudsTheme.of(context)
+        .componentsTokens(context)
+        .controlListItem;
     final topPadding =
         widget.contentAlignment == OudsListItemContentAlignment.top
         ? switch (widget.size) {
@@ -1424,16 +1424,29 @@ class _OudsListItemState extends State<OudsListItem> {
 /// independently colored [OudsAnnotatedText] segments. Both constructors
 /// support the same Markdown and render through [OudsLabelText.rich].
 ///
-/// The item controls the base Typography size and weight. When [color] is omitted,
-/// the field retains its default content or muted color.
-/// Only descriptions and helper text interpret `**strong**` Markdown, using
-/// Label/Medium/Strong. Label, extra label and overline display Markdown
-/// literally and keep their component-defined base styles.
-/// Other Markdown markers remain visible, without decorations or link actions;
-/// nested `**strong**` is still interpreted in descriptions and helper text.
-/// Use emphasis sparingly in descriptions and helper text; keep the message
-/// understandable without emphasis or color.
-/// Use color sparingly and consistently for semantic meaning, not decoration.
+/// ## Typography
+///
+/// The item controls the base size and weight. When [color] is omitted, the
+/// field keeps its default content or muted color.
+///
+/// ## Markdown
+///
+/// - Descriptions and helper text interpret `**strong**` (Label/Medium/Strong),
+///   including nested occurrences.
+/// - Label, extra label and overline display Markdown literally and keep their
+///   component-defined base styles.
+/// - Other Markdown markers stay visible, with no decoration or link action.
+/// - Use emphasis sparingly; the message must be understandable without
+///   emphasis or color.
+///
+/// ## Colors
+///
+/// - Use color sparingly and consistently for semantic meaning, not decoration.
+/// - [color] and annotated segment colors must be OUDS **content** color tokens
+///   (`content*` from `OudsTheme.of(context).colorScheme(context)`), never
+///   background, surface or action tokens, nor hardcoded colors.
+///
+/// ## Example
 ///
 /// ```dart
 /// OudsListItemText(

@@ -364,6 +364,7 @@
   "app_components_listItem_belowTextContent_tech": "Below text content",
   "app_components_listItem_boldLabel_tech": "Bold label",
   "app_components_listItem_coloredTextExample_tech": "Colored text exemple",
+  "app_components_listItem_coloredTextExample_description": "The colors have been set to test all available options. Users can apply them to any text label.",
   "app_components_listItem_richTextApi_tech": "The Ouds Api Allows the use Rich Text mode .",
   "app_components_listItem_labelContent_tech": "Label content",
   "app_components_listItem_content_tech": "Content",

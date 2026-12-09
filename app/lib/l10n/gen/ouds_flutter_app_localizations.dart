@@ -1542,6 +1542,12 @@ abstract class AppLocalizations {
   /// **'Colored text exemple'**
   String get app_components_listItem_coloredTextExample_tech;
 
+  /// No description provided for @app_components_listItem_coloredTextExample_description.
+  ///
+  /// In en, this message translates to:
+  /// **'The colors have been set to test all available options. Users can apply them to any text label.'**
+  String get app_components_listItem_coloredTextExample_description;
+
   /// No description provided for @app_components_listItem_richTextApi_tech.
   ///
   /// In en, this message translates to:

@@ -12,8 +12,8 @@
 
 import 'dart:core';
 
-import 'package:flutter/material.dart';
 import 'package:ouds_flutter_demo/ui/utilities/component_life_cycle.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// An entry registered in the demo app component list.
 ///

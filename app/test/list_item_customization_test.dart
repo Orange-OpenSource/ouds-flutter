@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:ouds_core/components/alert/ouds_alert_message.dart';
 import 'package:ouds_core/components/list_item/ouds_card_item.dart';
 import 'package:ouds_core/components/list_item/ouds_list_item.dart';
@@ -7,8 +7,8 @@ import 'package:ouds_core/components/list_item/ouds_small_card_item.dart';
 import 'package:ouds_core/components/list_item/ouds_small_list_item.dart';
 import 'package:ouds_core/l10n/gen/ouds_localizations.dart';
 import 'package:ouds_flutter_demo/l10n/app_localizations.dart';
-import 'package:ouds_flutter_demo/ui/components/list_item/list_item_customization.dart';
 import 'package:ouds_flutter_demo/ui/components/list_item/list_item_code_generator.dart';
+import 'package:ouds_flutter_demo/ui/components/list_item/list_item_customization.dart';
 import 'package:ouds_flutter_demo/ui/components/list_item/list_item_customization_panel.dart';
 import 'package:ouds_flutter_demo/ui/components/list_item/list_item_customization_utils.dart';
 import 'package:ouds_flutter_demo/ui/components/list_item/list_item_enum.dart';
@@ -75,9 +75,8 @@ void main() {
           expect(banner, findsOneWidget);
           expect(
             tester.widget<OudsAlertMessage>(banner).label,
-            AppLocalizations.of(
-              tester.element(banner),
-            )!.app_components_listItem_richTextApi_tech,
+            AppLocalizations.of(tester.element(banner))!
+                .app_components_listItem_richTextApi_tech,
           );
           expect(
             tester.getBottomLeft(banner).dy,
@@ -199,9 +198,8 @@ void main() {
         (widget) =>
             widget is CustomizableSwitch &&
             widget.title ==
-                AppLocalizations.of(
-                  context,
-                )!.app_components_listItem_coloredTextExample_tech,
+                AppLocalizations.of(context)!
+                    .app_components_listItem_coloredTextExample_tech,
       );
       expect(colorSwitch, findsOneWidget);
       expect(

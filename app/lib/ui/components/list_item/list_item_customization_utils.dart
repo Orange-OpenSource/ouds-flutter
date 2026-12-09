@@ -11,7 +11,7 @@
  *
  */
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:ouds_core/components/alert/ouds_alert_message.dart';
 import 'package:ouds_core/components/badge/ouds_badge.dart';
 import 'package:ouds_core/components/common/ouds_icon_status.dart';
@@ -27,9 +27,8 @@ import 'package:ouds_core/components/list_item/ouds_list_item.dart';
 import 'package:ouds_core/components/list_item/ouds_small_card_item.dart';
 import 'package:ouds_core/components/list_item/ouds_small_list_item.dart';
 import 'package:ouds_core/components/list_item/trailing/ouds_list_item_trailing.dart';
-import 'package:ouds_core/components/typography/ouds_annotated_text.dart';
-import 'package:ouds_core/components/skeleton/ouds_skeleton.dart';
 import 'package:ouds_core/components/tag/ouds_tag.dart';
+import 'package:ouds_core/components/typography/ouds_annotated_text.dart';
 import 'package:ouds_flutter_demo/l10n/app_localizations.dart';
 import 'package:ouds_flutter_demo/ui/components/badge/badge_customization_utils.dart';
 import 'package:ouds_flutter_demo/ui/components/badge/badge_enum.dart';
@@ -556,10 +555,8 @@ class ListItemCustomizationUtils {
   static OudsListItemText _labelText(String value, bool colored) => colored
       ? OudsListItemText.rich(
           text: buildOudsAnnotatedText(
-            (builder) => builder.withColor(
-              _statusNegative,
-              () => builder.append(value),
-            ),
+            (builder) =>
+                builder.withColor(_statusNegative, () => builder.append(value)),
           ),
         )
       : OudsListItemText(text: value);
@@ -576,10 +573,8 @@ class ListItemCustomizationUtils {
     if (colorBuilder == null) return OudsListItemText(text: text);
     return OudsListItemText.rich(
       text: buildOudsAnnotatedText(
-        (builder) => builder.withColor(
-          colorBuilder,
-          () => builder.append(text),
-        ),
+        (builder) =>
+            builder.withColor(colorBuilder, () => builder.append(text)),
       ),
     );
   }
@@ -623,9 +618,18 @@ class ListItemCustomizationUtils {
           ? (context, controlState) => _buildLabelContent(context, controlState)
           : null,
       contentAlignment: getContentAlignment(state.contentAlignment),
-      overline: _optionalText(state.overline, colorBuilder: state.coloredText ? _statusPositive : null),
-      extraLabel: _optionalText(state.extraLabel, colorBuilder: state.coloredText ? _statusAccent : null),
-      description: _optionalText(state.description, colorBuilder: state.coloredText ? _statusWarning : null),
+      overline: _optionalText(
+        state.overline,
+        colorBuilder: state.coloredText ? _statusPositive : null,
+      ),
+      extraLabel: _optionalText(
+        state.extraLabel,
+        colorBuilder: state.coloredText ? _statusAccent : null,
+      ),
+      description: _optionalText(
+        state.description,
+        colorBuilder: state.coloredText ? _statusWarning : null,
+      ),
       leading: getLeading(
         context,
         state.leading,
@@ -794,7 +798,10 @@ class ListItemCustomizationUtils {
     return OudsSmallListItem(
       label: _labelText(state.label, state.coloredText),
       contentAlignment: getContentAlignment(state.contentAlignment),
-      description: _optionalText(state.description, colorBuilder: state.coloredText ? _statusWarning : null),
+      description: _optionalText(
+        state.description,
+        colorBuilder: state.coloredText ? _statusWarning : null,
+      ),
       leading: getSmallLeading(
         state.leading,
         leadingIconStatus,
@@ -850,9 +857,18 @@ class ListItemCustomizationUtils {
           ? (context, controlState) => _buildLabelContent(context, controlState)
           : null,
       contentAlignment: getContentAlignment(state.contentAlignment),
-      overline: _optionalText(state.overline, colorBuilder: state.coloredText ? _statusPositive : null),
-      extraLabel: _optionalText(state.extraLabel, colorBuilder: state.coloredText ? _statusAccent : null),
-      description: _optionalText(state.description, colorBuilder: state.coloredText ? _statusWarning : null),
+      overline: _optionalText(
+        state.overline,
+        colorBuilder: state.coloredText ? _statusPositive : null,
+      ),
+      extraLabel: _optionalText(
+        state.extraLabel,
+        colorBuilder: state.coloredText ? _statusAccent : null,
+      ),
+      description: _optionalText(
+        state.description,
+        colorBuilder: state.coloredText ? _statusWarning : null,
+      ),
       leading: getLeading(
         context,
         state.leading,
@@ -913,7 +929,10 @@ class ListItemCustomizationUtils {
     return OudsSmallListItem(
       label: _labelText(state.label, state.coloredText),
       contentAlignment: getContentAlignment(state.contentAlignment),
-      description: _optionalText(state.description, colorBuilder: state.coloredText ? _statusWarning : null),
+      description: _optionalText(
+        state.description,
+        colorBuilder: state.coloredText ? _statusWarning : null,
+      ),
       leading: getSmallLeading(
         state.leading,
         leadingIconStatus,
@@ -1151,9 +1170,18 @@ class ListItemCustomizationUtils {
             _buildLabelContent(context, controlState),
         contentAlignment: contentAlignment,
         decoration: decoration,
-        overline: _optionalText(state.overline, colorBuilder: state.coloredText ? _statusPositive : null),
-        extraLabel: _optionalText(state.extraLabel, colorBuilder: state.coloredText ? _statusAccent : null),
-        description: _optionalText(state.description, colorBuilder: state.coloredText ? _statusWarning : null),
+        overline: _optionalText(
+          state.overline,
+          colorBuilder: state.coloredText ? _statusPositive : null,
+        ),
+        extraLabel: _optionalText(
+          state.extraLabel,
+          colorBuilder: state.coloredText ? _statusAccent : null,
+        ),
+        description: _optionalText(
+          state.description,
+          colorBuilder: state.coloredText ? _statusWarning : null,
+        ),
         belowTextContent: belowTextContent,
         leading: leading,
         trailing: trailing,
@@ -1170,9 +1198,18 @@ class ListItemCustomizationUtils {
       label: _labelText(state.label, state.coloredText),
       contentAlignment: contentAlignment,
       decoration: decoration,
-      overline: _optionalText(state.overline, colorBuilder: state.coloredText ? _statusPositive : null),
-      extraLabel: _optionalText(state.extraLabel, colorBuilder: state.coloredText ? _statusAccent : null),
-      description: _optionalText(state.description, colorBuilder: state.coloredText ? _statusWarning : null),
+      overline: _optionalText(
+        state.overline,
+        colorBuilder: state.coloredText ? _statusPositive : null,
+      ),
+      extraLabel: _optionalText(
+        state.extraLabel,
+        colorBuilder: state.coloredText ? _statusAccent : null,
+      ),
+      description: _optionalText(
+        state.description,
+        colorBuilder: state.coloredText ? _statusWarning : null,
+      ),
       belowTextContent: belowTextContent,
       leading: leading,
       trailing: trailing,
@@ -1207,7 +1244,10 @@ class ListItemCustomizationUtils {
     return OudsSmallCardItem(
       label: _labelText(state.label, state.coloredText),
       contentAlignment: getContentAlignment(state.contentAlignment),
-      description: _optionalText(state.description, colorBuilder: state.coloredText ? _statusWarning : null),
+      description: _optionalText(
+        state.description,
+        colorBuilder: state.coloredText ? _statusWarning : null,
+      ),
       leading: getSmallLeading(
         state.leading,
         leadingIconStatus,

@@ -3,6 +3,7 @@ library;
 
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'ouds_flutter_app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -818,6 +819,10 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get app_components_listItem_coloredTextExample_tech =>
       'Colored text exemple';
+
+  @override
+  String get app_components_listItem_coloredTextExample_description =>
+      'The colors have been set to test all available options. Users can apply them to any text label.';
 
   @override
   String get app_components_listItem_richTextApi_tech =>
