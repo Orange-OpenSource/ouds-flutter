@@ -13,10 +13,10 @@
 library;
 
 import 'package:ouds_core/components/card/internal/ouds_card_scope.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:ouds_core/components/common/OudsBorder.dart';
+import 'package:ouds_core/components/common/ouds_border.dart';
 import 'package:ouds_core/components/control/internal/interaction/ouds_inherited_interaction_model.dart';
 import 'package:ouds_core/components/skeleton/internal/ouds_skeleton_layout.dart';
 import 'package:ouds_core/components/skeleton/ouds_skeleton_provider.dart';
@@ -159,9 +159,9 @@ class _OudsInputTagState extends State<OudsInputTag> {
     final isSkeletonVisible =
         widget.skeleton || OudsSkeletonProvider.isEnabledOf(context);
     final tagToken = OudsTheme.of(context).componentsTokens(context).tag;
-    final inputTagToken = OudsTheme.of(
-      context,
-    ).componentsTokens(context).inputTag;
+    final inputTagToken = OudsTheme.of(context)
+        .componentsTokens(context)
+        .inputTag;
     final borderTokens = OudsTheme.of(context).borderTokens;
     final l10n = OudsLocalizations.of(context);
 
@@ -182,7 +182,8 @@ class _OudsInputTagState extends State<OudsInputTag> {
                   : () {
                       if (widget.onPressed != null) {
                         widget.onPressed!.call();
-                        SemanticsService.announce(
+                        SemanticsService.sendAnnouncement(
+                          View.of(context),
                           l10n?.core_tag_tag_input_removed_a11y(widget.label) ??
                               '',
                           TextDirection.ltr,
@@ -226,9 +227,9 @@ class _OudsInputTagState extends State<OudsInputTag> {
                       child: Container(
                         decoration: BoxDecoration(
                           border: OudsBorder().borderAll(
-                            color: OudsTheme.of(
-                              context,
-                            ).colorScheme(context).borderFocus,
+                            color: OudsTheme.of(context)
+                                .colorScheme(context)
+                                .borderFocus,
                             width: borderTokens.widthFocus,
                           ),
                           borderRadius: BorderRadius.circular(
@@ -241,9 +242,9 @@ class _OudsInputTagState extends State<OudsInputTag> {
                     decoration: BoxDecoration(
                       border: OudsBorder().borderAll(
                         color: _isFocused
-                            ? OudsTheme.of(
-                                context,
-                              ).colorScheme(context).borderFocusInset
+                            ? OudsTheme.of(context)
+                                  .colorScheme(context)
+                                  .borderFocusInset
                             : Colors.transparent,
                         width: inputTagToken.borderWidthDefaultInteraction,
                       ),
@@ -330,9 +331,8 @@ class _OudsInputTagState extends State<OudsInputTag> {
                 SizedBox(width: tagToken.spaceColumnGapDefault),
                 Semantics(
                   container: true,
-                  label: OudsLocalizations.of(
-                    context,
-                  )?.core_inputTag_delete_a11y,
+                  label: OudsLocalizations.of(context)
+                      ?.core_inputTag_delete_a11y,
                   button: true,
                   child: SvgPicture.asset(
                     excludeFromSemantics: true,
@@ -342,9 +342,8 @@ class _OudsInputTagState extends State<OudsInputTag> {
                     package: OudsTheme.of(context).packageName,
                     fit: BoxFit.contain,
                     colorFilter: ColorFilter.mode(
-                      OudsInputTagControlIconColorModifier(
-                        context,
-                      ).getIconColor(tagState)!,
+                      OudsInputTagControlIconColorModifier(context)
+                          .getIconColor(tagState)!,
                       BlendMode.srcIn,
                     ),
                   ),

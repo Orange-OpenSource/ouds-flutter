@@ -2,7 +2,7 @@
 // SPDX-FileCopyrightText: Copyright (c) Orange SA
 // SPDX-License-Identifier: MIT
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:ouds_core/components/alert/ouds_inline_alert.dart';
 import 'package:ouds_core/components/common/ouds_icon_status.dart';
 import 'package:ouds_core/components/tag/ouds_tag.dart';
@@ -193,9 +193,8 @@ class ComponentLifeCycle {
   ///
   /// Throws [FormatException] if [version] is not a valid semantic version.
   static ComponentLifeCycleStatus fromVersion(String version) {
-    final match = RegExp(
-      r'^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$',
-    ).firstMatch(version);
+    final match = RegExp(r'^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$')
+        .firstMatch(version);
     if (match == null) {
       throw FormatException('Invalid component design version', version);
     }

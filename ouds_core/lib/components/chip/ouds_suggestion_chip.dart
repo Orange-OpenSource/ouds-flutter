@@ -13,7 +13,7 @@
 library;
 
 import 'package:ouds_core/components/card/internal/ouds_card_scope.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:ouds_accessibility_plugin/ouds_accessibility_plugin.dart';
 import 'package:ouds_core/components/chip/internal/ouds_chip_background_modifier.dart';
@@ -21,7 +21,7 @@ import 'package:ouds_core/components/chip/internal/ouds_chip_border_modifier.dar
 import 'package:ouds_core/components/chip/internal/ouds_chip_control_state.dart';
 import 'package:ouds_core/components/chip/internal/ouds_chip_icon_style_modifier.dart';
 import 'package:ouds_core/components/chip/internal/ouds_chip_text_style_modifier.dart';
-import 'package:ouds_core/components/common/OudsBorder.dart';
+import 'package:ouds_core/components/common/ouds_border.dart';
 import 'package:ouds_core/components/common/ouds_icon.dart';
 import 'package:ouds_core/components/control/internal/interaction/ouds_inherited_interaction_model.dart';
 import 'package:ouds_core/components/skeleton/internal/ouds_skeleton_layout.dart';
@@ -306,15 +306,16 @@ class _OudsSuggestionChipState extends State<OudsSuggestionChip> {
                     child: Container(
                       decoration: BoxDecoration(
                         border: OudsBorder().borderAll(
-                          color: OudsTheme.of(
-                            context,
-                          ).colorScheme(context).borderFocus,
+                          color: OudsTheme.of(context)
+                              .colorScheme(context)
+                              .borderFocus,
                           width: OudsTheme.of(context).borderTokens.widthFocus,
                         ),
                         borderRadius: BorderRadius.circular(
-                          OudsTheme.of(
-                                context,
-                              ).componentsTokens(context).chip.borderRadius +
+                          OudsTheme.of(context)
+                                  .componentsTokens(context)
+                                  .chip
+                                  .borderRadius +
                               OudsTheme.of(context).borderTokens.widthFocus,
                         ),
                       ),
@@ -326,25 +327,27 @@ class _OudsSuggestionChipState extends State<OudsSuggestionChip> {
                   hasSecurityMargin: false,
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(
-                      OudsTheme.of(
-                        context,
-                      ).componentsTokens(context).chip.borderRadius,
+                      OudsTheme.of(context)
+                          .componentsTokens(context)
+                          .chip
+                          .borderRadius,
                     ),
                   ),
                   content: (context) => Container(
                     decoration: BoxDecoration(
                       border: OudsBorder().borderAll(
                         color: _isFocused
-                            ? OudsTheme.of(
-                                context,
-                              ).colorScheme(context).borderFocusInset
+                            ? OudsTheme.of(context)
+                                  .colorScheme(context)
+                                  .borderFocusInset
                             : Colors.transparent,
                         width: borderTokens.widthFocusInset,
                       ),
                       borderRadius: BorderRadius.circular(
-                        OudsTheme.of(
-                          context,
-                        ).componentsTokens(context).chip.borderRadius,
+                        OudsTheme.of(context)
+                            .componentsTokens(context)
+                            .chip
+                            .borderRadius,
                       ),
                     ),
                     child: _buildLayout(
@@ -444,9 +447,10 @@ class _OudsSuggestionChipState extends State<OudsSuggestionChip> {
                   _isHighContrast,
                 ),
                 borderRadius: BorderRadius.circular(
-                  OudsTheme.of(
-                    context,
-                  ).componentsTokens(context).chip.borderRadius,
+                  OudsTheme.of(context)
+                      .componentsTokens(context)
+                      .chip
+                      .borderRadius,
                 ),
               ),
             ),
@@ -512,9 +516,10 @@ class _OudsSuggestionChipState extends State<OudsSuggestionChip> {
                   _isHighContrast,
                 ),
                 borderRadius: BorderRadius.circular(
-                  OudsTheme.of(
-                    context,
-                  ).componentsTokens(context).chip.borderRadius,
+                  OudsTheme.of(context)
+                      .componentsTokens(context)
+                      .chip
+                      .borderRadius,
                 ),
               ),
             ),
@@ -595,9 +600,10 @@ class _OudsSuggestionChipState extends State<OudsSuggestionChip> {
                   _isHighContrast,
                 ),
                 borderRadius: BorderRadius.circular(
-                  OudsTheme.of(
-                    context,
-                  ).componentsTokens(context).chip.borderRadius,
+                  OudsTheme.of(context)
+                      .componentsTokens(context)
+                      .chip
+                      .borderRadius,
                 ),
               ),
             ),
@@ -649,9 +655,10 @@ class _OudsSuggestionChipState extends State<OudsSuggestionChip> {
     OudsChipControlState controlItemState,
   ) {
     final controlIconModifier = OudsChipControlIconColorModifier(context);
-    final sizeIcon = OudsTheme.of(
-      context,
-    ).componentsTokens(context).chip.sizeIcon;
+    final sizeIcon = OudsTheme.of(context)
+        .componentsTokens(context)
+        .chip
+        .sizeIcon;
 
     final isTinted = widget.icon != null && widget.icon!.tinted;
 

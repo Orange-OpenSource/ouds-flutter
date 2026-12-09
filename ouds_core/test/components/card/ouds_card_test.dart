@@ -6,8 +6,8 @@
 // the text of which is available at https://opensource.org/license/MIT/
 // or see the "LICENSE" file for more details.
 
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';

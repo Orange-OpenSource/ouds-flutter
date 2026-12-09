@@ -2,10 +2,9 @@
 // SPDX-FileCopyrightText: Copyright (c) Orange SA
 // SPDX-License-Identifier: MIT
 
-import 'package:flutter/material.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get/get.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:ouds_core/components/alert/ouds_inline_alert.dart';
 import 'package:ouds_core/components/common/ouds_icon_status.dart';
 import 'package:ouds_core/components/tag/ouds_tag.dart';
@@ -36,20 +35,14 @@ String expectedAlert(ComponentType type) =>
 
 VariantListComponent variantComponent(ComponentType type) {
   const illustration = SizedBox(key: ValueKey('illustration'), height: 100);
-  return VariantListComponent(
-    'Example',
-    illustration,
-    'Description',
-    type,
-    [
-      VariantComponent(
-        'Variant',
-        const Scaffold(
-          body: DetailScreenDescription(description: 'Variant demo'),
-        ),
+  return VariantListComponent('Example', illustration, 'Description', type, [
+    VariantComponent(
+      'Variant',
+      const Scaffold(
+        body: DetailScreenDescription(description: 'Variant demo'),
       ),
-    ],
-  );
+    ),
+  ]);
 }
 
 SingleScreenComponent singleScreenComponent(ComponentType type) {
@@ -69,22 +62,21 @@ SingleScreenComponent singleScreenComponent(ComponentType type) {
 }
 
 Widget testApp(
-  ThemeController controller,
-  Widget child, {
-  String locale = 'en',
-}) {
+    ThemeController controller,
+    Widget child, {
+      String locale = 'en',
+    }) {
   return ChangeNotifierProvider.value(
     value: controller,
-    child: GetMaterialApp(
-      theme: controller.themeData,
+    child: MaterialApp(
+      navigatorKey: Get.key,
+      navigatorObservers: [GetObserver()],
       locale: Locale(locale),
       supportedLocales: AppLocalizations.supportedLocales,
-      localizationsDelegates: const [
+      localizationsDelegates: [
         AppLocalizations.delegate,
         OudsLocalizations.delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
+        ...GlobalMaterialLocalizations.delegates,
       ],
       builder: (context, child) => OudsTheme(
         themeContract: controller.currentTheme,
@@ -120,7 +112,7 @@ void main() {
       ComponentLifeCycleStatus.production,
     );
     expect(
-      () => ComponentLifeCycle.fromVersion('0.invalid.0'),
+          () => ComponentLifeCycle.fromVersion('0.invalid.0'),
       throwsFormatException,
     );
     expect(
@@ -139,8 +131,8 @@ void main() {
   });
 
   testWidgets('cards show the correct tag without hiding it from semantics', (
-    tester,
-  ) async {
+      tester,
+      ) async {
     final controller = ThemeController(null);
     addTearDown(controller.dispose);
     final semantics = tester.ensureSemantics();
@@ -196,8 +188,8 @@ void main() {
     ComponentType.button: expectedAlert(ComponentType.button),
   }.entries) {
     testWidgets('direct demo shows ${entry.key} lifecycle above description', (
-      tester,
-    ) async {
+        tester,
+        ) async {
       final controller = ThemeController(null);
       addTearDown(controller.dispose);
       await tester.pumpWidget(
@@ -230,8 +222,8 @@ void main() {
   }
 
   testWidgets('a variant demo does not repeat the lifecycle alert', (
-    tester,
-  ) async {
+      tester,
+      ) async {
     final controller = ThemeController(null);
     addTearDown(controller.dispose);
     await tester.pumpWidget(
@@ -296,8 +288,8 @@ void main() {
   }
 
   testWidgets('registered components use their design version constants', (
-    tester,
-  ) async {
+      tester,
+      ) async {
     final controller = ThemeController(null);
     addTearDown(controller.dispose);
     late List<Component> registered;

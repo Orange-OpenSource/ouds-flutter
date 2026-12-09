@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ouds_core/components/common/ouds_icon_status.dart';
@@ -27,17 +27,14 @@ void main() {
   });
 
   group('OudsListItemImageSize', () {
-    test(
-      'exposes exactly the medium, large and extraLarge sizes for default-size items',
-      () {
-        // Default-size list/card items support three image sizes only.
-        expect(OudsListItemImageSize.values, [
-          OudsListItemImageSize.medium,
-          OudsListItemImageSize.large,
-          OudsListItemImageSize.extraLarge,
-        ]);
-      },
-    );
+    test('exposes exactly the medium, large and extraLarge sizes for default-size items', () {
+      // Default-size list/card items support three image sizes only.
+      expect(OudsListItemImageSize.values, [
+        OudsListItemImageSize.medium,
+        OudsListItemImageSize.large,
+        OudsListItemImageSize.extraLarge,
+      ]);
+    });
   });
 
   group('OudsListItem', () {

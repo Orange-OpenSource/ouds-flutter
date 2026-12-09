@@ -14,7 +14,7 @@ library;
 
 import 'package:ouds_core/components/card/internal/ouds_card_scope.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:ouds_accessibility_plugin/ouds_accessibility_plugin.dart';
@@ -23,7 +23,7 @@ import 'package:ouds_core/components/chip/internal/ouds_chip_border_modifier.dar
 import 'package:ouds_core/components/chip/internal/ouds_chip_control_state.dart';
 import 'package:ouds_core/components/chip/internal/ouds_chip_icon_style_modifier.dart';
 import 'package:ouds_core/components/chip/internal/ouds_chip_text_style_modifier.dart';
-import 'package:ouds_core/components/common/OudsBorder.dart';
+import 'package:ouds_core/components/common/ouds_border.dart';
 import 'package:ouds_core/components/common/ouds_icon.dart';
 import 'package:ouds_core/components/control/internal/interaction/ouds_inherited_interaction_model.dart';
 import 'package:ouds_core/components/skeleton/internal/ouds_skeleton_layout.dart';
@@ -340,9 +340,9 @@ class _OudsFilterChipState extends State<OudsFilterChip> {
                         child: Container(
                           decoration: BoxDecoration(
                             border: OudsBorder().borderAll(
-                              color: OudsTheme.of(
-                                context,
-                              ).colorScheme(context).borderFocus,
+                              color: OudsTheme.of(context)
+                                  .colorScheme(context)
+                                  .borderFocus,
                               width: borderTokens.widthFocus,
                             ),
                             borderRadius: BorderRadius.circular(
@@ -360,15 +360,16 @@ class _OudsFilterChipState extends State<OudsFilterChip> {
                       Container(
                         decoration: BoxDecoration(
                           border: OudsBorder().borderAll(
-                            color: OudsTheme.of(
-                              context,
-                            ).colorScheme(context).borderFocusInset,
+                            color: OudsTheme.of(context)
+                                .colorScheme(context)
+                                .borderFocusInset,
                             width: borderTokens.widthFocusInset,
                           ),
                           borderRadius: BorderRadius.circular(
-                            OudsTheme.of(
-                              context,
-                            ).componentsTokens(context).chip.borderRadius,
+                            OudsTheme.of(context)
+                                .componentsTokens(context)
+                                .chip
+                                .borderRadius,
                           ),
                         ),
                         child: _buildLayout(
@@ -393,17 +394,19 @@ class _OudsFilterChipState extends State<OudsFilterChip> {
                         hasSecurityMargin: false,
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(
-                            OudsTheme.of(
-                              context,
-                            ).componentsTokens(context).chip.borderRadius,
+                            OudsTheme.of(context)
+                                .componentsTokens(context)
+                                .chip
+                                .borderRadius,
                           ),
                         ),
                         content: (context) => Container(
                           decoration: BoxDecoration(
                             borderRadius: BorderRadius.circular(
-                              OudsTheme.of(
-                                context,
-                              ).componentsTokens(context).chip.borderRadius,
+                              OudsTheme.of(context)
+                                  .componentsTokens(context)
+                                  .chip
+                                  .borderRadius,
                             ),
                           ),
                           child: _buildLayout(
@@ -451,9 +454,10 @@ class _OudsFilterChipState extends State<OudsFilterChip> {
                 widget.selected,
               ),
               borderRadius: BorderRadius.circular(
-                OudsTheme.of(
-                  context,
-                ).componentsTokens(context).chip.borderRadius,
+                OudsTheme.of(context)
+                    .componentsTokens(context)
+                    .chip
+                    .borderRadius,
               ),
             ),
           ),
@@ -491,12 +495,10 @@ class _OudsFilterChipState extends State<OudsFilterChip> {
                       AppAssets.icons.componentChipTick,
                       package: OudsTheme.of(context).packageName,
                       fit: BoxFit.contain,
-                      width: MediaQuery.textScalerOf(
-                        context,
-                      ).scale(chipToken.sizeIcon),
-                      height: MediaQuery.textScalerOf(
-                        context,
-                      ).scale(chipToken.sizeIcon),
+                      width: MediaQuery.textScalerOf(context)
+                          .scale(chipToken.sizeIcon),
+                      height: MediaQuery.textScalerOf(context)
+                          .scale(chipToken.sizeIcon),
                       colorFilter: ColorFilter.mode(
                         chipIconColorModifier.getTickColor(
                           chipState,
@@ -549,9 +551,10 @@ class _OudsFilterChipState extends State<OudsFilterChip> {
                 widget.selected,
               ),
               borderRadius: BorderRadius.circular(
-                OudsTheme.of(
-                  context,
-                ).componentsTokens(context).chip.borderRadius,
+                OudsTheme.of(context)
+                    .componentsTokens(context)
+                    .chip
+                    .borderRadius,
               ),
             ),
           ),
@@ -586,12 +589,10 @@ class _OudsFilterChipState extends State<OudsFilterChip> {
                     child: SvgPicture.asset(
                       AppAssets.icons.componentChipTick,
                       package: OudsTheme.of(context).packageName,
-                      width: MediaQuery.textScalerOf(
-                        context,
-                      ).scale(chipToken.sizeIcon),
-                      height: MediaQuery.textScalerOf(
-                        context,
-                      ).scale(chipToken.sizeIcon),
+                      width: MediaQuery.textScalerOf(context)
+                          .scale(chipToken.sizeIcon),
+                      height: MediaQuery.textScalerOf(context)
+                          .scale(chipToken.sizeIcon),
                       fit: BoxFit.contain,
                       colorFilter: ColorFilter.mode(
                         chipIconColorModifier.getTickColor(
@@ -664,9 +665,10 @@ class _OudsFilterChipState extends State<OudsFilterChip> {
                 widget.selected,
               ),
               borderRadius: BorderRadius.circular(
-                OudsTheme.of(
-                  context,
-                ).componentsTokens(context).chip.borderRadius,
+                OudsTheme.of(context)
+                    .componentsTokens(context)
+                    .chip
+                    .borderRadius,
               ),
             ),
           ),
@@ -698,12 +700,10 @@ class _OudsFilterChipState extends State<OudsFilterChip> {
                 if (widget.selected) ...[
                   ExcludeSemantics(
                     child: SvgPicture.asset(
-                      width: MediaQuery.textScalerOf(
-                        context,
-                      ).scale(chipToken.sizeIcon),
-                      height: MediaQuery.textScalerOf(
-                        context,
-                      ).scale(chipToken.sizeIcon),
+                      width: MediaQuery.textScalerOf(context)
+                          .scale(chipToken.sizeIcon),
+                      height: MediaQuery.textScalerOf(context)
+                          .scale(chipToken.sizeIcon),
                       AppAssets.icons.componentChipTick,
                       package: OudsTheme.of(context).packageName,
                       fit: BoxFit.contain,
@@ -804,9 +804,10 @@ class _OudsFilterChipState extends State<OudsFilterChip> {
     bool selected,
   ) {
     final controlIconModifier = OudsChipControlIconColorModifier(context);
-    final sizeIcon = OudsTheme.of(
-      context,
-    ).componentsTokens(context).chip.sizeIcon;
+    final sizeIcon = OudsTheme.of(context)
+        .componentsTokens(context)
+        .chip
+        .sizeIcon;
     final notTinted = widget.icon != null && !widget.icon!.tinted;
 
     return Container(
