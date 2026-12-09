@@ -26,9 +26,9 @@ dependencies:
   # phone number handling
   dlibphonenumber: ^1.1.51
   # material ui
-  material_ui: ^1.8.0
+  material_ui: ^1.13.0
   # cupertino ui
-  cupertino_ui: ^1.1.5
+  cupertino_ui: ^1.1.8
 dev_dependencies:
   # dartdoc
   dartdoc: ^9.0.11

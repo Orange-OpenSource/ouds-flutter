@@ -20,7 +20,7 @@ dependencies:
   # Global raw token
   ouds_global_raw_tokens: ^4.0.0
   # material ui
-  material_ui: ^1.8.0
+  material_ui: ^1.13.0
 
 dev_dependencies:
   flutter_test:

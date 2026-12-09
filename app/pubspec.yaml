@@ -70,9 +70,9 @@ dependencies:
   # App Settings
   app_settings: ^9.0.1
   # material ui
-  material_ui: ^1.8.0
+  material_ui: ^1.13.0
   # cupertino ui
-  cupertino_ui: ^1.1.5
+  cupertino_ui: ^1.1.8
 dev_dependencies:
   flutter_test:
     sdk: flutter

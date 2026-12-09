@@ -13,7 +13,8 @@ resolution: workspace
 dependencies:
   flutter:
     sdk: flutter
-  material_ui: ^1.8.0
+  # material ui
+  material_ui: ^1.13.0
 
 dev_dependencies:
   flutter_test:

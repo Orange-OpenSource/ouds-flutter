@@ -22,7 +22,8 @@ dependencies:
 
   path_provider: ^2.1.0
   http: ^1.6.0
-  material_ui: ^1.8.0
+  # material ui
+  material_ui: ^1.13.0
 
 dev_dependencies:
   flutter_test:
