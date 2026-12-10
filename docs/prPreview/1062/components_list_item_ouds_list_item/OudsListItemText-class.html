@@ -58,19 +58,27 @@
 <p>Use the default constructor for a string, or <a href="../components_list_item_ouds_list_item/OudsListItemText/OudsListItemText.rich.html">OudsListItemText.rich</a> for
 independently colored <a href="../components_typography_ouds_annotated_text/OudsAnnotatedText-class.html">OudsAnnotatedText</a> segments. Both constructors
 support the same Markdown and render through <a href="../components_typography_ouds_label_text/OudsLabelText/OudsLabelText.rich.html">OudsLabelText.rich</a>.</p>
-<p>The item controls the base Typography size and weight. When <a href="../components_list_item_ouds_list_item/OudsListItemText/color.html">color</a> is omitted,
-the field retains its default content or muted color.
-Only descriptions and helper text interpret <code>**strong**</code> Markdown, using
-Label/Medium/Strong. Label, extra label and overline display Markdown
-literally and keep their component-defined base styles.
-Other Markdown markers remain visible, without decorations or link actions;
-nested <code>**strong**</code> is still interpreted in descriptions and helper text.
-Use emphasis sparingly in descriptions and helper text; keep the message
-understandable without emphasis or color.
-Use color sparingly and consistently for semantic meaning, not decoration.
-<a href="../components_list_item_ouds_list_item/OudsListItemText/color.html">color</a> and annotated segment colors must be OUDS <strong>content</strong> color tokens
-(<code>content*</code> from <code>OudsTheme.of(context).colorScheme(context)</code>), not background,
-surface or action tokens, nor hardcoded colors.</p>
+<h2 id="typography">Typography</h2>
+<p>The item controls the base size and weight. When <a href="../components_list_item_ouds_list_item/OudsListItemText/color.html">color</a> is omitted, the
+field keeps its default content or muted color.</p>
+<h2 id="markdown">Markdown</h2>
+<ul>
+<li>Descriptions and helper text interpret <code>**strong**</code> (Label/Medium/Strong),
+including nested occurrences.</li>
+<li>Label, extra label and overline display Markdown literally and keep their
+component-defined base styles.</li>
+<li>Other Markdown markers stay visible, with no decoration or link action.</li>
+<li>Use emphasis sparingly; the message must be understandable without
+emphasis or color.</li>
+</ul>
+<h2 id="colors">Colors</h2>
+<ul>
+<li>Use color sparingly and consistently for semantic meaning, not decoration.</li>
+<li><a href="../components_list_item_ouds_list_item/OudsListItemText/color.html">color</a> and annotated segment colors must be OUDS <strong>content</strong> color tokens
+(<code>content*</code> from <code>OudsTheme.of(context).colorScheme(context)</code>), never
+background, surface or action tokens, nor hardcoded colors.</li>
+</ul>
+<h2 id="example">Example</h2>
 <pre class="language-dart"><code class="language-dart">OudsListItemText(
   text: 'Payment problems',
   color: OudsTheme.of(context).colorScheme(context).contentStatusNegative,
