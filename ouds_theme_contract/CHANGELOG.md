@@ -7,6 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased](https://github.com/Orange-OpenSource/ouds-flutter/compare/3.2.0...develop)
 ### Added
 ### Changed
+- [Library] update tokens 2.9.0 ([#1054](https://github.com/Orange-OpenSource/ouds-flutter/issues/1054))
 - [Library][Tool] Upgrade Flutter version from 3.35 to 3.47 ([#980](https://github.com/Orange-OpenSource/ouds-flutter/issues/980))
 - [Library] update tokens 2.8.0 ([#1044](https://github.com/Orange-OpenSource/ouds-flutter/issues/1044))
 ### Fixed
