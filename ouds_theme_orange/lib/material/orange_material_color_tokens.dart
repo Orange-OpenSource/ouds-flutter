@@ -19,101 +19,292 @@ import 'package:ouds_global_raw_tokens/color_raw_tokens.dart';
 
 class OrangeMaterialColorTokens extends OudsMaterialColorTokens {
   const OrangeMaterialColorTokens({
+    /// Has for value token ColorRawTokens.colorFunctionalGrayDark880 (= "#141414FF")
     super.backgroundDark = ColorRawTokens.colorFunctionalGrayDark880,
+
+    /// Has for value token ColorRawTokens.colorFunctionalWhite (= "#FFFFFFFF")
     super.backgroundLight = ColorRawTokens.colorFunctionalWhite,
+
+    /// This token has a forbidden color value (#FF000000 in tokenator) and **must not be used**.
     super.errorContainerDark = const Color(0x00ff0000),
+
+    /// Has for value token ColorRawTokens.colorFunctionalScarlet100 (= "#FFE5E6FF")
     super.errorContainerLight = ColorRawTokens.colorFunctionalScarlet100,
+
+    /// Has for value token ColorRawTokens.colorFunctionalScarlet300 (= "#FF8081FF")
     super.errorDark = ColorRawTokens.colorFunctionalScarlet300,
+
+    /// Has for value token ColorRawTokens.colorFunctionalScarlet600 (= "#DB0002FF")
     super.errorLight = ColorRawTokens.colorFunctionalScarlet600,
+
+    /// Has for value token ColorRawTokens.colorFunctionalBlack (= "#000000FF")
     super.inverseOnSurfaceDark = ColorRawTokens.colorFunctionalBlack,
+
+    /// Has for value token ColorRawTokens.colorFunctionalWhite (= "#FFFFFFFF")
     super.inverseOnSurfaceLight = ColorRawTokens.colorFunctionalWhite,
+
+    /// Has for value token ColorRawTokens.colorFunctionalBlack (= "#000000FF")
     super.inversePrimaryDark = ColorRawTokens.colorFunctionalBlack,
+
+    /// Has for value token ColorRawTokens.colorFunctionalWhite (= "#FFFFFFFF")
     super.inversePrimaryLight = ColorRawTokens.colorFunctionalWhite,
+
+    /// Has for value token ColorRawTokens.colorFunctionalGrayLight160 (= "#EEEEEEFF")
     super.inverseSurfaceDark = ColorRawTokens.colorFunctionalGrayLight160,
+
+    /// Has for value token ColorRawTokens.colorFunctionalGrayDark720 (= "#272727FF")
     super.inverseSurfaceLight = ColorRawTokens.colorFunctionalGrayDark720,
+
+    /// Has for value token ColorRawTokens.colorFunctionalGrayLight160 (= "#EEEEEEFF")
     super.onBackgroundDark = ColorRawTokens.colorFunctionalGrayLight160,
+
+    /// Has for value token ColorRawTokens.colorFunctionalBlack (= "#000000FF")
     super.onBackgroundLight = ColorRawTokens.colorFunctionalBlack,
+
+    /// Has for value token ColorRawTokens.colorFunctionalGrayLight160 (= "#EEEEEEFF")
     super.onErrorContainerDark = ColorRawTokens.colorFunctionalGrayLight160,
+
+    /// Has for value token ColorRawTokens.colorFunctionalBlack (= "#000000FF")
     super.onErrorContainerLight = ColorRawTokens.colorFunctionalBlack,
+
+    /// Has for value token ColorRawTokens.colorFunctionalBlack (= "#000000FF")
     super.onErrorDark = ColorRawTokens.colorFunctionalBlack,
+
+    /// Has for value token ColorRawTokens.colorFunctionalWhite (= "#FFFFFFFF")
     super.onErrorLight = ColorRawTokens.colorFunctionalWhite,
+
+    /// Has for value token ColorRawTokens.colorFunctionalBlack (= "#000000FF")
     super.onPrimaryContainerDark = ColorRawTokens.colorFunctionalBlack,
+
+    /// Has for value token ColorRawTokens.colorFunctionalWhite (= "#FFFFFFFF")
     super.onPrimaryContainerLight = ColorRawTokens.colorFunctionalWhite,
+
+    /// Has for value token ColorRawTokens.colorFunctionalBlack (= "#000000FF")
     super.onPrimaryDark = ColorRawTokens.colorFunctionalBlack,
+
+    /// Has for value token ColorRawTokens.colorFunctionalWhite (= "#FFFFFFFF")
     super.onPrimaryFixedDark = ColorRawTokens.colorFunctionalWhite,
+
+    /// Has for value token ColorRawTokens.colorFunctionalWhite (= "#FFFFFFFF")
     super.onPrimaryFixedLight = ColorRawTokens.colorFunctionalWhite,
+
+    /// Has for value token ColorRawTokens.colorOpacityWhite640 (= "#FFFFFFA3")
     super.onPrimaryFixedVariantDark = ColorRawTokens.colorOpacityWhite640,
+
+    /// Has for value token ColorRawTokens.colorOpacityWhite640 (= "#FFFFFFA3")
     super.onPrimaryFixedVariantLight = ColorRawTokens.colorOpacityWhite640,
+
+    /// Has for value token ColorRawTokens.colorFunctionalGrayLight160 (= "#EEEEEEFF")
     super.onPrimaryLight = ColorRawTokens.colorFunctionalGrayLight160,
+
+    /// Has for value token ColorRawTokens.colorFunctionalGrayLight160 (= "#EEEEEEFF")
     super.onSecondaryContainerDark = ColorRawTokens.colorFunctionalGrayLight160,
+
+    /// Has for value token ColorRawTokens.colorFunctionalBlack (= "#000000FF")
     super.onSecondaryContainerLight = ColorRawTokens.colorFunctionalBlack,
+
+    /// Has for value token ColorRawTokens.colorFunctionalBlack (= "#000000FF")
     super.onSecondaryDark = ColorRawTokens.colorFunctionalBlack,
+
+    /// Has for value token ColorRawTokens.colorFunctionalWhite (= "#FFFFFFFF")
     super.onSecondaryFixedDark = ColorRawTokens.colorFunctionalWhite,
+
+    /// Has for value token ColorRawTokens.colorFunctionalWhite (= "#FFFFFFFF")
     super.onSecondaryFixedLight = ColorRawTokens.colorFunctionalWhite,
+
+    /// Has for value token ColorRawTokens.colorOpacityWhite640 (= "#FFFFFFA3")
     super.onSecondaryFixedVariantDark = ColorRawTokens.colorOpacityWhite640,
+
+    /// Has for value token ColorRawTokens.colorOpacityWhite640 (= "#FFFFFFA3")
     super.onSecondaryFixedVariantLight = ColorRawTokens.colorOpacityWhite640,
+
+    /// Has for value token ColorRawTokens.colorFunctionalGrayLight160 (= "#EEEEEEFF")
     super.onSecondaryLight = ColorRawTokens.colorFunctionalGrayLight160,
+
+    /// Has for value token ColorRawTokens.colorFunctionalGrayLight160 (= "#EEEEEEFF")
     super.onSurfaceDark = ColorRawTokens.colorFunctionalGrayLight160,
+
+    /// Has for value token ColorRawTokens.colorFunctionalBlack (= "#000000FF")
     super.onSurfaceLight = ColorRawTokens.colorFunctionalBlack,
+
+    /// Has for value token ColorRawTokens.colorOpacityWhite640 (= "#FFFFFFA3")
     super.onSurfaceVariantDark = ColorRawTokens.colorOpacityWhite640,
+
+    /// Has for value token ColorRawTokens.colorOpacityBlack680 (= "#000000AD")
     super.onSurfaceVariantLight = ColorRawTokens.colorOpacityBlack680,
+
+    /// Has for value token ColorRawTokens.colorFunctionalGrayLight160 (= "#EEEEEEFF")
     super.onTertiaryContainerDark = ColorRawTokens.colorFunctionalGrayLight160,
+
+    /// Has for value token ColorRawTokens.colorFunctionalBlack (= "#000000FF")
     super.onTertiaryContainerLight = ColorRawTokens.colorFunctionalBlack,
+
+    /// Has for value token ColorRawTokens.colorFunctionalGrayLight160 (= "#EEEEEEFF")
     super.onTertiaryDark = ColorRawTokens.colorFunctionalGrayLight160,
+
+    /// Has for value token ColorRawTokens.colorFunctionalBlack (= "#000000FF")
     super.onTertiaryFixedDark = ColorRawTokens.colorFunctionalBlack,
+
+    /// Has for value token ColorRawTokens.colorFunctionalBlack (= "#000000FF")
     super.onTertiaryFixedLight = ColorRawTokens.colorFunctionalBlack,
+
+    /// Has for value token ColorRawTokens.colorOpacityBlack680 (= "#000000AD")
     super.onTertiaryFixedVariantDark = ColorRawTokens.colorOpacityBlack680,
+
+    /// Has for value token ColorRawTokens.colorOpacityBlack680 (= "#000000AD")
     super.onTertiaryFixedVariantLight = ColorRawTokens.colorOpacityBlack680,
+
+    /// Has for value token ColorRawTokens.colorFunctionalBlack (= "#000000FF")
     super.onTertiaryLight = ColorRawTokens.colorFunctionalBlack,
+
+    /// Has for value token ColorRawTokens.colorFunctionalGrayLight160 (= "#EEEEEEFF")
     super.outlineDark = ColorRawTokens.colorFunctionalGrayLight160,
+
+    /// Has for value token ColorRawTokens.colorFunctionalBlack (= "#000000FF")
     super.outlineLight = ColorRawTokens.colorFunctionalBlack,
+
+    /// Has for value token ColorRawTokens.colorOpacityWhite200 (= "#FFFFFF33")
     super.outlineVariantDark = ColorRawTokens.colorOpacityWhite200,
+
+    /// Has for value token ColorRawTokens.colorOpacityBlack200 (= "#00000033")
     super.outlineVariantLight = ColorRawTokens.colorOpacityBlack200,
+
+    /// Has for value token ColorRawTokens.colorFunctionalGrayLight160 (= "#EEEEEEFF")
     super.primaryContainerDark = ColorRawTokens.colorFunctionalGrayLight160,
+
+    /// Has for value token ColorRawTokens.colorFunctionalBlack (= "#000000FF")
     super.primaryContainerLight = ColorRawTokens.colorFunctionalBlack,
+
+    /// Has for value token ColorRawTokens.colorFunctionalGrayLight160 (= "#EEEEEEFF")
     super.primaryDark = ColorRawTokens.colorFunctionalGrayLight160,
+
+    /// Has for value token ColorRawTokens.colorFunctionalBlack (= "#000000FF")
     super.primaryFixedDark = ColorRawTokens.colorFunctionalBlack,
+
+    /// Has for value token ColorRawTokens.colorFunctionalBlack (= "#000000FF")
     super.primaryFixedDimDark = ColorRawTokens.colorFunctionalBlack,
+
+    /// Has for value token ColorRawTokens.colorFunctionalBlack (= "#000000FF")
     super.primaryFixedDimLight = ColorRawTokens.colorFunctionalBlack,
+
+    /// Has for value token ColorRawTokens.colorFunctionalBlack (= "#000000FF")
     super.primaryFixedLight = ColorRawTokens.colorFunctionalBlack,
+
+    /// Has for value token ColorRawTokens.colorFunctionalBlack (= "#000000FF")
     super.primaryLight = ColorRawTokens.colorFunctionalBlack,
+
+    /// Has for value token ColorRawTokens.colorFunctionalBlack (= "#000000FF")
     super.scrimDark = ColorRawTokens.colorFunctionalBlack,
+
+    /// Has for value token ColorRawTokens.colorFunctionalBlack (= "#000000FF")
     super.scrimLight = ColorRawTokens.colorFunctionalBlack,
+
+    /// Has for value token ColorRawTokens.colorOpacityWhite80 (= "#FFFFFF14")
     super.secondaryContainerDark = ColorRawTokens.colorOpacityWhite80,
+
+    /// Has for value token ColorRawTokens.colorOpacityBlack40 (= "#0000000A")
     super.secondaryContainerLight = ColorRawTokens.colorOpacityBlack40,
+
+    /// Has for value token ColorRawTokens.colorFunctionalGrayLight160 (= "#EEEEEEFF")
     super.secondaryDark = ColorRawTokens.colorFunctionalGrayLight160,
+
+    /// Has for value token ColorRawTokens.colorFunctionalBlack (= "#000000FF")
     super.secondaryFixedDark = ColorRawTokens.colorFunctionalBlack,
+
+    /// Has for value token ColorRawTokens.colorFunctionalBlack (= "#000000FF")
     super.secondaryFixedDimDark = ColorRawTokens.colorFunctionalBlack,
+
+    /// Has for value token ColorRawTokens.colorFunctionalBlack (= "#000000FF")
     super.secondaryFixedDimLight = ColorRawTokens.colorFunctionalBlack,
+
+    /// Has for value token ColorRawTokens.colorFunctionalBlack (= "#000000FF")
     super.secondaryFixedLight = ColorRawTokens.colorFunctionalBlack,
+
+    /// Has for value token ColorRawTokens.colorFunctionalBlack (= "#000000FF")
     super.secondaryLight = ColorRawTokens.colorFunctionalBlack,
+
+    /// Has for value token ColorRawTokens.colorFunctionalGrayDark640 (= "#333333FF")
     super.surfaceBrightDark = ColorRawTokens.colorFunctionalGrayDark640,
+
+    /// Has for value token ColorRawTokens.colorFunctionalWhite (= "#FFFFFFFF")
     super.surfaceBrightLight = ColorRawTokens.colorFunctionalWhite,
+
+    /// Has for value token ColorRawTokens.colorFunctionalGrayDark880 (= "#141414FF")
     super.surfaceDark = ColorRawTokens.colorFunctionalGrayDark880,
+
+    /// Has for value token ColorRawTokens.colorFunctionalBlack (= "#000000FF")
     super.surfaceDimDark = ColorRawTokens.colorFunctionalBlack,
+
+    /// Has for value token ColorRawTokens.colorFunctionalGrayLight80 (= "#F4F4F4FF")
     super.surfaceDimLight = ColorRawTokens.colorFunctionalGrayLight80,
+
+    /// Has for value token ColorRawTokens.colorFunctionalWhite (= "#FFFFFFFF")
     super.surfaceLight = ColorRawTokens.colorFunctionalWhite,
+
+    /// Has for value token ColorRawTokens.colorFunctionalGrayDark720 (= "#272727FF")
     super.surfaceTintDark = ColorRawTokens.colorFunctionalGrayDark720,
+
+    /// Has for value token ColorRawTokens.colorFunctionalGrayLight80 (= "#F4F4F4FF")
     super.surfaceTintLight = ColorRawTokens.colorFunctionalGrayLight80,
+
+    /// Has for value token ColorRawTokens.colorFunctionalGrayDark720 (= "#272727FF")
     super.surfaceVariantDark = ColorRawTokens.colorFunctionalGrayDark720,
+
+    /// Has for value token ColorRawTokens.colorFunctionalGrayLight80 (= "#F4F4F4FF")
     super.surfaceVariantLight = ColorRawTokens.colorFunctionalGrayLight80,
+
+    /// Has for value token ColorRawTokens.colorFunctionalGrayDark720 (= "#272727FF")
     super.surfContainerDark = ColorRawTokens.colorFunctionalGrayDark720,
+
+    /// Has for value token ColorRawTokens.colorFunctionalGrayDark720 (= "#272727FF")
     super.surfContainerHighDark = ColorRawTokens.colorFunctionalGrayDark720,
+
+    /// Has for value token ColorRawTokens.colorFunctionalGrayDark720 (= "#272727FF")
     super.surfContainerHighestDark = ColorRawTokens.colorFunctionalGrayDark720,
+
+    /// Has for value token ColorRawTokens.colorFunctionalGrayLight80 (= "#F4F4F4FF")
     super.surfContainerHighestLight = ColorRawTokens.colorFunctionalGrayLight80,
+
+    /// Has for value token ColorRawTokens.colorFunctionalGrayLight80 (= "#F4F4F4FF")
     super.surfContainerHighLight = ColorRawTokens.colorFunctionalGrayLight80,
+
+    /// Has for value token ColorRawTokens.colorFunctionalGrayLight80 (= "#F4F4F4FF")
     super.surfContainerLight = ColorRawTokens.colorFunctionalGrayLight80,
+
+    /// Has for value token ColorRawTokens.colorFunctionalGrayDark720 (= "#272727FF")
     super.surfContainerLowDark = ColorRawTokens.colorFunctionalGrayDark720,
+
+    /// Has for value token ColorRawTokens.colorFunctionalGrayDark720 (= "#272727FF")
     super.surfContainerLowestDark = ColorRawTokens.colorFunctionalGrayDark720,
+
+    /// Has for value token ColorRawTokens.colorFunctionalWhite (= "#FFFFFFFF")
     super.surfContainerLowestLight = ColorRawTokens.colorFunctionalWhite,
+
+    /// Has for value token ColorRawTokens.colorFunctionalWhite (= "#FFFFFFFF")
     super.surfContainerLowLight = ColorRawTokens.colorFunctionalWhite,
+
+    /// Has for value token ColorRawTokens.colorFunctionalGrayDark880 (= "#141414FF")
     super.tertiaryContainerDark = ColorRawTokens.colorFunctionalGrayDark880,
+
+    /// Has for value token ColorRawTokens.colorFunctionalWhite (= "#FFFFFFFF")
     super.tertiaryContainerLight = ColorRawTokens.colorFunctionalWhite,
+
+    /// Has for value token ColorRawTokens.colorFunctionalGrayDark880 (= "#141414FF")
     super.tertiaryDark = ColorRawTokens.colorFunctionalGrayDark880,
+
+    /// Has for value token ColorRawTokens.colorFunctionalWhite (= "#FFFFFFFF")
     super.tertiaryFixedDark = ColorRawTokens.colorFunctionalWhite,
+
+    /// Has for value token ColorRawTokens.colorFunctionalGrayLight80 (= "#F4F4F4FF")
     super.tertiaryFixedDimDark = ColorRawTokens.colorFunctionalGrayLight80,
+
+    /// Has for value token ColorRawTokens.colorFunctionalGrayLight80 (= "#F4F4F4FF")
     super.tertiaryFixedDimLight = ColorRawTokens.colorFunctionalGrayLight80,
+
+    /// Has for value token ColorRawTokens.colorFunctionalWhite (= "#FFFFFFFF")
     super.tertiaryFixedLight = ColorRawTokens.colorFunctionalWhite,
+
+    /// Has for value token ColorRawTokens.colorFunctionalWhite (= "#FFFFFFFF")
     super.tertiaryLight = ColorRawTokens.colorFunctionalWhite,
   });
 }
