@@ -67,7 +67,10 @@ Other Markdown markers remain visible, without decorations or link actions;
 nested <code>**strong**</code> is still interpreted in descriptions and helper text.
 Use emphasis sparingly in descriptions and helper text; keep the message
 understandable without emphasis or color.
-Use color sparingly and consistently for semantic meaning, not decoration.</p>
+Use color sparingly and consistently for semantic meaning, not decoration.
+<a href="../components_list_item_ouds_list_item/OudsListItemText/color.html">color</a> and annotated segment colors must be OUDS <strong>content</strong> color tokens
+(<code>content*</code> from <code>OudsTheme.of(context).colorScheme(context)</code>), not background,
+surface or action tokens, nor hardcoded colors.</p>
 <pre class="language-dart"><code class="language-dart">OudsListItemText(
   text: 'Payment problems',
   color: OudsTheme.of(context).colorScheme(context).contentStatusNegative,
