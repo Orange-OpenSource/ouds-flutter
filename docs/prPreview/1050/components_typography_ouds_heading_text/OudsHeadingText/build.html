@@ -155,9 +155,9 @@ Widget build(BuildContext context) {
   }
 
   final typographySizeModifier = OudsTypographySizeModifier(context);
-  final typographyTokens = OudsTheme.of(
-    context,
-  ).componentsTokens(context).typography;
+  final typographyTokens = OudsTheme.of(context)
+      .componentsTokens(context)
+      .typography;
 
   final textWidget = Container(
     constraints: BoxConstraints(
@@ -167,7 +167,7 @@ Widget build(BuildContext context) {
   );
 
   &#47;&#47; The marker follows its own rules, independent of the text content (plain, colored, bold or
-  &#47;&#47; linked): it only depends on `marker`, `size` and the theme&#39;s support for it.
+  &#47;&#47; linked), except that card-disabled content dims it along with the heading.
   if (!marker ||
       size != OudsHeadingTextSize.large ||
       !typographyTokens.headingLargeMarker) {
@@ -186,7 +186,9 @@ Widget build(BuildContext context) {
         fit: BoxFit.contain,
         matchTextDirection: true,
         colorFilter: ColorFilter.mode(
-          typographyTokens.colorContentMarker,
+          cardEnabled
+              ? typographyTokens.colorContentMarker
+              : colorScheme.contentDisabled,
           BlendMode.srcIn,
         ),
       ),

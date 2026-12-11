@@ -59,7 +59,8 @@
 <li><span class="parameter" id="elevated-param-onPressed"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-ui/VoidCallback.html">VoidCallback</a>?</span> <span class="parameter-name">onPressed</span>, </span></li>
 <li><span class="parameter" id="elevated-param-child"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/Widget-class.html">Widget</a></span> <span class="parameter-name">child</span>, </span></li>
 <li><span class="parameter" id="elevated-param-enabled"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">enabled</span> = <span class="default-value">true</span>, </span></li>
-<li><span class="parameter" id="elevated-param-backgroundColor"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">backgroundColor</span> = <span class="default-value">true</span>, </span></li>
+<li><span class="parameter" id="elevated-param-onBackgroundColor"><span class="type-annotation">OudsCardOnBackgroundColor?</span> <span class="parameter-name">onBackgroundColor</span>, </span></li>
+<li><span class="parameter" id="elevated-param-alternativeBackground"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">alternativeBackground</span> = <span class="default-value">false</span>, </span></li>
 <li><span class="parameter" id="elevated-param-divider"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">divider</span> = <span class="default-value">false</span>, </span></li>
 <li><span class="parameter" id="elevated-param-loader"><span class="type-annotation"><a href="../../components_card_ouds_action_card/OudsCardLoader-class.html">OudsCardLoader</a>?</span> <span class="parameter-name">loader</span>, </span></li>
 <li><span class="parameter" id="elevated-param-skeleton"><span class="type-annotation"><a href="../../components_skeleton_ouds_skeleton/OudsSkeleton-class.html">OudsSkeleton</a>?</span> <span class="parameter-name">skeleton</span>, </span></li>
@@ -80,11 +81,13 @@
   required this.onPressed,
   required this.child,
   this.enabled = true,
-  this.backgroundColor = true,
+  this.onBackgroundColor,
+  this.alternativeBackground = false,
   this.divider = false,
   this.loader,
   this.skeleton,
 }) : _style = OudsCardStyle.elevated,
+     backgroundColor = true,
      assert(semanticsLabel != &#39;&#39;);</code></pre>
 </section>
 

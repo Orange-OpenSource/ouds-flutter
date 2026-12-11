@@ -266,7 +266,14 @@ Widget build(BuildContext context) {
                                   context,
                                   onTap: _isExpanded ? partialExpand : expand,
                                 ),
-                              Flexible(child: widget.sheetContent(context)),
+                              Flexible(
+                                child: OudsCardOnBackgroundColorScope(
+                                  color: theme
+                                      .colorScheme(context)
+                                      .overlayModal,
+                                  child: widget.sheetContent(context),
+                                ),
+                              ),
                             ],
                           ),
                         ),

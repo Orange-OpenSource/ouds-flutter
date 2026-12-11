@@ -58,6 +58,18 @@
 <p><strong>Reference design version : 1.0.0</strong></p>
 <p>A card groups related information within a non-interactive surface. Its
 children can include independently interactive elements.</p>
+<h3 id="accessibility">Accessibility</h3>
+<p><code>OudsCard</code> is a named content group, not an action. Use <a href="../components_card_ouds_card/OudsCard/semanticsLabel.html">semanticsLabel</a> to
+identify the group when useful, and give accessibility actions to the
+actual interactive children (for example, links or buttons) rather than to
+the card surface. If the whole surface performs one action, use
+<code>OudsActionCard</code> instead.</p>
+<p>Keep the reading and keyboard focus order meaningful: announce the content
+title first, then a status tag such as “New”, followed by supporting
+information and any interactive controls. Prefer arranging semantic
+children in that order in the widget tree. If the visual layout requires a
+different order, assign <code>Semantics(sortKey: OrdinalSortKey(...))</code> to the
+relevant semantic children. Exclude decorative content from semantics.</p>
 <p>Corner rounding is shared with content cards through
 <code>OudsThemeConfigModel(card: OudsCardConfig(rounded: true), child: ...)</code>.</p>
 <p>Use <a href="../components_card_ouds_card/OudsCard/OudsCard.elevated.html">OudsCard.elevated</a>, <a href="../components_card_ouds_card/OudsCard/OudsCard.filled.html">OudsCard.filled</a> or <a href="../components_card_ouds_card/OudsCard/OudsCard.outlined.html">OudsCard.outlined</a> to choose
@@ -117,7 +129,7 @@ OudsCard.filled(
     <h2>Constructors</h2>
     <dl class="constructor-summary-list">
         <dt id="OudsCard.elevated" class="callable">
-          <span class="name"><a href="../components_card_ouds_card/OudsCard/OudsCard.elevated.html">OudsCard.elevated</a></span><span class="signature">({<span class="parameter" id="elevated-param-key"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/foundation/Key-class.html">Key</a>?</span> <span class="parameter-name">key</span>, </span><span class="parameter" id="elevated-param-child"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/Widget-class.html">Widget</a></span> <span class="parameter-name">child</span>, </span><span class="parameter" id="elevated-param-enabled"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">enabled</span> = <span class="default-value">true</span>, </span><span class="parameter" id="elevated-param-backgroundColor"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">backgroundColor</span> = <span class="default-value">true</span>, </span><span class="parameter" id="elevated-param-divider"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">divider</span> = <span class="default-value">false</span>, </span><span class="parameter" id="elevated-param-skeleton"><span class="type-annotation"><a href="../components_skeleton_ouds_skeleton/OudsSkeleton-class.html">OudsSkeleton</a>?</span> <span class="parameter-name">skeleton</span>, </span><span class="parameter" id="elevated-param-semanticsLabel"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">semanticsLabel</span></span>})</span>
+          <span class="name"><a href="../components_card_ouds_card/OudsCard/OudsCard.elevated.html">OudsCard.elevated</a></span><span class="signature">({<span class="parameter" id="elevated-param-key"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/foundation/Key-class.html">Key</a>?</span> <span class="parameter-name">key</span>, </span><span class="parameter" id="elevated-param-child"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/Widget-class.html">Widget</a></span> <span class="parameter-name">child</span>, </span><span class="parameter" id="elevated-param-enabled"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">enabled</span> = <span class="default-value">true</span>, </span><span class="parameter" id="elevated-param-onBackgroundColor"><span class="type-annotation">OudsCardOnBackgroundColor?</span> <span class="parameter-name">onBackgroundColor</span>, </span><span class="parameter" id="elevated-param-alternativeBackground"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">alternativeBackground</span> = <span class="default-value">false</span>, </span><span class="parameter" id="elevated-param-divider"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">divider</span> = <span class="default-value">false</span>, </span><span class="parameter" id="elevated-param-skeleton"><span class="type-annotation"><a href="../components_skeleton_ouds_skeleton/OudsSkeleton-class.html">OudsSkeleton</a>?</span> <span class="parameter-name">skeleton</span>, </span><span class="parameter" id="elevated-param-semanticsLabel"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">semanticsLabel</span></span>})</span>
         </dt>
         <dd>
           Creates an elevated content card.
@@ -145,6 +157,18 @@ OudsCard.filled(
       id="instance-properties">
     <h2>Properties</h2>
     <dl class="properties">
+        <dt id="alternativeBackground" class="property">
+  <span class="name"><a href="../components_card_ouds_card/OudsCard/alternativeBackground.html">alternativeBackground</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span>
+  
+
+</dt>
+<dd>
+  Controls the display of the alternative color background which provide a different visual appearance. Defaults to <code>false</code>.
+  <div class="features"><span class="feature">final</span></div>
+
+</dd>
+
         <dt id="backgroundColor" class="property">
   <span class="name"><a href="../components_card_ouds_card/OudsCard/backgroundColor.html">backgroundColor</a></span>
   <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span>
@@ -152,7 +176,7 @@ OudsCard.filled(
 
 </dt>
 <dd>
-  Whether to show the background for filled and elevated cards.
+  Whether to show the background of filled cards.
   <div class="features"><span class="feature">final</span></div>
 
 </dd>
@@ -214,6 +238,18 @@ OudsCard.filled(
 <dd class="inherited">
   Controls how one widget replaces another widget in the tree.
   <div class="features"><span class="feature">final</span><span class="feature">inherited</span></div>
+
+</dd>
+
+        <dt id="onBackgroundColor" class="property">
+  <span class="name"><a href="../components_card_ouds_card/OudsCard/onBackgroundColor.html">onBackgroundColor</a></span>
+  <span class="signature">&#8594; OudsCardOnBackgroundColor?</span>
+  
+
+</dt>
+<dd>
+  The background color on which the elevated card is displayed among <code>OudsCardOnBackgroundColor</code>.
+  <div class="features"><span class="feature">final</span></div>
 
 </dd>
 
