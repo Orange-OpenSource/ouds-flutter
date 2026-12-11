@@ -29,15 +29,21 @@ Every commit and pull request triggers automated security scans:
 - **Scope**: All Flutter packages
 
 #### 4. **Secret Scanning - Gitleaks**
-- **When**: Every push
-- **What**: Scans for hardcoded secrets
+- **When**: Every pull request to `main` and `develop`
+- **What**: Scans the commits of the pull request for hardcoded secrets
 - **Detects**: API keys, credentials, certificates, tokens
 - **Config**: `.gitleaks.toml`
+- **Workflow**: `.github/workflows/gitleaks.yml`
+
+#### 5. **Dependency Review**
+- **When**: Every pull request
+- **What**: Blocks the introduction of dependencies with known high or critical vulnerabilities
+- **Workflow**: `.github/workflows/dependency-review.yml`
 
 ### Scheduled Security Scans
 
 - **Frequency**: Weekly (every Monday at 1:00 UTC)
-- **Tools**: Semgrep, Dart Analysis, Gitleaks
+- **Tools**: Semgrep, Dart Analysis
 - **Purpose**: Continuous monitoring and compliance
 
 ---
@@ -91,8 +97,8 @@ The `main` and `develop` branches are protected:
 
 ### Dependabot Integration
 
-- **Frequency**: Weekly checks
-- **Scope**: pubspec.yaml, pubspec.lock
+- **Frequency**: Daily for pub packages, weekly for GitHub Actions
+- **Scope**: pubspec.yaml, pubspec.lock, GitHub Actions
 - **Actions**:
   - Creates pull requests for updates
   - Security patches auto-merged (if tests pass)
@@ -269,13 +275,12 @@ Runs Dart/Flutter security analysis on:
 ### Dependency Scanning: `.github/dependabot.yml`
 
 Monitors and updates:
-- Dart packages (pubspec.yaml)
-- GitHub Actions versions
-- Frequency: Weekly
+- Dart packages (pubspec.yaml of the workspace and of each package) — daily
+- GitHub Actions versions (pinned by commit SHA) — weekly
 
-### Secret Scanning: `.gitleaks.toml`
+### Secret Scanning: `.github/workflows/gitleaks.yml` and `.gitleaks.toml`
 
-Prevents hardcoded secrets:
+Runs on every pull request to `main` and `develop`, and prevents hardcoded secrets:
 - API keys
 - Database credentials
 - OAuth tokens
@@ -291,7 +296,7 @@ Prevents hardcoded secrets:
 - ✅ Dependency updates automated
 - ✅ Code review required
 - ✅ Branch protection configured
-- ✅ Version pinning (SHA-256)
+- ✅ Version pinning (GitHub Actions pinned by commit SHA)
 - ✅ Least privilege permissions
 - ✅ Audit logging enabled
 - ✅ Security policy published
