@@ -26,12 +26,14 @@ import 'package:ouds_core/components/list_item/internal/ouds_list_item_types.dar
 import 'package:ouds_core/components/list_item/leading/ouds_list_item_leading.dart';
 import 'package:ouds_core/components/list_item/trailing/ouds_list_item_trailing.dart';
 import 'package:ouds_core/components/skeleton/internal/ouds_skeleton_layout.dart';
+import 'package:ouds_core/components/typography/ouds_annotated_text.dart';
+import 'package:ouds_core/components/typography/ouds_label_text.dart';
 import 'package:ouds_core/components/utilities/app_assets.dart';
+import 'package:ouds_core/components/utilities/markdown_span_builder.dart';
 import 'package:ouds_core/l10n/gen/ouds_localizations.dart';
 import 'package:ouds_theme_contract/config/ouds_theme_config_model.dart';
 import 'package:ouds_theme_contract/ouds_theme.dart';
 import 'package:ouds_theme_contract/theme/scheme/color/ouds_color_scheme.dart';
-import 'package:ouds_theme_contract/theme/scheme/typography/ouds_typography.dart';
 import 'package:ouds_theme_contract/theme/tokens/components/ouds_listItem_tokens.dart';
 
 // ---------------------------------------------------------------------------
@@ -86,7 +88,7 @@ class OudsListItemDefaults {
 /// [OUDS Navigation List Item Design Guidelines](https://r.orange.fr/r/S-ouds-doc-navigation-list-item)
 ///
 ///
-/// **Reference design version : 0.3.0**
+/// **Reference design version : 0.4.0**
 ///
 /// List item is a UI element that displays a row of information within a list.
 /// It mirrors Flutter's [ListTile] spirit — leading / label / trailing — but uses
@@ -155,24 +157,24 @@ class OudsListItemDefaults {
 /// ```dart
 /// // Static list item with a leading icon
 /// OudsListItem(
-///   label: 'Title',
-///   description: 'Secondary text',
+///   label: OudsListItemText(text: 'Title'),
+///   description: OudsListItemText(text: 'Secondary text'),
 ///   leading: OudsListItemLeadingIcon(Neutral(icon: 'assets/icons/star.svg')),
 ///   background: true,
 /// );
 ///
 /// // Navigation list item (chevron displayed automatically)
 /// OudsListItem(
-///   label: 'Navigate',
+///   label: OudsListItemText(text: 'Navigate'),
 ///   onTap: () => Navigator.of(context).push(…),
 /// );
 ///
 /// // List item with overline, extra label and trailing text
 /// OudsListItem(
-///   label: 'Main label',
-///   overline: 'Category',
-///   extraLabel: 'Strong info',
-///   description: 'Additional detail',
+///   label: OudsListItemText(text: 'Main label'),
+///   overline: OudsListItemText(text: 'Category'),
+///   extraLabel: OudsListItemText(text: 'Strong info'),
+///   description: OudsListItemText(text: 'Additional detail'),
 ///   trailing: OudsListItemTrailingText(
 ///     OudsListItemTrailingLabel('99€'),
 ///   ),
@@ -180,14 +182,14 @@ class OudsListItemDefaults {
 ///
 /// // Disabled list item
 /// OudsListItem(
-///   label: 'Unavailable',
+///   label: OudsListItemText(text: 'Unavailable'),
 ///   enable: false,
 /// );
 ///
 /// // List item with an image loaded from the network and a custom
 /// // placeholder shown while loading (and if loading fails)
 /// OudsListItem(
-///   label: 'Product',
+///   label: OudsListItemText(text: 'Product'),
 ///   leading: OudsListItemLeadingImage.provider(
 ///     provider: NetworkImage('https://example.com/photo.jpg'),
 ///     semanticsLabel: 'Product photo',
@@ -198,9 +200,11 @@ class OudsListItemDefaults {
 class OudsListItem extends StatefulWidget {
   /// The main label displayed in the center column.
   ///
+  /// See [OudsListItemText] for supported emphasis and color overrides.
+  ///
   /// Mutually exclusive with [labelContent] — use [OudsListItem.labelContent]
-  /// to render fully custom content instead of a plain text label.
-  final String? label;
+  /// to render fully custom content instead of the standard text label.
+  final OudsListItemText? label;
 
   /// Fully custom content rendered in place of [label], available only via
   /// the [OudsListItem.labelContent] constructor.
@@ -222,13 +226,13 @@ class OudsListItem extends StatefulWidget {
   final OudsListItemContentAlignment contentAlignment;
 
   /// Optional text displayed above [label] in a smaller, muted style.
-  final String? overline;
+  final OudsListItemText? overline;
 
   /// Optional strong accompanying label displayed between [label] and [description].
-  final String? extraLabel;
+  final OudsListItemText? extraLabel;
 
   /// Optional secondary text displayed below [label] / [extraLabel].
-  final String? description;
+  final OudsListItemText? description;
 
   /// Optional fully custom content displayed right after [description], inside
   /// the center text column, between [leading] and [trailing].
@@ -270,7 +274,10 @@ class OudsListItem extends StatefulWidget {
   final OudsListItemDecoration? decoration;
 
   /// Optional helper text displayed below the row (and below the divider).
-  final String? helperText;
+  ///
+  /// Supports strong emphasis, but always uses the default muted color.
+  /// Whole-field and annotated segment color overrides are not applied here.
+  final OudsListItemText? helperText;
 
   /// Whether [label] is rendered in bold. Defaults to `false`.
   final bool boldLabel;
@@ -308,10 +315,10 @@ class OudsListItem extends StatefulWidget {
   /// Whether to display the list item's skeleton
   final bool skeleton;
 
-  /// Creates an OUDS list item with a plain text [label].
+  /// Creates an OUDS list item with a text [label].
   const OudsListItem({
     super.key,
-    required String label,
+    required OudsListItemText label,
     this.size = OudsListItemSize.defaultSize,
     this.contentAlignment = OudsListItemDefaults.contentAlignment,
     this.overline,
@@ -339,7 +346,7 @@ class OudsListItem extends StatefulWidget {
        labelContent = null;
 
   /// Creates an OUDS list item with fully custom [labelContent] instead of a
-  /// plain text label.
+  /// standard text label.
   const OudsListItem.labelContent({
     super.key,
     required Widget Function(
@@ -423,7 +430,6 @@ class _OudsListItemState extends State<OudsListItem> {
   Widget build(BuildContext context) {
     final oudsTheme = OudsTheme.of(context);
     final tokens = oudsTheme.componentsTokens(context).controlListItem;
-    final typography = oudsTheme.typographyTokens;
     final colorScheme = oudsTheme.colorScheme(context);
 
     // Map background + onTap flags to the correct decoration type:
@@ -449,11 +455,6 @@ class _OudsListItemState extends State<OudsListItem> {
       isHovered: _isHovered,
       isFocused: _isFocused,
     ).determineControlState();
-
-    // Resolve foreground colors once — reused in the content column and helper text.
-    final foreground = OudsListItemForegroundModifier(context);
-    final contentColor = foreground.contentColor(widget.enable);
-    final mutedColor = foreground.mutedColor(widget.enable);
 
     // Indicator placement: Previous → start, Next/External → end.
     final showPreviousIndicator =
@@ -598,9 +599,6 @@ class _OudsListItemState extends State<OudsListItem> {
                                     child: _buildRow(
                                       context,
                                       state,
-                                      typography,
-                                      contentColor,
-                                      mutedColor,
                                       showPreviousIndicator,
                                       showNextIndicator,
                                     ),
@@ -614,9 +612,6 @@ class _OudsListItemState extends State<OudsListItem> {
                                         child: _buildRow(
                                           context,
                                           state,
-                                          typography,
-                                          contentColor,
-                                          mutedColor,
                                           showPreviousIndicator,
                                           showNextIndicator,
                                         ),
@@ -647,19 +642,14 @@ class _OudsListItemState extends State<OudsListItem> {
                   // Helper text below the divider — included in MergeSemantics
                   // for screen reader accessibility.
                   if (widget.helperText != null &&
-                      widget.helperText!.isNotEmpty)
+                      widget.helperText!._isNotEmpty)
                     Padding(
                       padding: EdgeInsets.only(
                         top: tokens.spacePaddingBlockTopHelperText,
                         left: _horizontalPadding(tokens),
                         right: _horizontalPadding(tokens),
                       ),
-                      child: Text(
-                        widget.helperText!,
-                        style: typography
-                            .typeLabelDefaultMedium(context)
-                            .copyWith(color: mutedColor),
-                      ),
+                      child: _buildHelperText(widget.helperText!),
                     ),
                 ],
               ),
@@ -688,15 +678,12 @@ class _OudsListItemState extends State<OudsListItem> {
   Widget _buildRow(
     BuildContext context,
     OudsListItemControlState state,
-    OudsTypography typography,
-    Color contentColor,
-    Color mutedColor,
     bool showPreviousIndicator,
     bool showNextIndicator,
   ) {
-    final tokens = OudsTheme.of(
-      context,
-    ).componentsTokens(context).controlListItem;
+    final tokens = OudsTheme.of(context)
+        .componentsTokens(context)
+        .controlListItem;
     return Row(
       crossAxisAlignment: _rowCrossAxisAlignment(),
       children: [
@@ -730,15 +717,7 @@ class _OudsListItemState extends State<OudsListItem> {
         ],
 
         // Content column — expands to fill remaining space.
-        Expanded(
-          child: _buildContent(
-            context,
-            typography,
-            contentColor,
-            mutedColor,
-            state,
-          ),
-        ),
+        Expanded(child: _buildContent(context, state)),
 
         // Trailing slot — only the Content variant is capped by
         // sizeMaxSizeLeadingTrailingSlot (see _buildContentSlot); typed slots
@@ -889,9 +868,10 @@ class _OudsListItemState extends State<OudsListItem> {
   /// Shared by the leading and trailing Content variants; typed slots
   /// (icon, image, flag, avatar…) keep their own token-based sizing.
   static Widget _buildContentSlot(BuildContext context, Widget content) {
-    final maxSize = OudsTheme.of(
-      context,
-    ).componentsTokens(context).controlListItem.sizeMaxSizeLeadingTrailingSlot;
+    final maxSize = OudsTheme.of(context)
+        .componentsTokens(context)
+        .controlListItem
+        .sizeMaxSizeLeadingTrailingSlot;
     return ConstrainedBox(
       constraints: BoxConstraints(maxWidth: maxSize, maxHeight: maxSize),
       child: content,
@@ -1293,20 +1273,15 @@ class _OudsListItemState extends State<OudsListItem> {
   /// Renders the center content column with overline, label, extra-label and description.
   ///
   /// Applies typography and colors from tokens. Respects [boldLabel] to use
-  /// strong typography. Uses [contentColor] for labels and [mutedColor] for
-  /// overline and description.
+  /// strong typography. Labels use the default content color; overline and
+  /// description use the muted color (see [_buildOverline], [_buildLabel],
+  /// [_buildExtraLabel] and [_buildDescription]).
   ///
   /// When [contentAlignment] is [OudsListItemContentAlignment.top], an extra
   /// top padding ([OudsListItemTokens.spacePaddingBlockTopAlignmentTopTextContainerDefault]
   /// / `...Small`) is applied on top of the row-level counterweight padding,
   /// so the first line of text aligns visually with the leading/trailing assets.
-  Widget _buildContent(
-    BuildContext context,
-    OudsTypography typography,
-    Color contentColor,
-    Color mutedColor,
-    OudsListItemControlState state,
-  ) {
+  Widget _buildContent(BuildContext context, OudsListItemControlState state) {
     final tokens = OudsTheme.of(context)
         .componentsTokens(context)
         .controlListItem;
@@ -1326,42 +1301,215 @@ class _OudsListItemState extends State<OudsListItem> {
         mainAxisAlignment: _contentMainAxisAlignment(),
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          if (widget.overline != null)
-            Text(
-              widget.overline!,
-              style: typography
-                  .typeLabelModerateSmall(context)
-                  .copyWith(color: mutedColor),
-            ),
+          if (widget.overline != null) _buildOverline(widget.overline!),
           if (widget.labelContent != null)
             widget.labelContent!(context, state)
           else
-            Text(
-              widget.label!,
-              style:
-                  (widget.boldLabel
-                          ? typography.typeLabelStrongLarge(context)
-                          : typography.typeLabelDefaultLarge(context))
-                      .copyWith(color: contentColor),
-            ),
-          if (widget.extraLabel != null && widget.extraLabel!.isNotEmpty)
-            Text(
-              widget.extraLabel!,
-              style: typography
-                  .typeLabelStrongMedium(context)
-                  .copyWith(color: contentColor),
-            ),
-          if (widget.description != null && widget.description!.isNotEmpty)
-            Text(
-              widget.description!,
-              style: typography
-                  .typeLabelDefaultMedium(context)
-                  .copyWith(color: mutedColor),
-            ),
+            _buildLabel(widget.label!),
+          if (widget.extraLabel != null && widget.extraLabel!._isNotEmpty)
+            _buildExtraLabel(widget.extraLabel!),
+          if (widget.description != null && widget.description!._isNotEmpty)
+            _buildDescription(widget.description!),
           if (widget.belowTextContent != null)
             widget.belowTextContent!(context, state),
         ],
       ),
     );
   }
+
+  // -------------------------------------------------------------------------
+  // Text fields
+  // -------------------------------------------------------------------------
+  // One builder per field. Each field has a default color (_contentColor or
+  // _mutedColor) resolved from the rendered text's own context, so it follows
+  // theme tweaks (such as invert) around the item.
+  //
+  // Color precedence, while the item is enabled:
+  //   1. segment color (OudsAnnotatedText.withColor)
+  //   2. field color (OudsListItemText.color)
+  //   3. field default color
+  // When the item is disabled, the default color becomes contentDisabled and
+  // forces every segment (rules 1 and 2 no longer apply).
+
+  /// Overline: small muted text.
+  Widget _buildOverline(OudsListItemText text) => ListItemMarkdownScope(
+    allowStrong: false,
+    colorBuilder: widget.enable ? null : _mutedColor,
+    child: OudsLabelText.rich(
+      text: text.text,
+      size: OudsLabelTextSize.small,
+      weight: OudsTextWeight.moderate,
+      colorBuilder: (context) {
+        if (widget.enable && text.color != null) return text.color!;
+        return _mutedColor(context);
+      },
+    ),
+  );
+
+  /// Label: large text, optionally bold ([boldLabel]).
+  Widget _buildLabel(OudsListItemText text) => ListItemMarkdownScope(
+    allowStrong: false,
+    colorBuilder: widget.enable ? null : _contentColor,
+    child: OudsLabelText.rich(
+      text: text.text,
+      size: OudsLabelTextSize.large,
+      weight: widget.boldLabel
+          ? OudsTextWeight.strong
+          : OudsTextWeight.defaultWeight,
+      colorBuilder: (context) {
+        if (widget.enable && text.color != null) return text.color!;
+        return _contentColor(context);
+      },
+    ),
+  );
+
+  /// Extra label: medium strong text.
+  Widget _buildExtraLabel(OudsListItemText text) => ListItemMarkdownScope(
+    allowStrong: false,
+    colorBuilder: widget.enable ? null : _contentColor,
+    child: OudsLabelText.rich(
+      text: text.text,
+      size: OudsLabelTextSize.medium,
+      weight: OudsTextWeight.strong,
+      colorBuilder: (context) {
+        if (widget.enable && text.color != null) return text.color!;
+        return _contentColor(context);
+      },
+    ),
+  );
+
+  /// Description: medium muted text, interprets `**strong**` Markdown.
+  Widget _buildDescription(OudsListItemText text) => ListItemMarkdownScope(
+    allowStrong: true,
+    colorBuilder: widget.enable ? null : _mutedColor,
+    child: OudsLabelText.rich(
+      text: text.text,
+      size: OudsLabelTextSize.medium,
+      weight: OudsTextWeight.defaultWeight,
+      colorBuilder: (context) {
+        if (widget.enable && text.color != null) return text.color!;
+        return _mutedColor(context);
+      },
+    ),
+  );
+
+  /// Helper text: medium muted text, interprets `**strong**` Markdown.
+  /// Unlike the other fields it always uses the muted color, even when
+  /// [OudsListItemText.color] is set.
+  Widget _buildHelperText(OudsListItemText text) => ListItemMarkdownScope(
+    allowStrong: true,
+    colorBuilder: _mutedColor,
+    child: OudsLabelText.rich(
+      text: text.text,
+      size: OudsLabelTextSize.medium,
+      weight: OudsTextWeight.defaultWeight,
+      colorBuilder: _mutedColor,
+    ),
+  );
+
+  /// Default color of primary fields (label, extra label): `contentDefault`,
+  /// or `contentDisabled` when the item is disabled.
+  Color _contentColor(BuildContext context) =>
+      OudsListItemForegroundModifier(context).contentColor(widget.enable);
+
+  /// Default color of secondary fields (overline, description, helper text):
+  /// `contentMuted`, or `contentDisabled` when the item is disabled.
+  Color _mutedColor(BuildContext context) =>
+      OudsListItemForegroundModifier(context).mutedColor(widget.enable);
+}
+
+/// Text and its optional color for a list or card item text field.
+///
+/// Use the default constructor for a string, or [OudsListItemText.rich] for
+/// independently colored [OudsAnnotatedText] segments. Both constructors
+/// support the same Markdown and render through [OudsLabelText.rich].
+///
+/// ## Typography
+///
+/// The item controls the base size and weight. When [color] is omitted, the
+/// field keeps its default content or muted color.
+///
+/// ## Markdown
+///
+/// - Descriptions and helper text interpret `**strong**` (Label/Medium/Strong),
+///   including nested occurrences.
+/// - Label, extra label and overline display Markdown literally and keep their
+///   component-defined base styles.
+/// - Other Markdown markers stay visible, with no decoration or link action.
+/// - Use emphasis sparingly; the message must be understandable without
+///   emphasis or color.
+///
+/// ## Colors
+///
+/// - Use color sparingly and consistently for semantic meaning, not decoration.
+/// - [color] and annotated segment colors must be OUDS **content** color tokens
+///   (`content*` from `OudsTheme.of(context).colorScheme(context)`), never
+///   background, surface or action tokens, nor hardcoded colors.
+///
+/// ## Example
+///
+/// ```dart
+/// OudsListItemText(
+///   text: 'Payment problems',
+///   color: OudsTheme.of(context).colorScheme(context).contentStatusNegative,
+/// )
+/// ```
+
+@immutable
+class OudsListItemText {
+  /// Creates text supporting `**strong**` in descriptions and helper text only.
+  ///
+  /// ```dart
+  /// OudsListItemText(text: 'Activated on **24 July**')
+  /// ```
+  const OudsListItemText({required String text, this.color})
+    : _plainText = text,
+      _annotatedText = null;
+
+  /// Creates annotated text rendered by [OudsLabelText.rich].
+  ///
+  /// In enabled, color fields, segment colors take precedence over [color]
+  /// and are resolved from the
+  /// consuming Typography widget's context on each build. Keep each pair of
+  /// `**strong**` markers within one appended segment.
+  ///
+  /// ```dart
+  /// OudsListItemText.rich(
+  ///   text: buildOudsAnnotatedText((builder) {
+  ///     builder.append('Activated on ');
+  ///     builder.withColor(
+  ///       (context) => OudsTheme.of(context)
+  ///           .colorScheme(context).contentStatusPositive,
+  ///       () => builder.append('**24 July**'),
+  ///     );
+  ///   }),
+  /// )
+  /// ```
+  const OudsListItemText.rich({required OudsAnnotatedText text, this.color})
+    : _plainText = '',
+      _annotatedText = text;
+
+  final String _plainText;
+  final OudsAnnotatedText? _annotatedText;
+
+  bool get _isNotEmpty =>
+      _annotatedText?.plainText.isNotEmpty ?? _plainText.isNotEmpty;
+
+  /// Typography annotations, including optional strong Markdown and colors.
+  ///
+  /// Returns the supplied annotations for [OudsListItemText.rich], or wraps the
+  /// string in an uncolored segment for the default constructor. Markdown
+  /// markers are retained here and interpreted only when rendered.
+  OudsAnnotatedText get text =>
+      _annotatedText ??
+      buildOudsAnnotatedText((builder) => builder.append(_plainText));
+
+  /// Optional whole-text color; segment annotations may override it.
+  /// Neither field nor segment colors apply when used as helper text.
+  /// Disabled items use the disabled content color instead of any override.
+  ///
+  /// Use an appropriate OUDS content color token, not an arbitrary color.
+  /// Ensure sufficient contrast against the actual background in all supported
+  /// themes and states. Color must not be the only way to convey meaning.
+  final Color? color;
 }

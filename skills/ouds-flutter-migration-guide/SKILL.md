@@ -22,7 +22,7 @@ Use this skill when a user asks how to:
 
 ## Part 1 — Adoption: Native Flutter / Material → OUDS Flutter
 
-All five typography widgets (`OudsDisplayText`, `OudsHeadingText`,
+Since **v4.0.0**, all five typography widgets (`OudsDisplayText`, `OudsHeadingText`,
 `OudsBodyText`, `OudsLabelText`, `OudsCodeText`) support an optional
 `colorBuilder: (context) => ...` in plain and `.rich` constructors.
 **Breaking change:** the `color` parameter and property are removed, not
@@ -41,6 +41,37 @@ Annotated segment colors remain higher priority.
 For explicit fixed colors, use `colorBuilder: (_) => fixedColor`.
 For annotated segments use
 `withColor((context) => ..., ...)` with the same deferred token resolution.
+
+Since **v4.0.0**, list/card item text fields accept only `OudsListItemText`,
+replacing String arguments (breaking). Use `OudsListItemText(text: 'Title', color: optionalColor)`
+for plain/Markdown text, or `OudsListItemText.rich(text: annotatedText, color: ...)`
+for annotated segments. These immutable values are declared in
+`ouds_list_item.dart` and group text and color, without a separate widget or
+global configuration. There are no parallel rich fields or item `.rich`
+constructors. The custom `.labelContent` constructor remains available.
+Typography's `OudsLabelText.rich` handles rendering and Markdown; field sizes
+and weights are preserved for base text. Only descriptions and helper text
+interpret inline `**strong**`; labels, extra labels and overlines retain
+Markdown literally. Inline `**strong**` always uses the
+full Label/Medium/Strong token. All other Markdown syntax stays literal:
+no underline, strikethrough or link actions; nested `**strong**` is still
+interpreted. Keep strong marker pairs within a single appended segment.
+This restriction applies only to
+standard list/card text fields, not custom slots or other components.
+Choose semantic content colors, verify contrast on the actual background, and
+keep meaning understandable without color; these remain usage responsibilities.
+Omitted colors retain the field defaults. Use
+`buildOudsAnnotatedText` and `builder.withColor((context) => ..., () { ... })`
+for independently colored segments resolved against the consuming widget's
+theme. Segment colors override the field color; null inherits the field color.
+Helper text retains its default muted color regardless of field or segment
+colors; strong emphasis remains supported.
+Only label, extra label, overline and description support color customization,
+using any appropriate OUDS content color token. Disabled items use
+`contentDisabled` instead of field or segment colors. Use emphasis and color
+sparingly and consistently; neither replaces clear writing, and color must not
+be used solely for visual emphasis.
+See `MIGRATION.md` for a complete example.
 
 ### 1.1 Quick decision checklist
 
@@ -701,7 +732,7 @@ Before proposing changes:
 
 | Migration | Compatibility | Migration required | Main topics |
 |-----------|---------------|--------------------|-------------|
-| `v3.2.0 → v4.0.0` | No | Yes, for apps targeting older OS versions or mixing `flutter/material.dart`/`flutter/cupertino.dart` with OUDS | Flutter SDK bumped to `>=3.47.0`; minimum supported OS raised to Android API 24 (7.0) and iOS 15.0; OUDS packages migrated from `flutter/material.dart`/`flutter/cupertino.dart` to the standalone `material_ui`/`cupertino_ui` packages |
+| `v3.2.0 → v4.0.0` | No | Yes | Flutter SDK bumped to `>=3.47.0`; minimum supported OS raised to Android API 24 (7.0) and iOS 15.0; OUDS packages migrated from `flutter/material.dart`/`flutter/cupertino.dart` to the standalone `material_ui`/`cupertino_ui` packages; typography `color` replaced by `colorBuilder` (breaking); list/card item text fields now take `OudsListItemText` with rich text (Markdown) and colored text support (breaking) |
 | `v3.1.0 → v3.2.0` | Partial | Yes | List item icon slots (`OudsListItemLeadingIcon`, `OudsListItemTrailingIcon`, `OudsSmallListItemLeadingIcon`, `OudsSmallListItemTrailingIcon`) no longer accept the `Accent` status (breaking, use `Neutral` with a custom icon); `OudsListItemLeadingText`/`LeadingFlag`/`LeadingAvatar`/`TrailingFlag`/`TrailingAvatar` slots removed in favor of `OudsListItemLeadingContent`/`OudsListItemTrailingContent` (breaking, flag/avatar back in v1.0); non-breaking list item additions: `labelContent`, `belowTextContent`/`bottomContent`, small-item badge/tag trailing, `skeleton` parameter, async image slot `.provider` with `placeholder` |
 | `v2.1.0 → v3.0.0` | No | Yes | Shared `OudsIcon` type replacing `OudsLinkIcon`/`OudsChipIcon`/`OudsTextInputPrefixIcon`/`OudsControlItemIcon` (breaking) across `OudsButton`, `OudsLink`, `OudsFilterChip`, `OudsSuggestionChip`, `OudsCheckboxItem`, `OudsRadioButtonItem`, `OudsSwitchButtonItem`, typed `OudsTextInput`/`OudsPhoneNumberInput` prefix/suffix icons; `OudsProgressIndicator` — `semanticLabel` → `semanticsLabel`, helper text API refactored, `left`/`right` → `start`/`end` (breaking); `OudsIconStatus.Neutral`/`Accent` gained `tinted`/`backgroundColor`/`semanticsLabel` (non-breaking); `Link` v2.4.0, icon pack v2.3.0, `OudsListItem` (new component), typography tokens |
 | `v2.0.0 → v2.1.0` | Full | No | `OudsNavigationButton`, `OudsCircularProgressIndicator`, `OudsLinearProgressIndicator`, tokens v2.6.0 |
@@ -715,7 +746,7 @@ Before proposing changes:
 
 ### 3.3 High-impact migrations
 
-#### 3.3.-1 Flutter SDK bumped to `>=3.47.0` — minimum OS raised (`v3.0.0 → v3.1.0`)
+#### 3.3.-1 Flutter SDK bumped to `>=3.47.0` — minimum OS raised (`v3.2.0 → v4.0.0`)
 
 The Flutter SDK requirement moves from `>=3.35.0` to `>=3.47.0`. Flutter 3.47's Gradle plugin defaults `minSdkVersion` to API 24 (Android 7.0) instead of API 21 (Android 5.0), and its iOS tooling migrates the Xcode project's `IPHONEOS_DEPLOYMENT_TARGET` to 15.0 instead of 13.0.
 
@@ -731,7 +762,7 @@ The Flutter SDK requirement moves from `>=3.35.0` to `>=3.47.0`. Flutter 3.47's 
 
 ---
 
-#### 3.3.-0.5 `package:flutter/material.dart` + `package:flutter/cupertino.dart` → `package:material_ui` + `package:cupertino_ui` (`v3.0.0 → v3.1.0`)
+#### 3.3.-0.5 `package:flutter/material.dart` + `package:flutter/cupertino.dart` → `package:material_ui` + `package:cupertino_ui` (`v3.2.0 → v4.0.0`)
 
 Flutter 3.47 decouples Material (and Cupertino) from the core SDK into standalone pub.dev packages (`material_ui`, `cupertino_ui`); `package:flutter/material.dart` is scheduled for formal deprecation in the Fall stable release. All OUDS Flutter packages now import `package:material_ui/material_ui.dart`. Public getters such as `OudsThemeContract.themeData`/`darkThemeData` now return `material_ui`'s `ThemeData`, a distinct type from Flutter SDK's `ThemeData`.
 

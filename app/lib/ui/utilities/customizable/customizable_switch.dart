@@ -16,12 +16,14 @@ import 'package:ouds_core/components/switch/ouds_switch_item.dart';
 class CustomizableSwitch extends StatelessWidget {
   final String title;
   final bool value;
+  final String? description;
   final void Function(bool)? onChanged;
 
   const CustomizableSwitch({
     super.key,
     required this.title,
     required this.value,
+    this.description,
     this.onChanged,
   });
 
@@ -31,6 +33,7 @@ class CustomizableSwitch extends StatelessWidget {
       value: value,
       onChanged: onChanged,
       title: title,
+      helperTitle: description,
     );
   }
 }

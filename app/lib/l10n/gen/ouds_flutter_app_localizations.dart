@@ -1374,6 +1374,18 @@ abstract class AppLocalizations {
   /// **'List item'**
   String get app_components_listItem_tech;
 
+  /// No description provided for @app_components_listItem_label.
+  ///
+  /// In en, this message translates to:
+  /// **'Label'**
+  String get app_components_listItem_label;
+
+  /// No description provided for @app_components_listItem_description.
+  ///
+  /// In en, this message translates to:
+  /// **'Description'**
+  String get app_components_listItem_description;
+
   /// No description provided for @app_components_listItem_description_text.
   ///
   /// In en, this message translates to:
@@ -1523,6 +1535,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Bold label'**
   String get app_components_listItem_boldLabel_tech;
+
+  /// No description provided for @app_components_listItem_coloredTextsExample_tech.
+  ///
+  /// In en, this message translates to:
+  /// **'Colored texts exemple'**
+  String get app_components_listItem_coloredTextsExample_tech;
+
+  /// No description provided for @app_components_listItem_coloredTextsExample_description_tech.
+  ///
+  /// In en, this message translates to:
+  /// **'The colors have been set to test all available options. Users can apply them to any text label.'**
+  String get app_components_listItem_coloredTextsExample_description_tech;
+
+  /// No description provided for @app_components_listItem_richTextApi_tech.
+  ///
+  /// In en, this message translates to:
+  /// **'The Ouds Api Allows the use Rich Text mode .'**
+  String get app_components_listItem_richTextApi_tech;
 
   /// No description provided for @app_components_listItem_labelContent_tech.
   ///
