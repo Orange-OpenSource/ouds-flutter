@@ -12,6 +12,7 @@
  */
 
 import 'package:flutter/material.dart';
+import 'package:flutter/semantics.dart';
 import 'package:ouds_core/components/button/ouds_button.dart';
 import 'package:ouds_core/components/card/internal/ouds_card_on_background_color.dart';
 import 'package:ouds_core/components/card/ouds_action_card.dart';
@@ -38,6 +39,7 @@ import 'package:ouds_flutter_demo/ui/utilities/dismiss_keyboard.dart';
 import 'package:ouds_flutter_demo/ui/utilities/light_dark_box.dart';
 import 'package:ouds_flutter_demo/ui/utilities/reference_design_version_component.dart';
 import 'package:ouds_flutter_demo/ui/utilities/sheets_bottom/customize_bottom_sheet.dart';
+import 'package:ouds_theme_contract/ouds_component_version.dart';
 import 'package:ouds_theme_contract/ouds_theme.dart';
 
 OudsColoredBoxColor? _toOudsColoredBoxColor(OudsCardOnBackgroundColor color) =>
@@ -111,7 +113,9 @@ class _Body extends StatelessWidget {
           Code(
             code: CardCodeGenerator.updateCode(context, actionCard: actionCard),
           ),
-          const ReferenceDesignVersionComponent(version: '1.0.0'),
+          const ReferenceDesignVersionComponent(
+            version: OudsComponentVersion.card,
+          ),
         ],
       ),
     );
@@ -179,7 +183,6 @@ class _CardDemo extends StatelessWidget {
         semanticsLabel: semanticsLabel,
         onPressed: () {},
         enabled: state.enabled,
-        onBackgroundColor: state.onBackgroundColor,
         alternativeBackground: state.alternativeBackground,
         divider: state.divider,
         loader: loader,
@@ -213,7 +216,6 @@ class _CardDemo extends StatelessWidget {
       ),
       CardStyleEnum.elevated => OudsCard.elevated(
         enabled: state.enabled,
-        onBackgroundColor: state.onBackgroundColor,
         alternativeBackground: state.alternativeBackground,
         divider: state.divider,
         skeleton: skeleton,
@@ -250,7 +252,15 @@ class _CardContent extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        OudsTag.text(label: "New", status: Warning(), roundedCorners: false),
+        Semantics(
+          sortKey: const OrdinalSortKey(2),
+          child: OudsTag.text(
+            label:
+                context.l10n.app_components_card_contentExampleTagLabel_label,
+            status: Warning(),
+            roundedCorners: false,
+          ),
+        ),
         Padding(
           padding: EdgeInsetsDirectional.all(
             theme.spaceScheme(context).fixedMedium,
@@ -258,21 +268,34 @@ class _CardContent extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              OudsHeadingText(
-                text: "Samsung",
-                size: OudsHeadingTextSize.medium,
+              Semantics(
+                sortKey: const OrdinalSortKey(1),
+                child: OudsHeadingText(
+                  marker: true,
+                  text:
+                      context.l10n.app_components_card_contentExampleTitle_tech,
+                  size: OudsHeadingTextSize.large,
+                ),
               ),
-              OudsLabelText(
-                text: "Galaxy S26 FE EE",
-                weight: OudsTextWeight.moderate,
-                size: OudsLabelTextSize.xLarge,
+              Semantics(
+                sortKey: const OrdinalSortKey(3),
+                child: OudsLabelText(
+                  text: context
+                      .l10n
+                      .app_components_card_contentExampleSubtitle_tech,
+                  weight: OudsTextWeight.moderate,
+                  size: OudsLabelTextSize.xLarge,
+                ),
               ),
-              SizedBox(height: theme.spaceScheme(context).fixedMedium),
-              OudsButton(
-                label: context.l10n.app_components_card_button,
-                appearance: OudsButtonAppearance.strong,
-                isFullWidth: true,
-                onPressed: () {},
+              SizedBox(height: theme.spaceScheme(context).fixedLarge),
+              Semantics(
+                sortKey: const OrdinalSortKey(4),
+                child: OudsButton(
+                  label: context.l10n.app_components_card_button,
+                  appearance: OudsButtonAppearance.strong,
+                  isFullWidth: true,
+                  onPressed: () {},
+                ),
               ),
             ],
           ),
@@ -369,7 +392,7 @@ class _CustomizationContentState extends State<_CustomizationContent> {
           CustomizableSwitch(
             title: context.l10n.app_components_card_loading_tech,
             value: state.loading,
-            onChanged: state.updateLoading,
+            onChanged: state.skeleton ? null : state.updateLoading,
           ),
         ],
       ],

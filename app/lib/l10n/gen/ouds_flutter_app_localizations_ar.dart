@@ -396,7 +396,7 @@ class AppLocalizationsAr extends AppLocalizations {
       'Inline alert هو عنصر واجهة مستخدم خفيف الوزن، يتم وضعه داخل تدفّق المحتوى، ويُستخدم لعرض المعلومات أو ملاحظات النظام أو تغيّرات الحالة، من خلال رسائل قصيرة وواضحة وبارزة ومستمرّة، وغير قابلة لاتخاذ إجراء.';
 
   @override
-  String get app_components_card_tech => 'بطاقة';
+  String get app_components_card_tech => 'Card';
 
   @override
   String get app_components_card_description_text =>
@@ -424,6 +424,16 @@ class AppLocalizationsAr extends AppLocalizations {
   String get app_components_card_button => 'Order';
 
   @override
+  String get app_components_card_contentExampleTagLabel_label => 'New';
+
+  @override
+  String get app_components_card_contentExampleTitle_tech => 'Samsung';
+
+  @override
+  String get app_components_card_contentExampleSubtitle_tech =>
+      'Galaxy S26 FE EE';
+
+  @override
   String get app_components_card_backgroundColor_tech => 'Background';
 
   @override
@@ -435,9 +445,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get app_components_card_loading_tech => 'Loading';
-
-  @override
-  String get app_components_card_progress_tech => 'Loading progress';
 
   @override
   String get app_components_card_style_filled_tech => 'Filled';

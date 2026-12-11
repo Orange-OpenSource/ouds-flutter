@@ -847,6 +847,24 @@ abstract class AppLocalizations {
   /// **'Order'**
   String get app_components_card_button;
 
+  /// No description provided for @app_components_card_contentExampleTagLabel_label.
+  ///
+  /// In en, this message translates to:
+  /// **'New'**
+  String get app_components_card_contentExampleTagLabel_label;
+
+  /// No description provided for @app_components_card_contentExampleTitle_tech.
+  ///
+  /// In en, this message translates to:
+  /// **'Samsung'**
+  String get app_components_card_contentExampleTitle_tech;
+
+  /// No description provided for @app_components_card_contentExampleSubtitle_tech.
+  ///
+  /// In en, this message translates to:
+  /// **'Galaxy S26 FE EE'**
+  String get app_components_card_contentExampleSubtitle_tech;
+
   /// No description provided for @app_components_card_backgroundColor_tech.
   ///
   /// In en, this message translates to:
@@ -870,12 +888,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Loading'**
   String get app_components_card_loading_tech;
-
-  /// No description provided for @app_components_card_progress_tech.
-  ///
-  /// In en, this message translates to:
-  /// **'Loading progress'**
-  String get app_components_card_progress_tech;
 
   /// No description provided for @app_components_card_style_filled_tech.
   ///

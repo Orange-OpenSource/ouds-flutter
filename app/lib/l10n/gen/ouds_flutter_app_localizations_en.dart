@@ -424,6 +424,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get app_components_card_button => 'Order';
 
   @override
+  String get app_components_card_contentExampleTagLabel_label => 'New';
+
+  @override
+  String get app_components_card_contentExampleTitle_tech => 'Samsung';
+
+  @override
+  String get app_components_card_contentExampleSubtitle_tech =>
+      'Galaxy S26 FE EE';
+
+  @override
   String get app_components_card_backgroundColor_tech => 'Background';
 
   @override
@@ -435,9 +445,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get app_components_card_loading_tech => 'Loading';
-
-  @override
-  String get app_components_card_progress_tech => 'Loading progress';
 
   @override
   String get app_components_card_style_filled_tech => 'Filled';

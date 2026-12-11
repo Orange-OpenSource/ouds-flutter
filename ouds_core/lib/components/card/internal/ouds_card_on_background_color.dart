@@ -43,11 +43,20 @@ enum OudsCardOnBackgroundColor {
   overlayModalSheet;
 
   /// Resolves this background against the current theme and widget context.
+  ///
+  /// When the nearest scope was provided for this same background, its color is
+  /// returned as is: it was painted before any theme mode switch, whereas
+  /// resolving the token here could use the switched mode and differ.
   Color getValue(BuildContext context) {
     final colors = OudsTheme.of(context).colorScheme(context);
+    final scope = OudsCardOnBackgroundColorScope._of(context);
+    final scopeColor = scope?.color;
+    if (this == OudsCardOnBackgroundColor.defaultColor) {
+      return scopeColor ?? colors.bgPrimary;
+    }
+    if (scopeColor != null && scope?.background == this) return scopeColor;
     return switch (this) {
-      OudsCardOnBackgroundColor.defaultColor =>
-        OudsCardOnBackgroundColorScope.maybeOf(context) ?? colors.bgPrimary,
+      OudsCardOnBackgroundColor.defaultColor => colors.bgPrimary,
       OudsCardOnBackgroundColor.backgroundPrimary => colors.bgPrimary,
       OudsCardOnBackgroundColor.backgroundSecondary => colors.bgSecondary,
       OudsCardOnBackgroundColor.backgroundTertiary => colors.bgTertiary,
@@ -58,7 +67,7 @@ enum OudsCardOnBackgroundColor {
   }
 }
 
-/// Supplies a background color to descendants using [OudsCardOnBackgroundColor.defaultColor].
+/// Supplies a background color (resolved before any theme tweak) to descendants using [OudsCardOnBackgroundColor.defaultColor].
 ///
 /// `OudsColoredBox`, `OudsModalBottomSheet`, and `OudsBottomSheetScaffold`
 /// provide this scope automatically. Other containers can provide it explicitly.
@@ -74,18 +83,24 @@ class OudsCardOnBackgroundColorScope extends InheritedWidget {
   const OudsCardOnBackgroundColorScope({
     super.key,
     required this.color,
+    this.background,
     required super.child,
   });
 
-  /// The actual background color.
-  final Color color;
+  /// The background kind [color] corresponds to, if any.
+  final OudsCardOnBackgroundColor? background;
+
+  /// The actual background color, or null when the surface is not a background
+  /// cards can sit on (the card then falls back to the primary background).
+  final Color? color;
 
   /// Returns the nearest supplied background, if any.
-  static Color? maybeOf(BuildContext context) => context
-      .dependOnInheritedWidgetOfExactType<OudsCardOnBackgroundColorScope>()
-      ?.color;
+  static Color? maybeOf(BuildContext context) => _of(context)?.color;
+
+  static OudsCardOnBackgroundColorScope? _of(BuildContext context) => context
+      .dependOnInheritedWidgetOfExactType<OudsCardOnBackgroundColorScope>();
 
   @override
   bool updateShouldNotify(OudsCardOnBackgroundColorScope oldWidget) =>
-      color != oldWidget.color;
+      color != oldWidget.color || background != oldWidget.background;
 }

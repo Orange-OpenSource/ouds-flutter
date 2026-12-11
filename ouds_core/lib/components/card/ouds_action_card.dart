@@ -9,17 +9,16 @@
 /// {@category Card}
 library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:ouds_core/components/card/internal/ouds_card_on_background_color.dart';
-import 'package:ouds_core/components/card/internal/ouds_card_surface.dart';
 import 'package:ouds_core/components/card/internal/ouds_card_style.dart';
+import 'package:ouds_core/components/card/internal/ouds_card_surface.dart';
 import 'package:ouds_core/components/skeleton/ouds_skeleton.dart';
+
 export 'package:ouds_core/components/card/internal/ouds_card_style.dart';
 
-/// Replaces an action card's content with a circular progress indicator.
-///
-/// A null [progress] indicates an indeterminate operation. Finite values are
-/// clamped to the range 0 to 1 when rendered.
+/// Replaces an action card's content with an indeterminate circular progress
+/// indicator.
 ///
 /// ```dart
 /// OudsActionCard.elevated(
@@ -30,7 +29,7 @@ export 'package:ouds_core/components/card/internal/ouds_card_style.dart';
 /// )
 /// ```
 class OudsCardLoader {
-  /// Creates an or indeterminate card loading indicator.
+  /// Creates an indeterminate card loading indicator.
   const OudsCardLoader();
 }
 
@@ -133,9 +132,10 @@ class OudsActionCard extends StatelessWidget {
   /// Whether the primary action is available.
   final bool enabled;
 
-  /// Whether to show the background for filled and elevated cards.
+  /// Whether to show the background of filled cards.
   ///
-  /// Ignored by outlined cards, whose background is always transparent.
+  /// Ignored by outlined cards, whose background is always transparent, and by
+  /// elevated cards, which always have one.
   final bool backgroundColor;
 
   /// Whether filled cards have a bottom divider. Ignored for other styles.

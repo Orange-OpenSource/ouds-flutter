@@ -9,10 +9,10 @@
 /// {@category Card}
 library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:ouds_core/components/card/internal/ouds_card_on_background_color.dart';
-import 'package:ouds_core/components/card/internal/ouds_card_surface.dart';
 import 'package:ouds_core/components/card/internal/ouds_card_style.dart';
+import 'package:ouds_core/components/card/internal/ouds_card_surface.dart';
 import 'package:ouds_core/components/skeleton/ouds_skeleton.dart';
 
 ///
@@ -22,6 +22,21 @@ import 'package:ouds_core/components/skeleton/ouds_skeleton.dart';
 ///
 /// A card groups related information within a non-interactive surface. Its
 /// children can include independently interactive elements.
+///
+/// ### Accessibility
+///
+/// `OudsCard` is a named content group, not an action. Use [semanticsLabel] to
+/// identify the group when useful, and give accessibility actions to the
+/// actual interactive children (for example, links or buttons) rather than to
+/// the card surface. If the whole surface performs one action, use
+/// `OudsActionCard` instead.
+///
+/// Keep the reading and keyboard focus order meaningful: announce the content
+/// title first, then a status tag such as “New”, followed by supporting
+/// information and any interactive controls. Prefer arranging semantic
+/// children in that order in the widget tree. If the visual layout requires a
+/// different order, assign `Semantics(sortKey: OrdinalSortKey(...))` to the
+/// relevant semantic children. Exclude decorative content from semantics.
 ///
 /// Corner rounding is shared with content cards through
 /// `OudsThemeConfigModel(card: OudsCardConfig(rounded: true), child: ...)`.
@@ -106,9 +121,10 @@ class OudsCard extends StatelessWidget {
   /// A concise, localized accessible name for the card's content group.
   final String? semanticsLabel;
 
-  /// Whether to show the background for filled and elevated cards.
+  /// Whether to show the background of filled cards.
   ///
-  /// Ignored by outlined cards, whose background is always transparent.
+  /// Ignored by outlined cards, whose background is always transparent, and by
+  /// elevated cards, which always have one.
   final bool backgroundColor;
 
   /// Whether to draw a bottom divider. Only applies to filled cards.

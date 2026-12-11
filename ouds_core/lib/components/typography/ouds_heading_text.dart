@@ -230,7 +230,7 @@ class OudsHeadingText extends StatelessWidget {
     );
 
     // The marker follows its own rules, independent of the text content (plain, colored, bold or
-    // linked): it only depends on `marker`, `size` and the theme's support for it.
+    // linked), except that card-disabled content dims it along with the heading.
     if (!marker ||
         size != OudsHeadingTextSize.large ||
         !typographyTokens.headingLargeMarker) {
@@ -249,7 +249,9 @@ class OudsHeadingText extends StatelessWidget {
           fit: BoxFit.contain,
           matchTextDirection: true,
           colorFilter: ColorFilter.mode(
-            typographyTokens.colorContentMarker,
+            cardEnabled
+                ? typographyTokens.colorContentMarker
+                : colorScheme.contentDisabled,
             BlendMode.srcIn,
           ),
         ),

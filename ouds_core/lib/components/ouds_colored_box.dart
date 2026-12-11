@@ -15,6 +15,8 @@ library;
 
 import 'package:material_ui/material_ui.dart';
 import 'package:ouds_core/components/button/ouds_button.dart';
+import 'package:ouds_core/components/card/internal/ouds_card_on_background_color.dart';
+import 'package:ouds_core/theme/ouds_theme_tweak.dart';
 import 'package:ouds_theme_contract/ouds_theme.dart';
 
 ///
@@ -22,10 +24,11 @@ import 'package:ouds_theme_contract/ouds_theme.dart';
 ///
 /// Moreover, the colors of several OUDS components are also automatically adjusted.
 /// Some tokens associated with these specific colors can be customized and are identified with the `Mono` suffix (for instance [OudsButtonTokens.colorBgDefaultEnabledMono]).
-/// Descendants are marked as being on a colored surface, and inverse background
-/// and surface colors switch the content to the opposite theme mode.
+/// Content of inverse-low colors is forced to dark mode and content of
+/// inverse-high colors is switched to the opposite theme mode.
 /// Descendant elevated cards using `OudsCardOnBackgroundColor.defaultColor`
-/// automatically resolve this box's background color.
+/// automatically resolve this box's background color when it is a background
+/// or overlay color.
 ///
 /// [color] The background color of the colored box.
 /// [child] content The content of this colored box.
@@ -53,16 +56,30 @@ class OudsColoredBox extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
+    // Resolved before the tweak so it matches the painted background.
+    final backgroundColor = color?.getValue(context);
+    final tweak = color?._tweak;
+    final content = tweak == null
+        ? child
+        : OudsThemeTweak(tweak: tweak, child: child);
+    final box = Container(
       width: double.infinity,
-      color: color?.getValue(context),
+      color: backgroundColor,
       child: Padding(
         padding: EdgeInsetsDirectional.symmetric(
           vertical: OudsTheme.of(context).spaceScheme(context).fixedMedium,
           horizontal: OudsTheme.of(context).gridScheme(context).margin,
         ),
-        child: Center(child: child),
+        child: Center(child: content),
       ),
+    );
+    final boxColor = color;
+    if (boxColor == null) return box;
+    final cardBackground = boxColor._cardBackground;
+    return OudsCardOnBackgroundColorScope(
+      color: cardBackground == null ? null : backgroundColor,
+      background: cardBackground,
+      child: box,
     );
   }
 }
@@ -97,6 +114,25 @@ enum OudsColoredBoxColor {
   surfacePrimary,
   surfaceSecondary,
   surfaceTertiary;
+
+  /// The theme mode applied to the content displayed on this color, if any.
+  OudsThemeTweakType? get _tweak => switch (this) {
+    backgroundInverseLow || surfaceInverseLow => OudsThemeTweakType.forceDark,
+    backgroundInverseHigh || surfaceInverseHigh => OudsThemeTweakType.invert,
+    _ => null,
+  };
+
+  /// The card background matching this color, null when cards cannot be
+  /// displayed on it.
+  OudsCardOnBackgroundColor? get _cardBackground => switch (this) {
+    backgroundInverseHigh => OudsCardOnBackgroundColor.backgroundInverseHigh,
+    backgroundInverseLow => OudsCardOnBackgroundColor.backgroundInverseLow,
+    backgroundPrimary => OudsCardOnBackgroundColor.backgroundPrimary,
+    backgroundSecondary => OudsCardOnBackgroundColor.backgroundSecondary,
+    backgroundTertiary => OudsCardOnBackgroundColor.backgroundTertiary,
+    overlayModal => OudsCardOnBackgroundColor.overlayModalSheet,
+    _ => null,
+  };
 
   Color getValue(BuildContext context) {
     final theme = OudsTheme.of(context);

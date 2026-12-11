@@ -51,7 +51,6 @@ class CardCustomizationState extends State<CardCustomization> {
   bool divider = false;
   bool skeleton = false;
   bool loading = false;
-  double progress = 0.65;
 
   /// Updates the card's visual style.
   void updateStyle(CardStyleEnum value) {
@@ -91,11 +90,6 @@ class CardCustomizationState extends State<CardCustomization> {
   /// Updates whether the action card displays its loading indicator.
   void updateLoading(bool value) {
     setState(() => loading = value);
-  }
-
-  /// Updates the progress value used by the card loader.
-  void updateProgress(double value) {
-    setState(() => progress = value);
   }
 
   /// Updates the example content displayed inside the card.

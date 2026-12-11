@@ -6,8 +6,8 @@
 // the text of which is available at https://opensource.org/license/MIT/
 // or see the "LICENSE" file for more details.
 
+import 'dart:ui';
 import 'package:material_ui/material_ui.dart';
-import 'package:flutter/gestures.dart';
 import 'package:flutter/semantics.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -50,9 +50,8 @@ Widget _host(
       onColoredSurface: false,
       child: Builder(
         builder: (context) => MediaQuery(
-          data: MediaQuery.of(
-            context,
-          ).copyWith(textScaler: TextScaler.linear(textScale)),
+          data: MediaQuery.of(context)
+              .copyWith(textScaler: TextScaler.linear(textScale)),
           child: Directionality(
             textDirection: direction,
             child: Scaffold(
@@ -234,9 +233,9 @@ void main() {
             ),
           );
           final context = tester.element(find.byType(OudsCard));
-          final cardTokens = OudsTheme.of(
-            context,
-          ).componentsTokens(context).card;
+          final cardTokens = OudsTheme.of(context)
+              .componentsTokens(context)
+              .card;
           final expectedColor = enabled
               ? cardTokens.colorBgElevatedEnabled
               : cardTokens.colorBgElevatedDisabled;
@@ -555,7 +554,7 @@ void main() {
             ),
           );
           final node = tester.getSemantics(find.bySemanticsLabel('View plan'));
-          expect(node.flagsCollection.isEnabled, isFalse);
+          expect(node.flagsCollection.isEnabled, Tristate.isFalse);
           expect(
             node.getSemanticsData().hasAction(SemanticsAction.tap),
             isFalse,
@@ -575,7 +574,7 @@ void main() {
     ) async {
       await tester.pumpWidget(
         _host(
-          OudsActionCard.elevated(
+          OudsActionCard.filled(
             semanticsLabel: 'View plan',
             onPressed: () {},
             child: const SizedBox(height: 100, child: Text('Plan')),
@@ -646,7 +645,7 @@ void main() {
       await tester.pump();
       expect(tester.getSize(find.byType(OudsActionCard)), initialSize);
       final node = tester.getSemantics(find.bySemanticsLabel('Activate eSIM'));
-      expect(node.value, 'Loading, 50 percent');
+      expect(node.value, 'Loading');
       expect(node.getSemanticsData().hasAction(SemanticsAction.tap), isFalse);
       expect(node.flagsCollection.isLiveRegion, isTrue);
       expect(find.text('Activation details').hitTestable(), findsNothing);
@@ -654,12 +653,6 @@ void main() {
       await tester.pump();
       expect(count, 0);
 
-      await tester.pumpWidget(card(const OudsCardLoader()));
-      await tester.pump();
-      expect(
-        tester.getSemantics(find.bySemanticsLabel('Activate eSIM')).value,
-        'Loading',
-      );
       final indicator = tester.widget<OudsCircularProgressIndicator>(
         find.byType(OudsCircularProgressIndicator),
       );
@@ -670,25 +663,6 @@ void main() {
       await tester.pumpAndSettle();
       expect(count, 1);
       handle.dispose();
-    });
-
-    testWidgets('clamps determinate loading progress', (tester) async {
-      for (final value in [-0.5, 1.5]) {
-        await tester.pumpWidget(
-          _host(
-            OudsActionCard.elevated(
-              semanticsLabel: 'Activate eSIM',
-              onPressed: () {},
-              loader: OudsCardLoader(),
-              child: const SizedBox(height: 100),
-            ),
-          ),
-        );
-        final indicator = tester.widget<OudsCircularProgressIndicator>(
-          find.byType(OudsCircularProgressIndicator),
-        );
-        expect(indicator.value, value.clamp(0, 1));
-      }
     });
 
     testWidgets('disabling a loading card takes precedence over its loader', (
@@ -904,24 +878,126 @@ void main() {
       expect(pressedColor, theme.colorScheme(context).actionPressed);
     });
 
-    testWidgets('keeps inverse-low elevated card surfaces gray in dark mode', (
+    testWidgets(
+      'renders an elevated card in dark mode over the inverse-low background',
+      (tester) async {
+        await tester.pumpWidget(
+          _host(
+            OudsColoredBox(
+              color: OudsColoredBoxColor.backgroundInverseLow,
+              child: OudsCard.elevated(
+                child: const SizedBox(height: 48, child: Text('Card')),
+              ),
+            ),
+          ),
+        );
+
+        final boxContext = tester.element(find.byType(OudsColoredBox));
+        final inverseLow = OudsTheme.of(boxContext)
+            .colorScheme(boxContext)
+            .bgInverseLow;
+        final cardContext = tester.element(find.byType(OudsCard));
+        final token = OudsTheme.of(cardContext)
+            .componentsTokens(cardContext)
+            .card
+            .colorBgElevatedEnabled;
+        expect(OudsTheme.modeOf(cardContext), ThemeMode.dark);
+        expect(inverseLow, isNotNull);
+        expect(_surface(tester).color, token);
+      },
+    );
+
+    testWidgets('uses the primary background on non-background boxes', (
       tester,
     ) async {
+      const key = ValueKey('brand-box-probe');
+      await tester.pumpWidget(
+        _host(
+          OudsColoredBox(
+            color: OudsColoredBoxColor.backgroundSecondary,
+            child: OudsColoredBox(
+              color: OudsColoredBoxColor.brandPrimary,
+              child: Builder(key: key, builder: (_) => const SizedBox()),
+            ),
+          ),
+        ),
+      );
+      final context = tester.element(find.byKey(key));
+      expect(
+        _defaultOnBackgroundColor(tester, key),
+        OudsTheme.of(context).colorScheme(context).bgPrimary,
+      );
+    });
+
+    testWidgets('renders an elevated card in dark mode on inverse-low', (
+      tester,
+    ) async {
+      const key = ValueKey('elevated-low-probe');
       await tester.pumpWidget(
         _host(
           OudsColoredBox(
             color: OudsColoredBoxColor.backgroundInverseLow,
             child: OudsCard.elevated(
-              child: const SizedBox(height: 48, child: Text('Card')),
+              child: Builder(key: key, builder: (_) => const SizedBox()),
             ),
           ),
-          mode: ThemeMode.dark,
         ),
       );
 
-      final cardContext = tester.element(find.byType(OudsCard));
-      expect(OudsTheme.modeOf(cardContext), ThemeMode.dark);
-      expect(_surface(tester).color, const Color(0x0affffff));
+      final context = tester.element(find.byKey(key));
+      expect(OudsTheme.modeOf(context), ThemeMode.dark);
+      expect(
+        OudsTheme.of(context)
+            .componentsTokens(context)
+            .card
+            .colorBgElevatedEnabled,
+        const Color(0x0affffff),
+      );
+    });
+
+    for (final mode in [ThemeMode.light, ThemeMode.dark]) {
+      testWidgets('inverts an elevated card on inverse-high in $mode', (
+        tester,
+      ) async {
+        const key = ValueKey('elevated-high-probe');
+        await tester.pumpWidget(
+          _host(
+            OudsColoredBox(
+              color: OudsColoredBoxColor.backgroundInverseHigh,
+              child: OudsCard.elevated(
+                child: Builder(key: key, builder: (_) => const SizedBox()),
+              ),
+            ),
+            mode: mode,
+          ),
+        );
+
+        expect(
+          OudsTheme.modeOf(tester.element(find.byKey(key))),
+          mode == ThemeMode.light ? ThemeMode.dark : ThemeMode.light,
+        );
+      });
+    }
+
+    testWidgets('keeps an elevated card unchanged on other backgrounds', (
+      tester,
+    ) async {
+      const key = ValueKey('elevated-other-probe');
+      await tester.pumpWidget(
+        _host(
+          OudsColoredBox(
+            color: OudsColoredBoxColor.backgroundSecondary,
+            child: OudsCard.elevated(
+              child: Builder(key: key, builder: (_) => const SizedBox()),
+            ),
+          ),
+        ),
+      );
+
+      expect(
+        OudsTheme.modeOf(tester.element(find.byKey(key))),
+        ThemeMode.light,
+      );
     });
 
     testWidgets('detects an OudsColoredBox background', (tester) async {
@@ -967,9 +1043,19 @@ void main() {
       tester,
     ) async {
       const key = ValueKey('modal-sheet-probe');
+      final theme = OrangeTheme();
       await tester.pumpWidget(
-        _host(
-          Builder(
+        MaterialApp(
+          theme: theme.themeData,
+          localizationsDelegates: OudsLocalizations.localizationsDelegates,
+          supportedLocales: OudsLocalizations.supportedLocales,
+          builder: (_, child) => OudsTheme(
+            themeContract: theme,
+            themeMode: ThemeMode.light,
+            onColoredSurface: false,
+            child: child!,
+          ),
+          home: Builder(
             builder: (context) => TextButton(
               onPressed: () async {
                 await OudsModalBottomSheet(

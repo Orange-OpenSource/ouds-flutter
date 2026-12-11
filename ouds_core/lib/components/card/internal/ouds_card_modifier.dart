@@ -12,7 +12,7 @@
 ///@nodoc
 library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:ouds_core/components/card/internal/ouds_card_style.dart';
 import 'package:ouds_theme_contract/config/ouds_theme_config_model.dart';
 import 'package:ouds_theme_contract/ouds_theme.dart';
@@ -94,7 +94,6 @@ class OudsCardModifier {
     bool alternativeBackground,
   ) {
     if (style == OudsCardStyle.elevated) {
-
       final cardTokens = OudsTheme.of(context).componentsTokens(context).card;
       return enabled
           ? cardTokens.colorBgElevatedEnabled

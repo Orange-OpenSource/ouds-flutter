@@ -11,7 +11,7 @@
  * //
  */
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:ouds_flutter_demo/ui/components/card/card_customization.dart';
 import 'package:ouds_flutter_demo/ui/components/card/card_enum.dart';
 
@@ -30,20 +30,17 @@ class CardCodeGenerator {
     };
 
     final properties = <String>[
-      'enabled: ${state.enabled}',
-      if (style == CardStyleEnum.filled)
-        'backgroundColor: ${state.coloredBackground}',
-      if (style == CardStyleEnum.elevated)
-        'onBackgroundColor: OudsCardOnBackgroundColor.${state.onBackgroundColor.name}',
-      if (style == CardStyleEnum.elevated)
-        'alternativeBackground: ${state.alternativeBackground}',
-      if (style == CardStyleEnum.filled) 'divider: ${state.divider}',
+      if (actionCard) 'onPressed: () {}',
+      if (!state.enabled) 'enabled: false',
+      if (style == CardStyleEnum.filled && !state.coloredBackground)
+        'backgroundColor: false',
+      if (style == CardStyleEnum.elevated && state.alternativeBackground)
+        'alternativeBackground: true',
+      if (style == CardStyleEnum.filled && state.divider) 'divider: true',
       if (state.skeleton) 'skeleton: OudsSkeleton()',
-      if (actionCard) ...[
-        'onPressed: () {}',
-        if (state.loading) 'loader: OudsCardLoader()',
-      ],
-      'child: /* custom content */ ',
+      if (actionCard && state.loading && !state.skeleton)
+        'loader: OudsCardLoader()',
+      'child: /* custom content */',
     ];
 
     return '$component(\n${properties.map((line) => '  $line').join(',\n')}\n)';
