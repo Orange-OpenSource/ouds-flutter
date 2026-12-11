@@ -14,7 +14,7 @@
 
 ### Overview
 
-This release updates the Flutter SDK requirement from `>=3.35.0` to `>=3.47.0`. As a direct consequence of this update, the minimum supported OS versions enforced by the Flutter tooling are raised: **Android API 24 (Android 7.0)** instead of API 21 (Android 5.0), and **iOS 15.0** instead of iOS 13.0. Also replaces typography color overrides with context-aware color builders.
+This release updates the Flutter SDK requirement from `>=3.35.0` to `>=3.47.0`. As a direct consequence of this update, the minimum supported OS versions enforced by the Flutter tooling are raised: **Android API 24 (Android 7.0)** instead of API 21 (Android 5.0), and **iOS 15.0** instead of iOS 13.0. Also replaces typography color overrides with context-aware color builders, and adds rich text (Markdown) and colored text support to the `List item` component family ([#958](https://github.com/Orange-OpenSource/ouds-flutter/issues/958)).
 
 ### Before You Begin
 
@@ -96,18 +96,6 @@ For individual annotated segments, use
 `builder.withColor((context) => OudsTheme.of(context).colorScheme(context).contentStatusPositive, ...)`
 with the same deferred resolution rule.
 
-## v3.1.0 → v3.2.0
-
-### Overview
-
-This release refines the `List item` component family (`OudsListItem`, `OudsSmallListItem`, `OudsCardItem`, `OudsSmallCardItem`) with the v0.2 and v0.3 iterations ([#956](https://github.com/Orange-OpenSource/ouds-flutter/issues/956), [#957](https://github.com/Orange-OpenSource/ouds-flutter/issues/957)): new `labelContent` constructors, `belowTextContent`/`bottomContent` slots, custom `Leading`/`TrailingContent` slots receiving the current control state, small-item badge/tag trailing options, a `skeleton` parameter, and asynchronous image support with customizable placeholders ([#900](https://github.com/Orange-OpenSource/ouds-flutter/issues/900)). It also removes the `Accent` icon status and the leading text, flag and avatar slots from the list item family.
-
-### Before You Begin
-
-#### Prerequisites
-
-- Use version 3.1.0
-
 ### Rich text in list and card items
 
 **Breaking API change:** the four list-item variants now use
@@ -169,6 +157,18 @@ appropriate OUDS content color tokens and verify contrast against the actual
 background in each theme and state. Color must not be the only indication of
 meaning. These editorial and contrast requirements remain the caller's
 responsibility; arbitrary supplied colors are not automatically validated.
+
+## v3.1.0 → v3.2.0
+
+### Overview
+
+This release refines the `List item` component family (`OudsListItem`, `OudsSmallListItem`, `OudsCardItem`, `OudsSmallCardItem`) with the v0.2 and v0.3 iterations ([#956](https://github.com/Orange-OpenSource/ouds-flutter/issues/956), [#957](https://github.com/Orange-OpenSource/ouds-flutter/issues/957)): new `labelContent` constructors, `belowTextContent`/`bottomContent` slots, custom `Leading`/`TrailingContent` slots receiving the current control state, small-item badge/tag trailing options, a `skeleton` parameter, and asynchronous image support with customizable placeholders ([#900](https://github.com/Orange-OpenSource/ouds-flutter/issues/900)). It also removes the `Accent` icon status and the leading text, flag and avatar slots from the list item family.
+
+### Before You Begin
+
+#### Prerequisites
+
+- Use version 3.1.0
 
 ### Breaking Changes
 

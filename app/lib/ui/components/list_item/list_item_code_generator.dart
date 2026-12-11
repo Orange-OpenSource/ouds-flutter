@@ -38,9 +38,13 @@ class ListItemCodeGenerator {
     if (!state.coloredText) {
       return 'OudsListItemText(text: ${_stringLiteral(text)})';
     }
-    return 'OudsListItemText(\n'
-        '    text: ${_stringLiteral(text)},\n'
-        '    color: OudsTheme.of(context).colorScheme(context).$colorToken,\n'
+    return 'OudsListItemText.rich(\n'
+        '    text: buildOudsAnnotatedText(\n'
+        '      (builder) => builder.withColor(\n'
+        '        (context) => OudsTheme.of(context).colorScheme(context).$colorToken,\n'
+        '        () => builder.append(${_stringLiteral(text)}),\n'
+        '      ),\n'
+        '    ),\n'
         '  )';
   }
 

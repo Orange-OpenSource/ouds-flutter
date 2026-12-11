@@ -199,7 +199,7 @@ void main() {
             widget is CustomizableSwitch &&
             widget.title ==
                 AppLocalizations.of(context)!
-                    .app_components_listItem_coloredTextExample_tech,
+                    .app_components_listItem_coloredTextsExample_tech,
       );
       expect(colorSwitch, findsOneWidget);
       expect(
@@ -307,10 +307,14 @@ void main() {
           expect(
             coloredCode,
             contains(
-              "  label: OudsListItemText(\n"
-              "    text: 'eSIM activation',\n"
-              "    color: OudsTheme.of(context).colorScheme(context)"
+              "  label: OudsListItemText.rich(\n"
+              "    text: buildOudsAnnotatedText(\n"
+              "      (builder) => builder.withColor(\n"
+              "        (context) => OudsTheme.of(context).colorScheme(context)"
               ".contentStatusNegative,\n"
+              "        () => builder.append('eSIM activation'),\n"
+              "      ),\n"
+              "    ),\n"
               "  ),",
             ),
           );

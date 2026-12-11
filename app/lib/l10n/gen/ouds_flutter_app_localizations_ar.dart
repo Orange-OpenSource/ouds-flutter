@@ -814,11 +814,11 @@ class AppLocalizationsAr extends AppLocalizations {
   String get app_components_listItem_boldLabel_tech => 'Bold label';
 
   @override
-  String get app_components_listItem_coloredTextExample_tech =>
-      'Colored text exemple';
+  String get app_components_listItem_coloredTextsExample_tech =>
+      'Colored texts exemple';
 
   @override
-  String get app_components_listItem_coloredTextExample_description =>
+  String get app_components_listItem_coloredTextsExample_description_tech =>
       'The colors have been set to test all available options. Users can apply them to any text label.';
 
   @override

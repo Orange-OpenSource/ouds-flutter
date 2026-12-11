@@ -414,9 +414,10 @@ class _ListItemCustomizationPanelState
           },
         ),
       CustomizableSwitch(
-        title: context.l10n.app_components_listItem_coloredTextExample_tech,
-        description:
-            context.l10n.app_components_listItem_coloredTextExample_description,
+        title: context.l10n.app_components_listItem_coloredTextsExample_tech,
+        description: context
+            .l10n
+            .app_components_listItem_coloredTextsExample_description_tech,
         value: customizationState.coloredText,
         onChanged: (value) {
           customizationState.coloredText = value;
