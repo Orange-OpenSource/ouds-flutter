@@ -15,8 +15,8 @@
 library;
 
 import 'package:flutter/foundation.dart';
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:ouds_core/components/common/ouds_icon_status.dart';
 import 'package:ouds_core/components/list_item/internal/ouds_list_item_asset_builder.dart';
 import 'package:ouds_core/components/list_item/internal/ouds_list_item_background_modifier.dart';
@@ -399,6 +399,16 @@ class _OudsListItemState extends State<OudsListItem> {
     super.initState();
     _focusNode = FocusNode();
     _focusNode.addListener(_onFocusChange);
+  }
+
+  @override
+  void didUpdateWidget(OudsListItem oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    // Drop stale hover/pressed state once the item stops being interactive.
+    if (!_isInteractive && (_isHovered || _isPressed)) {
+      _isHovered = false;
+      _isPressed = false;
+    }
   }
 
   @override
@@ -1195,15 +1205,14 @@ class _OudsListItemState extends State<OudsListItem> {
 
     // Apply the same top padding as the content column when alignment is top.
     // This aligns the indicator (12px) with the first line of text.
+    final listItemTokens = OudsTheme.of(context)
+        .componentsTokens(context)
+        .controlListItem;
     final topPadding = contentAlignment == OudsListItemContentAlignment.top
         ? (size == OudsListItemSize.defaultSize
-              ? OudsTheme.of(context)
-                    .componentsTokens(context)
-                    .controlListItem
+              ? listItemTokens
                     .spacePaddingBlockTopAlignmentTopTextContainerDefault
-              : OudsTheme.of(context)
-                    .componentsTokens(context)
-                    .controlListItem
+              : listItemTokens
                     .spacePaddingBlockTopAlignmentTopTextContainerSmall)
         : 0.0;
 

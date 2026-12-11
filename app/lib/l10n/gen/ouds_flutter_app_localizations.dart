@@ -1536,17 +1536,17 @@ abstract class AppLocalizations {
   /// **'Bold label'**
   String get app_components_listItem_boldLabel_tech;
 
-  /// No description provided for @app_components_listItem_coloredTextExample_tech.
+  /// No description provided for @app_components_listItem_coloredTextsExample_tech.
   ///
   /// In en, this message translates to:
-  /// **'Colored text exemple'**
-  String get app_components_listItem_coloredTextExample_tech;
+  /// **'Colored texts exemple'**
+  String get app_components_listItem_coloredTextsExample_tech;
 
-  /// No description provided for @app_components_listItem_coloredTextExample_description.
+  /// No description provided for @app_components_listItem_coloredTextsExample_description_tech.
   ///
   /// In en, this message translates to:
   /// **'The colors have been set to test all available options. Users can apply them to any text label.'**
-  String get app_components_listItem_coloredTextExample_description;
+  String get app_components_listItem_coloredTextsExample_description_tech;
 
   /// No description provided for @app_components_listItem_richTextApi_tech.
   ///

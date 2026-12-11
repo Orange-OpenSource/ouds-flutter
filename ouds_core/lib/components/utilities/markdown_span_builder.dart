@@ -150,8 +150,8 @@ class MarkdownSpanBuilder {
     void Function(String url)? onLinkTap,
   }) {
     final theme = OudsTheme.of(context);
-    final listItemScope =
-        context.dependOnInheritedWidgetOfExactType<ListItemMarkdownScope>();
+    final listItemScope = context
+        .dependOnInheritedWidgetOfExactType<ListItemMarkdownScope>();
     if (listItemScope != null) {
       final scopeColor = listItemScope.colorBuilder?.call(context);
       final style = scopeColor == null
