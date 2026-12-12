@@ -134,6 +134,8 @@ class MyApp extends StatelessWidget {
 | `NavigationBar` / `BottomNavigationBar` | `OudsNavigationBar` | `package:ouds_core/components/navigation/ouds_navigation_bar.dart` |
 | `AppBar` / `SliverAppBar` | `OudsTopBar` / `OudsTopAppBar` | `package:ouds_core/components/top_bar/` |
 | `SnackBar` / `Banner` | `OudsAlertMessage` / `OudsInlineAlert` | `package:ouds_core/components/alert/` |
+| `Card` (content container) | `OudsCard` | `package:ouds_core/components/card/ouds_card.dart` |
+| Clickable `Card` / `InkWell` around card content | `OudsActionCard` | `package:ouds_core/components/card/ouds_action_card.dart` |
 | `showModalBottomSheet` | `OudsModalBottomSheet` | `package:ouds_core/components/bottom_sheet/ouds_modal_bottom_sheet.dart` |
 | `DraggableScrollableSheet` (persistent) | `OudsBottomSheetScaffold` | `package:ouds_core/components/bottom_sheet/ouds_bottom_sheet_scaffold.dart` |
 | `CircularProgressIndicator` | `OudsCircularProgressIndicator` | `package:ouds_core/components/progress/` |
@@ -610,6 +612,22 @@ class _CustomToggleState extends State<CustomToggle> {
 
 ### 2.6 Migrating custom cards and containers
 
+Use `OudsCard` for a non-interactive container with independently accessible
+children, or `OudsActionCard` for a single action covering the entire surface.
+Provide a concise, localized `semanticsLabel` when a card needs an accessible
+group or action name; do not concatenate all slot text. `OudsActionCard`
+requires this label, while it is optional on `OudsCard`. Choose a content-card
+variant with `OudsCard.elevated()`, `OudsCard.filled()` or
+`OudsCard.outlined()`. Action cards use `OudsActionCard.elevated()`,
+`OudsActionCard.filled()` or `OudsActionCard.outlined()`. Both components
+expose only named variant constructors and no `style` parameter. Both support
+`backgroundColor`, `divider` (filled only), `enabled` and `skeleton`. Action
+cards require `onPressed` and also accept
+`loader: OudsCardLoader(progress: ...)`. Their slot is presentation-only: no
+descendant focus or independent actions. Nested visual actions must reinforce
+the same primary action; their interaction styling is not automatically
+synchronized with the card.
+
 | What | Replace with |
 |------|-------------|
 | `color: const Color(0xFF...)` | `colors.bgSecondary` or `colors.bgPrimary` |
@@ -634,19 +652,30 @@ Container(
 **After:**
 
 ```dart
-final colors = OudsTheme.of(context).colorScheme(context);
 final spaces = OudsTheme.of(context).spaceScheme(context);
 
-Container(
-  padding: EdgeInsets.all(spaces.fixedMedium),
-  decoration: BoxDecoration(
-    color: colors.bgPrimary,
-    borderRadius: BorderRadius.circular(12), // keep until radius tokens are available
-    border: Border.all(color: colors.borderDefault),
+OudsThemeConfigModel(
+  card: OudsCardConfig(rounded: true),
+  child: OudsCard.outlined(
+    semanticsLabel: localizedCardName,
+    child: Padding(
+      padding: EdgeInsets.all(spaces.fixedMedium),
+      child: content,
+    ),
   ),
-  child: content,
 )
 ```
+
+Import `package:ouds_theme_contract/config/component/ouds_card_config.dart`.
+Move the former `rounded` argument on either card variant to
+`OudsThemeConfigModel.card`. Both variants share this configuration; square
+corners remain the default when it is absent.
+
+There is no implicit slot padding. `enabled: false` blocks pointer, keyboard and
+accessibility activation. Pass disabled state to child controls explicitly
+(for example, null callbacks) for appropriate visuals and announcements.
+When migrating from the former unnamed card constructors, use the named
+`.elevated` constructor or choose `.filled` or `.outlined`.
 
 ---
 
@@ -701,7 +730,7 @@ Before proposing changes:
 
 | Migration | Compatibility | Migration required | Main topics |
 |-----------|---------------|--------------------|-------------|
-| `v3.2.0 → v4.0.0` | No | Yes, for apps targeting older OS versions or mixing `flutter/material.dart`/`flutter/cupertino.dart` with OUDS | Flutter SDK bumped to `>=3.47.0`; minimum supported OS raised to Android API 24 (7.0) and iOS 15.0; OUDS packages migrated from `flutter/material.dart`/`flutter/cupertino.dart` to the standalone `material_ui`/`cupertino_ui` packages |
+| `v3.2.0 → v4.0.0` | No | Yes, for apps targeting older OS versions or mixing `flutter/material.dart`/`flutter/cupertino.dart` with OUDS | Flutter SDK bumped to `>=3.47.0`; minimum supported OS raised to Android API 24 (7.0) and iOS 15.0; OUDS packages migrated from `flutter/material.dart`/`flutter/cupertino.dart` to the standalone `material_ui`/`cupertino_ui` packages; `OudsColoredBox` now switches the theme mode of its content on inverse colors (non-breaking, may change rendered token values) and provides its background to descendant elevated cards |
 | `v3.1.0 → v3.2.0` | Partial | Yes | List item icon slots (`OudsListItemLeadingIcon`, `OudsListItemTrailingIcon`, `OudsSmallListItemLeadingIcon`, `OudsSmallListItemTrailingIcon`) no longer accept the `Accent` status (breaking, use `Neutral` with a custom icon); `OudsListItemLeadingText`/`LeadingFlag`/`LeadingAvatar`/`TrailingFlag`/`TrailingAvatar` slots removed in favor of `OudsListItemLeadingContent`/`OudsListItemTrailingContent` (breaking, flag/avatar back in v1.0); non-breaking list item additions: `labelContent`, `belowTextContent`/`bottomContent`, small-item badge/tag trailing, `skeleton` parameter, async image slot `.provider` with `placeholder` |
 | `v2.1.0 → v3.0.0` | No | Yes | Shared `OudsIcon` type replacing `OudsLinkIcon`/`OudsChipIcon`/`OudsTextInputPrefixIcon`/`OudsControlItemIcon` (breaking) across `OudsButton`, `OudsLink`, `OudsFilterChip`, `OudsSuggestionChip`, `OudsCheckboxItem`, `OudsRadioButtonItem`, `OudsSwitchButtonItem`, typed `OudsTextInput`/`OudsPhoneNumberInput` prefix/suffix icons; `OudsProgressIndicator` — `semanticLabel` → `semanticsLabel`, helper text API refactored, `left`/`right` → `start`/`end` (breaking); `OudsIconStatus.Neutral`/`Accent` gained `tinted`/`backgroundColor`/`semanticsLabel` (non-breaking); `Link` v2.4.0, icon pack v2.3.0, `OudsListItem` (new component), typography tokens |
 | `v2.0.0 → v2.1.0` | Full | No | `OudsNavigationButton`, `OudsCircularProgressIndicator`, `OudsLinearProgressIndicator`, tokens v2.6.0 |

@@ -172,6 +172,7 @@ OudsListItem(
 | Component | Change |
 |-----------|--------|
 | List Item | Added `OudsListItem.labelContent` / `OudsCardItem.labelContent` constructors for a fully custom label widget, `belowTextContent`/`bottomContent` slots (Default size only), `OudsListItemLeadingContent`/`OudsListItemTrailingContent` for custom leading/trailing widgets receiving the current `OudsListItemControlState`, `OudsSmallListItemTrailingBadge`/`OudsSmallListItemTrailingTag` trailing options on `OudsSmallListItem` and `OudsSmallCardItem`, a `skeleton` parameter on `OudsListItem`, `OudsCardItem`, `OudsSmallListItem` and `OudsSmallCardItem`, and asynchronous image support on the image slots (`OudsListItemLeadingImage`/`TrailingImage`, `OudsSmallListItemLeadingImage`/`TrailingImage`) via the new `.provider(ImageProvider)` constructor with an optional custom `placeholder` shown while loading and on error |
+| Colored Box | `OudsColoredBox` now switches the theme mode of its content on inverse colors (`backgroundInverseLow` / `surfaceInverseLow` force dark mode, `backgroundInverseHigh` / `surfaceInverseHigh` invert the current mode) and provides the background to descendant elevated cards using `OudsCardOnBackgroundColor.defaultColor`. Content placed on these colors may render with different token values than before. |
 
 ---
 

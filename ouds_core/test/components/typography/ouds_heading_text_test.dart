@@ -13,8 +13,10 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:ouds_core/components/card/ouds_card.dart';
 import 'package:ouds_core/components/typography/ouds_annotated_text.dart';
 import 'package:ouds_core/components/typography/ouds_heading_text.dart';
+import 'package:ouds_theme_contract/ouds_theme.dart';
 
 import '../../helpers/testable_widget_helper.dart';
 
@@ -54,6 +56,28 @@ void main() {
       );
 
       expect(find.byType(SvgPicture), findsOneWidget);
+    });
+
+    testWidgets('uses the disabled content color inside a disabled card', (
+      tester,
+    ) async {
+      await tester.pumpWidget(
+        testableWidget(
+          OudsCard.elevated(
+            enabled: false,
+            child: const OudsHeadingText(text: 'Heading'),
+          ),
+        ),
+      );
+
+      final context = tester.element(find.byType(OudsHeadingText));
+      final colors = OudsTheme.of(context).colorScheme(context);
+      final marker = tester.widget<SvgPicture>(find.byType(SvgPicture));
+
+      expect(
+        marker.colorFilter,
+        ColorFilter.mode(colors.contentDisabled, BlendMode.srcIn),
+      );
     });
 
     testWidgets('is not shown for sizes other than large', (tester) async {
