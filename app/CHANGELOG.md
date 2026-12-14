@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 - [DemoApp] For design system toolbox, use `tag` and `inline alert` to show components in `draft` and `WIP` mode ([#1028](https://github.com/Orange-OpenSource/ouds-flutter/issues/1028))
 ### Changed
+- [DemoApp][Library] In library, add `list item` component v0.4  ([#958](https://github.com/Orange-OpenSource/ouds-flutter/issues/958))
 - [DemoApp][Library][Tool] Upgrade Flutter version from 3.35 to 3.47 ([#980](https://github.com/Orange-OpenSource/ouds-flutter/issues/980))
 - [DemoApp][Library] In library, update pack icons to v2.4 ([#1045](https://github.com/Orange-OpenSource/ouds-flutter/issues/1045))
 - [Library] For documentation, update DSM references ([#996](https://github.com/Orange-OpenSource/ouds-flutter/issues/996))
