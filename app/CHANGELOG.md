@@ -14,6 +14,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [Library] For documentation, update DSM references ([#996](https://github.com/Orange-OpenSource/ouds-flutter/issues/996))
 - [DemoApp][Library] update tokens 2.8.0 ([#1044](https://github.com/Orange-OpenSource/ouds-flutter/issues/1044))
 ### Fixed
+- [Library] Bug `A11Y` Markdown characters used to annotate text are read ([#1025](https://github.com/Orange-OpenSource/ouds-flutter/issues/1025))
 - [Tool] Upgrade deprecated GitHub Actions and fix badges workflow ([#1111](https://github.com/Orange-OpenSource/ouds-flutter/issues/1111))
 - [Library] Fix `typography` color resolution to respect the local context ([#1082](https://github.com/Orange-OpenSource/ouds-flutter/issues/1082))
 
