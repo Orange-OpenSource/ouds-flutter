@@ -241,7 +241,7 @@ class _CardContent extends StatelessWidget {
     if (state.content == CardContentEnum.useCase) {
       return _content(context);
     } else {
-      return SizedBox(height: 80);
+      return SizedBox(height: 124);
     }
   }
 

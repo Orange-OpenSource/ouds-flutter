@@ -89,7 +89,7 @@ class _OudsCardSurfaceState extends State<OudsCardSurface> {
 
     return OudsSkeletonLayout(
       visible: widget.skeleton != null,
-      hasSecurityMargin: widget.skeleton?.hasSecurityMargin ?? false,
+      hasSecurityMargin: false,
       animated: widget.skeleton?.animated ?? false,
       shape: shape,
       content: (context) => ValueListenableBuilder<Set<WidgetState>>(
@@ -183,11 +183,15 @@ class _OudsCardSurfaceState extends State<OudsCardSurface> {
               if (loading)
                 Positioned.fill(
                   child: Center(
-                    child: OudsCircularProgressIndicator(
-                      progressType: OudsProgressIndicatorType.indeterminate,
-                      value: null,
-                      status: const Accent(),
-                      track: false,
+                    child: SizedBox(
+                      width: 40,
+                      height: 40,
+                      child: OudsCircularProgressIndicator(
+                        progressType: OudsProgressIndicatorType.indeterminate,
+                        value: null,
+                        status: const Accent(),
+                        track: false,
+                      ),
                     ),
                   ),
                 ),
