@@ -46,7 +46,7 @@ dependencies:
   dotted_border: ^3.1.0
   flutter_svg: ^2.3.2
   # Read markdown.
-  markdown: ^7.3.1
+  markdown: ^7.4.0
   # WebView.
   webview_flutter: ^4.14.1
   # URL Lancher.
