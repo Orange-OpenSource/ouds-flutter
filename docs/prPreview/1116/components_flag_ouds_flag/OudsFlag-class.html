@@ -73,18 +73,17 @@ to the French flag. An unknown code renders an empty space of the
 correct scaled size.</p>
 <h3 id="semantics">Semantics</h3>
 <p>Flags are always excluded from the accessibility tree (decorative).
-The country name must be provided through a sibling text label in the UI
-(e.g. the <a href="../components_list_item_ouds_list_item/OudsListItem/label.html">OudsListItem.label</a> next to the flag).</p>
+The country name must be provided through a sibling text label in the UI.</p>
 <p>Example:</p>
 <pre class="language-dart"><code class="language-dart">OudsFlag('fr')
 OudsFlag('US')   // case-insensitive
 </code></pre>
-<p>Example — inside a list item:</p>
-<pre class="language-dart"><code class="language-dart">OudsListItem(
-  label: 'France',                              // country name in the label
-  leading: OudsListItemLeadingContent(
-    (context, state) =&gt; OudsFlag('fr'),
-  ),
+<p>Example — alongside a country name:</p>
+<pre class="language-dart"><code class="language-dart">const Row(
+  children: [
+    OudsFlag('fr'),
+    Text('France'),
+  ],
 )
 </code></pre>
 </section>
