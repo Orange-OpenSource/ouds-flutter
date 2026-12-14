@@ -21,7 +21,7 @@ dependencies:
   ouds_global_raw_tokens: ^4.0.0
 
   path_provider: ^2.1.0
-  http: ^1.6.0
+  http: ^1.7.0
   # material ui
   material_ui: ^1.13.0
 

@@ -8,8 +8,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 - [DemoApp] For design system toolbox, use `tag` and `inline alert` to show components in `draft` and `WIP` mode ([#1028](https://github.com/Orange-OpenSource/ouds-flutter/issues/1028))
 ### Changed
-- [Tool] chore(deps): update dependency: bump github.com/apple/swift-protobuf ([#1117](https://github.com/Orange-OpenSource/ouds-flutter/issues/1117))
-- [Tool] chore(deps): update dependency: bump github.com/firebase/firebase-ios-sdk from 11.6.0 to 13.3.0 ([#1116](https://github.com/Orange-OpenSource/ouds-flutter/issues/1116))
+- [Library][Tool] chore(deps): bump http from 1.6.0 to 1.7.0 ([#1118](https://github.com/Orange-OpenSource/ouds-flutter/issues/1118))
+- [Tool] chore(deps): bump github.com/apple/swift-protobuf ([#1117](https://github.com/Orange-OpenSource/ouds-flutter/issues/1117))
+- [Tool] chore(deps): bump github.com/firebase/firebase-ios-sdk from 11.6.0 to 13.3.0 ([#1116](https://github.com/Orange-OpenSource/ouds-flutter/issues/1116))
 - [Tool] chore(deps): bump ossf/scorecard-action from 2.4.1 to 2.6.0 ([#1114](https://github.com/Orange-OpenSource/ouds-flutter/issues/1114))
 - [DemoApp][Library] In library, add `list item` component v0.4  ([#958](https://github.com/Orange-OpenSource/ouds-flutter/issues/958))
 - [DemoApp][Library][Tool] Upgrade Flutter version from 3.35 to 3.47 ([#980](https://github.com/Orange-OpenSource/ouds-flutter/issues/980))
