@@ -560,11 +560,11 @@ class _OudsLinkState extends State<OudsLink> {
     )!;
 
     // A WidgetSpan is laid out as an independent replacement object, so a
-    // word joiner between the label text and the icon is not enough to
-    // prevent a line break between them. Instead, the last word of the
-    // label is bundled together with the icon inside a single WidgetSpan
-    // (as an inline Row), so they always stay on the same line and wrap
-    // together as one atomic unit.
+    // word joiner between the label and the icon does not prevent a line
+    // break. The last word is therefore bundled with the icon inside a single
+    // WidgetSpan, so they always wrap together as one atomic unit. Its width
+    // is capped to the available width so a very long word wraps instead of
+    // overflowing.
     final label = widget.label;
     final lastSpaceIndex = label.lastIndexOf(' ');
     final leadingText = lastSpaceIndex == -1
@@ -574,36 +574,78 @@ class _OudsLinkState extends State<OudsLink> {
         ? label
         : label.substring(lastSpaceIndex + 1);
 
-    return Text.rich(
-      textAlign: TextAlign.start,
-      TextSpan(
-        style: textStyle,
-        children: [
-          if (leadingText.isNotEmpty) TextSpan(text: leadingText),
-          WidgetSpan(
-            alignment: PlaceholderAlignment.middle,
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
-                Text(lastWord, style: textStyle),
-                Padding(
-                  padding: EdgeInsetsDirectional.only(start: columnGap),
-                  child: _buildIcon(
-                    context,
-                    widget.icon?.assetsName,
-                    linkControlState,
-                    widget.layout,
-                    widget.size,
-                    widget._indicator,
+    // The label direction wins over the ambient one so that an Arabic label
+    // displayed in a left-to-right app keeps its words in reading order.
+    final textDirection = _labelTextDirection(label);
+
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final content = Text.rich(
+          textAlign: TextAlign.start,
+          TextSpan(
+            style: textStyle,
+            children: [
+              if (leadingText.isNotEmpty) TextSpan(text: leadingText),
+              WidgetSpan(
+                alignment: PlaceholderAlignment.baseline,
+                baseline: TextBaseline.alphabetic,
+                child: ConstrainedBox(
+                  constraints: BoxConstraints(maxWidth: constraints.maxWidth),
+                  child: Text.rich(
+                    TextSpan(
+                      text: lastWord,
+                      children: [
+                        WidgetSpan(
+                          alignment: PlaceholderAlignment.middle,
+                          child: Padding(
+                            padding: EdgeInsetsDirectional.only(
+                              start: columnGap,
+                            ),
+                            child: _buildIcon(
+                              context,
+                              widget.icon?.assetsName,
+                              linkControlState,
+                              widget.layout,
+                              widget.size,
+                              widget._indicator,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                    style: textStyle,
                   ),
                 ),
-              ],
-            ),
+              ),
+            ],
           ),
-        ],
-      ),
+        );
+        return textDirection == null
+            ? content
+            : Directionality(textDirection: textDirection, child: content);
+      },
     );
+  }
+
+  /// Returns the direction implied by the first strong character of [label],
+  /// or `null` when it matches the ambient direction or cannot be determined.
+  TextDirection? _labelTextDirection(String label) {
+    final ambient = Directionality.of(context);
+    for (final rune in label.runes) {
+      final isRtl =
+          (rune >= 0x0590 && rune <= 0x08FF) ||
+          (rune >= 0xFB1D && rune <= 0xFDFF) ||
+          (rune >= 0xFE70 && rune <= 0xFEFF);
+      final isLtr =
+          (rune >= 0x41 && rune <= 0x5A) ||
+          (rune >= 0x61 && rune <= 0x7A) ||
+          (rune >= 0xC0 && rune <= 0x24F);
+      if (isRtl || isLtr) {
+        final direction = isRtl ? TextDirection.rtl : TextDirection.ltr;
+        return direction == ambient ? null : direction;
+      }
+    }
+    return null;
   }
 
   /// Returns a Row widget for a link with `textAndIcon` or `back` layout,
