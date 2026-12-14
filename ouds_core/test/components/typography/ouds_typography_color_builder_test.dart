@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:ouds_core/components/typography/ouds_annotated_text.dart';
 import 'package:ouds_core/components/typography/ouds_body_text.dart';
 import 'package:ouds_core/components/typography/ouds_code_text.dart';
@@ -37,22 +37,23 @@ void main() {
     for (final rich in [false, true]) {
       Widget label({Color? Function(BuildContext)? colorBuilder}) => rich
           ? richConstructors[name]!(
-              text: buildOudsAnnotatedText((builder) {
-                builder.append('Base ');
-                builder.withColor(
-                  (context) => OudsTheme.of(
-                    context,
-                  ).colorScheme(context).contentStatusNegative,
-                  () => builder.append('Segment'),
-                );
-              }),
-              colorBuilder: colorBuilder,
-            )
+        text: buildOudsAnnotatedText((builder) {
+          builder.append('Base ');
+          builder.withColor(
+                (context) =>
+            OudsTheme.of(context)
+                .colorScheme(context)
+                .contentStatusNegative,
+                () => builder.append('Segment'),
+          );
+        }),
+        colorBuilder: colorBuilder,
+      )
           : plainConstructors[name]!(text: 'Base', colorBuilder: colorBuilder);
 
       testWidgets(
         '$name rich=$rich resolves app callback in each local context',
-        (tester) async {
+            (tester) async {
           var calls = 0;
           final child = label(
             colorBuilder: (context) {
@@ -86,9 +87,9 @@ void main() {
               expect(spans.first.style?.color, positive(element));
               expect(
                 spans.last.style?.color,
-                OudsTheme.of(
-                  element,
-                ).colorScheme(element).contentStatusNegative,
+                OudsTheme.of(element)
+                    .colorScheme(element)
+                    .contentStatusNegative,
               );
             }
           }
@@ -97,12 +98,12 @@ void main() {
       );
 
       testWidgets('$name rich=$rich resolves fixed colors and null fallbacks', (
-        tester,
-      ) async {
+          tester,
+          ) async {
         for (final builder in <Color? Function(BuildContext)?>[
           null,
-          (_) => null,
-          (_) => Colors.red,
+              (_) => null,
+              (_) => Colors.red,
         ]) {
           await tester.pumpWidget(testableWidget(label(colorBuilder: builder)));
           final context = tester.element(find.byType(Text));
@@ -116,7 +117,7 @@ void main() {
 
       testWidgets(
         '$name rich=$rich updates reused text when local theme changes',
-        (tester) async {
+            (tester) async {
           final child = label(colorBuilder: positive);
           final colors = <Color>[];
           for (final tweak in [

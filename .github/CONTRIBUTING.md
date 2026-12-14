@@ -150,7 +150,7 @@ flowchart TD
 
 Pull requests will be merged if no conditions / prerequisites / checks are red (except DCO which is not - yet - mandatory, but we must at least outside contributors to apply it). Some _GitHub Actions_ workflows are defined:
 - [task-list-completed GitHub app](https://github.com/apps/task-list-completed) prevents pull requests to be merged if some mandatory / not optional prerequisites are not filled ;
-- another [workflow YAML](https://github.com/Orange-OpenSource/ouds-ios/blob/develop/.github/workflows/build.yml) building and testing the app / lib;
+- another [workflow YAML](https://github.com/Orange-OpenSource/ouds-flutter/blob/develop/.github/workflows/build.yml) building and testing the app / lib;
 
 ## License
 

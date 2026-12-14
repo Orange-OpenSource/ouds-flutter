@@ -5,14 +5,14 @@
 | language       | Dart                       |
 | ui-framework   | Flutter / Material 3       |
 | platforms      | Android, iOS               |
-| min-sdk        | Android API 21 / iOS 13    |
+| min-sdk        | Android API 24 / iOS 15    |
 
 # OUDS Flutter - AI Agent Guide
 
 OUDS (Orange Unified Design System) is a multi-package Flutter workspace providing design tokens, themes and Material 3 components for Orange Group products.
 The demo application is called "Design System Toolbox".
 The project is open source (MIT) at https://github.com/Orange-OpenSource/ouds-flutter.
-Target platforms: Android API 21+, iOS 13+. Language: Dart 3.9+ / Flutter 3.35+.
+Target platforms: Android API 24+, iOS 15+. Language: Dart 3.13+ / Flutter 3.47+.
 
 ## Skills
 

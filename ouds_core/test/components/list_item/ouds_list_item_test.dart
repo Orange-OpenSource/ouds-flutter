@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ouds_core/components/common/ouds_icon_status.dart';
@@ -8,7 +8,6 @@ import 'package:ouds_core/components/list_item/ouds_list_item.dart';
 import 'package:ouds_core/components/list_item/ouds_small_list_item.dart';
 import 'package:ouds_core/components/list_item/trailing/ouds_list_item_trailing.dart';
 import 'package:ouds_core/components/skeleton/internal/ouds_skeleton_layout.dart';
-import 'package:ouds_core/components/skeleton/ouds_skeleton.dart';
 
 import '../../helpers/async_image_test_helpers.dart';
 import '../../helpers/testable_widget_helper.dart';
@@ -28,17 +27,14 @@ void main() {
   });
 
   group('OudsListItemImageSize', () {
-    test(
-      'exposes exactly the medium, large and extraLarge sizes for default-size items',
-      () {
-        // Default-size list/card items support three image sizes only.
-        expect(OudsListItemImageSize.values, [
-          OudsListItemImageSize.medium,
-          OudsListItemImageSize.large,
-          OudsListItemImageSize.extraLarge,
-        ]);
-      },
-    );
+    test('exposes exactly the medium, large and extraLarge sizes for default-size items', () {
+      // Default-size list/card items support three image sizes only.
+      expect(OudsListItemImageSize.values, [
+        OudsListItemImageSize.medium,
+        OudsListItemImageSize.large,
+        OudsListItemImageSize.extraLarge,
+      ]);
+    });
   });
 
   group('OudsListItem', () {
