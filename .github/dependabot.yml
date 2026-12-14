@@ -37,13 +37,25 @@ updates:
     commit-message:
       prefix: "chore(deps): update dependency" # Commit message prefix
   - package-ecosystem: "pub"
-    directory: "/ouds_theme_orange_country" # Location of your pubspec.yaml
+    directory: "/ouds_theme_orange_compact" # Location of your pubspec.yaml
     schedule:
       interval: "daily"
     commit-message:
       prefix: "chore(deps): update dependency" # Commit message prefix
   - package-ecosystem: "pub"
-    directory: "/ouds_theme_white_label" # Location of your pubspec.yaml
+    directory: "/ouds_theme_sosh" # Location of your pubspec.yaml
+    schedule:
+      interval: "daily"
+    commit-message:
+      prefix: "chore(deps): update dependency" # Commit message prefix
+  - package-ecosystem: "pub"
+    directory: "/ouds_theme_wireframe" # Location of your pubspec.yaml
+    schedule:
+      interval: "daily"
+    commit-message:
+      prefix: "chore(deps): update dependency" # Commit message prefix
+  - package-ecosystem: "pub"
+    directory: "/ouds_accessibility_plugin" # Location of your pubspec.yaml
     schedule:
       interval: "daily"
     commit-message:
@@ -60,3 +72,9 @@ updates:
       interval: "daily"
     commit-message:
       prefix: "chore(deps): update dependency" # Commit message prefix
+  - package-ecosystem: "github-actions"
+    directory: "/" # Keeps the SHA-pinned actions of .github/workflows up to date
+    schedule:
+      interval: "weekly"
+    commit-message:
+      prefix: "chore(deps): update github action"
