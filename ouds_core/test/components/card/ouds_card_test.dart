@@ -7,7 +7,6 @@
 // or see the "LICENSE" file for more details.
 
 import 'dart:ui';
-
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/semantics.dart';
 import 'package:flutter/services.dart';
@@ -16,10 +15,11 @@ import 'package:ouds_core/components/bottom_sheet/ouds_bottom_sheet_scaffold.dar
 import 'package:ouds_core/components/bottom_sheet/ouds_modal_bottom_sheet.dart';
 import 'package:ouds_core/components/button/ouds_button.dart';
 import 'package:ouds_core/components/button/internal/ouds_button_background_modifier.dart';
-import 'package:ouds_core/components/card/internal/ouds_card_on_background_color.dart';
+import 'package:ouds_core/components/card/internal/ouds_card_style.dart';
 import 'package:ouds_core/components/card/internal/ouds_card_surface.dart';
 import 'package:ouds_core/components/card/ouds_action_card.dart';
 import 'package:ouds_core/components/card/ouds_card.dart';
+import 'package:ouds_core/components/card/ouds_card_on_background_color.dart';
 import 'package:ouds_core/components/link/ouds_link.dart';
 import 'package:ouds_core/components/ouds_colored_box.dart';
 import 'package:ouds_core/components/progress_indicator/ouds_progress_indicator.dart';

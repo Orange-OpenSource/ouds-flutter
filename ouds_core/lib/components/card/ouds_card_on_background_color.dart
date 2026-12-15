@@ -6,7 +6,7 @@
 // the text of which is available at https://opensource.org/license/MIT/
 // or see the "LICENSE" file for more details.
 
-/// @nodoc
+/// {@category Card}
 library;
 
 import 'package:flutter/widgets.dart';

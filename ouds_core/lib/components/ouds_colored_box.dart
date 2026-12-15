@@ -15,7 +15,7 @@ library;
 
 import 'package:material_ui/material_ui.dart';
 import 'package:ouds_core/components/button/ouds_button.dart';
-import 'package:ouds_core/components/card/internal/ouds_card_on_background_color.dart';
+import 'package:ouds_core/components/card/ouds_card_on_background_color.dart';
 import 'package:ouds_core/theme/ouds_theme_tweak.dart';
 import 'package:ouds_theme_contract/ouds_theme.dart';
 

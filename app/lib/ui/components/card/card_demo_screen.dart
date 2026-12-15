@@ -14,7 +14,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart';
 import 'package:ouds_core/components/button/ouds_button.dart';
-import 'package:ouds_core/components/card/internal/ouds_card_on_background_color.dart';
+import 'package:ouds_core/components/card/ouds_card_on_background_color.dart';
 import 'package:ouds_core/components/card/ouds_action_card.dart';
 import 'package:ouds_core/components/card/ouds_card.dart';
 import 'package:ouds_core/components/common/ouds_icon_status.dart';

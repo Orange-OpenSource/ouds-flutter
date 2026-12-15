@@ -124,7 +124,7 @@ class _OudsSwitchState extends State<OudsSwitch> {
     final isPressedInherited =
         interactionModelPressed?.state.isPressed ?? false;
     final isFocused = interactionModelFocused?.state.isFocused ?? false;
-    final bool isReadOnly = widget.readOnly;
+    final isReadOnly = widget.readOnly && OudsCardScope.enabledOf(context);
 
     final switchStateDeterminer = OudsControlStateDeterminer(
       enabled: _onChanged != null || isReadOnly,
@@ -141,7 +141,7 @@ class _OudsSwitchState extends State<OudsSwitch> {
 
     return MergeSemantics(
       child: Semantics(
-        enabled: isSkeletonVisible ? null : widget.onChanged != null,
+        enabled: isSkeletonVisible ? null : _onChanged != null && !isReadOnly,
         toggled: isSkeletonVisible ? null : widget.value,
         button: isSkeletonVisible ? null : true,
         child: Material(
@@ -159,8 +159,9 @@ class _OudsSwitchState extends State<OudsSwitch> {
                       // Added to improve visual rendering fluidity by allowing Flutter
                       // to complete the current frame before executing the state change logic.
                       SchedulerBinding.instance.addPostFrameCallback((_) {
-                        _onChanged!(!widget.value);
-                        _isPressed = false;
+                        if (!mounted) return;
+                        _onChanged?.call(!widget.value);
+                        if (mounted) _isPressed = false;
                       });
                     }
                   : null,

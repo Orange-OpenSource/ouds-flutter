@@ -10,7 +10,7 @@
 library;
 
 import 'package:material_ui/material_ui.dart';
-import 'package:ouds_core/components/card/internal/ouds_card_on_background_color.dart';
+import 'package:ouds_core/components/card/ouds_card_on_background_color.dart';
 import 'package:ouds_core/components/card/internal/ouds_card_style.dart';
 import 'package:ouds_core/components/card/internal/ouds_card_surface.dart';
 import 'package:ouds_core/components/skeleton/ouds_skeleton.dart';

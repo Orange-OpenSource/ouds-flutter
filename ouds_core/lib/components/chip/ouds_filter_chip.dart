@@ -790,10 +790,9 @@ class _OudsFilterChipState extends State<OudsFilterChip> {
     // Added to improve visual rendering fluidity by allowing Flutter
     // to complete the current frame before executing the state change logic.
     SchedulerBinding.instance.addPostFrameCallback((_) {
-      bool? newValue;
-      newValue = !widget.selected;
-      _onSelected!(newValue);
-      widget.selected == newValue;
+      if (!mounted) return;
+      final newValue = !widget.selected;
+      _onSelected?.call(newValue);
     });
   }
 

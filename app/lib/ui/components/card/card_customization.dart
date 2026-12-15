@@ -12,7 +12,7 @@
  */
 
 import 'package:flutter/material.dart';
-import 'package:ouds_core/components/card/internal/ouds_card_on_background_color.dart';
+import 'package:ouds_core/components/card/ouds_card_on_background_color.dart';
 import 'package:ouds_flutter_demo/ui/components/card/card_enum.dart';
 
 class _CardCustomization extends InheritedWidget {

@@ -128,7 +128,7 @@ class _OudsCheckboxState extends State<OudsCheckbox> {
     final isHoveredInherited = interactionModelHover?.state.isHovered ?? false;
     final isPressedInherited =
         interactionModelPressed?.state.isPressed ?? false;
-    final bool isReadOnly = widget.readOnly;
+    final isReadOnly = widget.readOnly && OudsCardScope.enabledOf(context);
 
     final checkboxStateDeterminer = OudsControlStateDeterminer(
       enabled: (_onChanged != null) || isReadOnly,
@@ -153,7 +153,7 @@ class _OudsCheckboxState extends State<OudsCheckbox> {
         ? l10n?.core_checkbox_indeterminate_a11y
         : l10n?.core_checkbox_unchecked_a11y;
 
-    String toggleActionLabel = (_onChanged != null && !widget.readOnly)
+    String toggleActionLabel = (_onChanged != null && !isReadOnly)
         ? '${l10n?.core_checkbox_hint_a11y}'
         : '';
 
@@ -161,7 +161,7 @@ class _OudsCheckboxState extends State<OudsCheckbox> {
       visible: widget.skeleton,
       hasSecurityMargin: false,
       content: (context) => Semantics(
-        enabled: _onChanged != null && !(widget.readOnly),
+        enabled: _onChanged != null && !isReadOnly,
         value: '${l10n?.core_checkbox_trait_a11y}. $semanticValue',
         hint: widget.isError
             ? '${'${l10n!.core_common_error_a11y}, '}$toggleActionLabel'
@@ -177,6 +177,7 @@ class _OudsCheckboxState extends State<OudsCheckbox> {
                   ? () {
                       _isPressed = true;
                       SchedulerBinding.instance.addPostFrameCallback((_) {
+                        if (!mounted) return;
                         bool? newValue;
                         if (widget.tristate) {
                           if (widget.value == true) {
@@ -190,8 +191,8 @@ class _OudsCheckboxState extends State<OudsCheckbox> {
                           newValue = !widget.value!;
                         }
 
-                        _onChanged!(newValue);
-                        _isPressed = false;
+                        _onChanged?.call(newValue);
+                        if (mounted) _isPressed = false;
                       });
                     }
                   : null,

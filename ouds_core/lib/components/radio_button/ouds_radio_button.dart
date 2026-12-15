@@ -136,7 +136,7 @@ class OudsRadioButtonState<T> extends State<OudsRadioButton<T>> {
     final isPressedInherited =
         interactionModelPressed?.state.isPressed ?? false;
     final isEnabled = _onChanged != null;
-    final bool isReadOnly = widget.readOnly;
+    final isReadOnly = widget.readOnly && OudsCardScope.enabledOf(context);
 
     final radioButtonStateDeterminer = OudsControlStateDeterminer(
       enabled: isEnabled || isReadOnly,
@@ -158,7 +158,7 @@ class OudsRadioButtonState<T> extends State<OudsRadioButton<T>> {
         .componentsTokens(context)
         .controlListItem;
     final l10n = OudsLocalizations.of(context);
-    final isItemEnabled = _onChanged != null && !(widget.readOnly);
+    final isItemEnabled = _onChanged != null && !isReadOnly;
 
     final isIOS = defaultTargetPlatform == TargetPlatform.iOS;
 
@@ -196,8 +196,9 @@ class OudsRadioButtonState<T> extends State<OudsRadioButton<T>> {
                     // Added to improve visual rendering fluidity by allowing Flutter
                     // to complete the current frame before executing the onChanged callback.
                     SchedulerBinding.instance.addPostFrameCallback((_) {
-                      _onChanged!(widget.value);
-                      _isPressed = false;
+                      if (!mounted) return;
+                      _onChanged?.call(widget.value);
+                      if (mounted) _isPressed = false;
                     });
                   }
                 : null,
