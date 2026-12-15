@@ -188,7 +188,7 @@ Widget build(BuildContext context) {
   final isPressedInherited =
       interactionModelPressed?.state.isPressed ?? false;
   final isEnabled = _onChanged != null;
-  final bool isReadOnly = widget.readOnly;
+  final isReadOnly = widget.readOnly &amp;&amp; OudsCardScope.enabledOf(context);
 
   final radioButtonStateDeterminer = OudsControlStateDeterminer(
     enabled: isEnabled || isReadOnly,
@@ -210,7 +210,7 @@ Widget build(BuildContext context) {
       .componentsTokens(context)
       .controlListItem;
   final l10n = OudsLocalizations.of(context);
-  final isItemEnabled = _onChanged != null &amp;&amp; !(widget.readOnly);
+  final isItemEnabled = _onChanged != null &amp;&amp; !isReadOnly;
 
   final isIOS = defaultTargetPlatform == TargetPlatform.iOS;
 
@@ -248,8 +248,9 @@ Widget build(BuildContext context) {
                   &#47;&#47; Added to improve visual rendering fluidity by allowing Flutter
                   &#47;&#47; to complete the current frame before executing the onChanged callback.
                   SchedulerBinding.instance.addPostFrameCallback((_) {
-                    _onChanged!(widget.value);
-                    _isPressed = false;
+                    if (!mounted) return;
+                    _onChanged?.call(widget.value);
+                    if (mounted) _isPressed = false;
                   });
                 }
               : null,
