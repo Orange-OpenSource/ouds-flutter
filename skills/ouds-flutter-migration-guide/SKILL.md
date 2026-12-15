@@ -783,7 +783,7 @@ Flutter 3.47 decouples Material (and Cupertino) from the core SDK into standalon
 #### 3.3.-0.4 Deprecated component APIs removed (`v3.2.0 → v4.0.0`)
 
 Previously deprecated parameters and types are now removed from `ouds_core`.
-Update remaining usage before upgrading:
+They were removed in v4.0.0; update any remaining usage before upgrading.
 
 - Replace `loader: Loader(...)` on `OudsButton`/`OudsNavigationButton` with
   `isLoading: true` or `false`. Loading progress values are no longer supported.
@@ -800,6 +800,10 @@ Update remaining usage before upgrading:
 ---
 
 #### 3.3.0 `OudsLink` → dedicated named constructors (`v1.3.1 → v2.0.0`)
+
+The deprecated `layout` parameter and `OudsLinkLayout` were removed in
+v4.0.0. The `Before` examples below are historical and do not compile on
+v4.0.0.
 
 **Before:**
 
@@ -837,7 +841,6 @@ OudsLink.external(label: 'Label')
 - Replace `OudsLink(layout: OudsLinkLayout.next)` with `OudsLink.next(...)`.
 - Use `OudsLink.external(...)` for links navigating outside the current product, service or application.
 - Text-only links keep using the default `OudsLink(...)` constructor unchanged.
-- The deprecated `layout` (`OudsLinkLayout`) parameter on the default constructor still works but should be migrated.
 
 ---
 
@@ -1117,7 +1120,10 @@ OudsListItem(
 
 ---
 
-#### 3.3.0bis `OudsFilterChip` → `avatar` deprecated in favor of `OudsFilterChip.icon` (`v1.3.1 → v2.0.0`)
+#### 3.3.0bis `OudsFilterChip` → `avatar` removed in v4.0.0; use `OudsFilterChip.icon` (`v1.3.1 → v2.0.0`)
+
+The `avatar` parameter was removed in v4.0.0. The `Before` example below is
+historical and does not compile on v4.0.0.
 
 **Before:**
 
@@ -1145,11 +1151,13 @@ OudsFilterChip.icon(
 
 - Replace `OudsFilterChip(avatar: ...)` with `OudsFilterChip.icon(icon: ...)`.
 - Text-only filter chips keep using the default `OudsFilterChip(...)` constructor unchanged.
-- The deprecated `avatar` parameter on the default constructor still works but should be migrated.
 
 ---
 
-#### 3.3.0ter `OudsSuggestionChip` → `avatar` deprecated in favor of `OudsSuggestionChip.icon` (`v1.3.1 → v2.0.0`)
+#### 3.3.0ter `OudsSuggestionChip` → `avatar` removed in v4.0.0; use `OudsSuggestionChip.icon` (`v1.3.1 → v2.0.0`)
+
+The `avatar` parameter was removed in v4.0.0. The `Before` example below is
+historical and does not compile on v4.0.0.
 
 **Before:**
 
@@ -1176,7 +1184,6 @@ OudsSuggestionChip.icon(
 
 - Replace `OudsSuggestionChip(avatar: ...)` with `OudsSuggestionChip.icon(icon: ...)`.
 - Text-only suggestion chips keep using the default `OudsSuggestionChip(...)` constructor unchanged.
-- The deprecated `avatar` parameter on the default constructor still works but should be migrated.
 
 ---
 

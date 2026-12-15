@@ -52,10 +52,10 @@ Flutter 3.47.0 decouples the Material design system from the core SDK into the s
 
 **Reason for Change**: Follow the official Flutter SDK migration path ahead of the formal deprecation of `package:flutter/material.dart`, and get independent, faster-shipping bug fixes/updates for Material widgets via `material_ui`
 
-#### 3. Deprecated component APIs removed
+#### 3. Deprecated component APIs removed in v4.0.0
 
-Deprecated compatibility APIs have been removed from `ouds_core`. Update any
-calls using these parameters or types before upgrading; they now fail to
+Deprecated compatibility APIs were removed from `ouds_core` in v4.0.0. Update
+any calls using these parameters or types before upgrading; they no longer
 compile.
 
 **Impact**: Medium (breaking for apps that still use these deprecated APIs)
@@ -667,11 +667,17 @@ The OUDS icon library has been updated to version 1.6. Some icon names or asset 
 
 #### 4. `OudsLink` — Dedicated named constructors for icon and navigation variants
 
-`OudsLink` now provides dedicated named constructors for every non text-only variant. The generic `OudsLink()` constructor's `layout` parameter is now **deprecated** in favor of these constructors.
+`OudsLink` provides dedicated named constructors for every non text-only variant.
+The generic `OudsLink()` constructor's `layout` parameter was deprecated and
+removed in v4.0.0 in favor of these constructors.
 
-**Impact**: Low (additive — the default constructor keeps working for text-only and legacy usages)
+**Impact**: Medium (breaking for code that still uses the removed `layout` parameter)
 
 **Before**:
+
+> Historical example: `layout` and `OudsLinkLayout` were removed in v4.0.0;
+> this example only shows code that must be migrated.
+
 ```dart
 
 OudsLink(
@@ -714,13 +720,19 @@ OudsLink.external(label: 'Label')
 
 **Reason for Change**: Improve type safety and API clarity by making each link variant explicit through its own constructor, consistent with `OudsTag` and `OudsBadge`
 
-#### 5. `OudsFilterChip` — `avatar` parameter deprecated in favor of `OudsFilterChip.icon`
+#### 5. `OudsFilterChip` — `avatar` removed in v4.0.0 in favor of `OudsFilterChip.icon`
 
-The `avatar` parameter of the default `OudsFilterChip()` constructor is now **deprecated**. Use the `OudsFilterChip.icon` named constructor with its `icon` parameter instead, for consistency with the rest of the API.
+The `avatar` parameter of the default `OudsFilterChip()` constructor was
+removed in v4.0.0. Use the `OudsFilterChip.icon` named constructor with its
+`icon` parameter instead.
 
-**Impact**: Low (additive — `avatar` still works but should be migrated)
+**Impact**: Medium (breaking for code that still uses the removed `avatar` parameter)
 
 **Before**:
+
+> Historical example: `avatar` was removed in v4.0.0; this example only shows
+> code that must be migrated.
+
 ```dart
 OudsFilterChip(
   label: 'Label',
@@ -746,13 +758,20 @@ OudsFilterChip.icon(
 
 **Reason for Change**: Align `OudsFilterChip`'s icon parameter naming with its own `.icon` named constructor, avoiding two different parameter names (`avatar` vs `icon`) for the same purpose
 
-#### 6. `OudsSuggestionChip` — `avatar` parameter deprecated in favor of `OudsSuggestionChip.icon`
+#### 6. `OudsSuggestionChip` — `avatar` removed in v4.0.0 in favor of `OudsSuggestionChip.icon`
 
-The `avatar` parameter of the default `OudsSuggestionChip()` constructor is now **deprecated**. Use the new `OudsSuggestionChip.icon` named constructor with its `icon` parameter instead, for consistency with `OudsFilterChip`. This named constructor also introduces a `tinted` parameter to control whether the icon is tinted with the theme color, and a `contentDescription` parameter for accessibility on icon-only chips.
+The `avatar` parameter of the default `OudsSuggestionChip()` constructor was
+removed in v4.0.0. Use the `OudsSuggestionChip.icon` named constructor with its
+`icon` parameter instead. This named constructor also provides a `tinted`
+parameter to control whether the icon is tinted with the theme color.
 
-**Impact**: Low (additive — `avatar` still works but should be migrated)
+**Impact**: Medium (breaking for code that still uses the removed `avatar` parameter)
 
 **Before**:
+
+> Historical example: `avatar` was removed in v4.0.0; this example only shows
+> code that must be migrated.
+
 ```dart
 OudsSuggestionChip(
   label: 'Label',

@@ -72,23 +72,24 @@ class OudsLinkSizeModifier {
   }
 
   /// Retrieves the spaceColumnGap (double) for the Link based on the provided size enum.
-  double? getSizeColumnGap(
+  double getSizeColumnGap(
     OudsLinkSize size,
     OudsLinkIndicator? indicator,
     String? icon,
   ) {
     final linkToken = OudsTheme.of(context).componentsTokens(context).link;
 
-    if (indicator == null && icon != null) {
-      return size == OudsLinkSize.small
-          ? linkToken.spaceColumnGapIconSmall
-          : linkToken.spaceColumnGapIconDefault;
-    } else if (indicator != null) {
+    assert(indicator != null || icon != null);
+
+    if (indicator != null) {
       return size == OudsLinkSize.small
           ? linkToken.spaceColumnGapChevronSmall
           : linkToken.spaceColumnGapChevronDefault;
     }
-    return null;
+
+    return size == OudsLinkSize.small
+        ? linkToken.spaceColumnGapIconSmall
+        : linkToken.spaceColumnGapIconDefault;
   }
 
   /// Retrieves the block/inline padding ([EdgeInsetsDirectional]) for the Link based on the provided size and density.

@@ -394,8 +394,7 @@ class _OudsLinkState extends State<OudsLink> {
         linkTextStyleModifier,
         linkSizeModifier,
       );
-    } else if (widget._indicator != null &&
-        widget._indicator != OudsLinkIndicator.previous) {
+    } else {
       return _getNextOrExternalContent(
         linkControlState,
         linkStatusModifier,
@@ -403,7 +402,6 @@ class _OudsLinkState extends State<OudsLink> {
         linkSizeModifier,
       );
     }
-    throw StateError('Unsupported OudsLink configuration.');
   }
 
   /// Builds the [OudsLink] widget tree: wraps [_buildLinkContent] with
@@ -490,7 +488,7 @@ class _OudsLinkState extends State<OudsLink> {
       widget.size,
       widget._indicator,
       widget.icon?.assetsName,
-    )!;
+    );
 
     // A WidgetSpan is laid out as an independent replacement object, so a
     // word joiner between the label text and the icon is not enough to
@@ -553,7 +551,7 @@ class _OudsLinkState extends State<OudsLink> {
         widget.size,
         widget._indicator,
         widget.icon?.assetsName,
-      )!,
+      ),
       children: [
         if (widget._indicator == OudsLinkIndicator.previous ||
             widget.icon != null)
@@ -720,7 +718,7 @@ class _OudsLinkState extends State<OudsLink> {
 
     final svgIcon = SvgPicture.asset(
       excludeFromSemantics: true,
-      assetName ?? _getIcon(indicator)!,
+      assetName ?? _getIcon(indicator!),
       package: assetName == null ? OudsTheme.of(context).packageName : null,
       width: scaledWidth,
       height: scaledHeight,
@@ -747,17 +745,14 @@ class _OudsLinkState extends State<OudsLink> {
   }
 
   /// Return the icon based on link layout
-  String? _getIcon(OudsLinkIndicator? indicator) {
-    if (indicator != null) {
-      switch (indicator) {
-        case OudsLinkIndicator.next:
-          return AppAssets.icons.componentLinkNext;
-        case OudsLinkIndicator.previous:
-          return AppAssets.icons.componentLinkPrevious;
-        case OudsLinkIndicator.external:
-          return AppAssets.icons.componentLinkExternal;
-      }
+  String _getIcon(OudsLinkIndicator indicator) {
+    switch (indicator) {
+      case OudsLinkIndicator.next:
+        return AppAssets.icons.componentLinkNext;
+      case OudsLinkIndicator.previous:
+        return AppAssets.icons.componentLinkPrevious;
+      case OudsLinkIndicator.external:
+        return AppAssets.icons.componentLinkExternal;
     }
-    return null;
   }
 }
