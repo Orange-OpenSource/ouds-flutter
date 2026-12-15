@@ -42,6 +42,10 @@ class OudsCardLoader {
 /// performs one primary action or navigates to a destination. Interactive
 /// controls in [child], such as buttons and links, remain independently usable.
 ///
+/// The card must have a meaningful accessible name that clearly communicates
+/// its purpose without unnecessarily repeating all the content displayed
+/// within the slot.
+///
 /// A null [onPressed] or false [enabled] disables the card. A [loader] replaces
 /// content without changing layout and temporarily prevents activation.
 /// Corner rounding is shared with content cards through

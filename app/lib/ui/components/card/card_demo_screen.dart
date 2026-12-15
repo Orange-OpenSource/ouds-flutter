@@ -167,7 +167,7 @@ class _CardDemo extends StatelessWidget {
         divider: state.divider,
         loader: loader,
         skeleton: skeleton,
-        child: _CardContent(state),
+        child: _CardContent(state, excludeContentSemantics: true),
       ),
       CardStyleEnum.outlined => OudsActionCard.outlined(
         semanticsLabel: semanticsLabel,
@@ -177,7 +177,7 @@ class _CardDemo extends StatelessWidget {
         divider: state.divider,
         loader: loader,
         skeleton: skeleton,
-        child: _CardContent(state),
+        child: _CardContent(state, excludeContentSemantics: true),
       ),
       CardStyleEnum.elevated => OudsActionCard.elevated(
         semanticsLabel: semanticsLabel,
@@ -187,7 +187,7 @@ class _CardDemo extends StatelessWidget {
         divider: state.divider,
         loader: loader,
         skeleton: skeleton,
-        child: _CardContent(state),
+        child: _CardContent(state, excludeContentSemantics: true),
       ),
     };
   }
@@ -226,9 +226,10 @@ class _CardDemo extends StatelessWidget {
 }
 
 class _CardContent extends StatelessWidget {
-  const _CardContent(this.state);
+  const _CardContent(this.state, {this.excludeContentSemantics = false});
 
   final CardCustomizationState state;
+  final bool excludeContentSemantics;
 
   /// Sizes and displays the card's selected example content.
   @override
@@ -239,26 +240,35 @@ class _CardContent extends StatelessWidget {
   /// Chooses between the use-case example and the simple content placeholder.
   Widget _cardContent(BuildContext context) {
     if (state.content == CardContentEnum.useCase) {
-      return _content(context);
+      return _content(
+        context,
+        excludeContentSemantics: excludeContentSemantics,
+      );
     } else {
       return SizedBox(height: 124);
     }
   }
 
   /// Builds the product example shown inside the card.
-  Widget _content(BuildContext context) {
+  Widget _content(
+    BuildContext context, {
+    required bool excludeContentSemantics,
+  }) {
     final theme = OudsTheme.of(context);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Semantics(
-          sortKey: const OrdinalSortKey(2),
-          child: OudsTag.text(
-            label:
-                context.l10n.app_components_card_contentExampleTagLabel_label,
-            status: Warning(),
-            roundedCorners: false,
+        ExcludeSemantics(
+          excluding: excludeContentSemantics,
+          child: Semantics(
+            sortKey: const OrdinalSortKey(2),
+            child: OudsTag.text(
+              label:
+                  context.l10n.app_components_card_contentExampleTagLabel_label,
+              status: Warning(),
+              roundedCorners: false,
+            ),
           ),
         ),
         Padding(
@@ -268,28 +278,41 @@ class _CardContent extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Semantics(
-                sortKey: const OrdinalSortKey(1),
-                child: OudsHeadingText(
-                  marker: true,
-                  text:
-                      context.l10n.app_components_card_contentExampleTitle_tech,
-                  size: OudsHeadingTextSize.large,
-                ),
-              ),
-              Semantics(
-                sortKey: const OrdinalSortKey(3),
-                child: OudsLabelText(
-                  text: context
-                      .l10n
-                      .app_components_card_contentExampleSubtitle_tech,
-                  weight: OudsTextWeight.moderate,
-                  size: OudsLabelTextSize.xLarge,
+              ExcludeSemantics(
+                excluding: excludeContentSemantics,
+                child: Semantics(
+                  sortKey: const OrdinalSortKey(1),
+                  child: MergeSemantics(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Semantics(
+                          header: true,
+                          // headingLevel expose a heading role to TalkBack/VoiceOver.
+                          headingLevel: 1,
+                          child: OudsHeadingText(
+                            marker: true,
+                            text: context
+                                .l10n
+                                .app_components_card_contentExampleTitle_tech,
+                            size: OudsHeadingTextSize.large,
+                          ),
+                        ),
+                        OudsLabelText(
+                          text: context
+                              .l10n
+                              .app_components_card_contentExampleSubtitle_tech,
+                          weight: OudsTextWeight.moderate,
+                          size: OudsLabelTextSize.xLarge,
+                        ),
+                      ],
+                    ),
+                  ),
                 ),
               ),
               SizedBox(height: theme.spaceScheme(context).fixedLarge),
               Semantics(
-                sortKey: const OrdinalSortKey(4),
+                sortKey: const OrdinalSortKey(3),
                 child: OudsButton(
                   label: context.l10n.app_components_card_button,
                   appearance: OudsButtonAppearance.strong,
