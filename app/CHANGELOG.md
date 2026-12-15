@@ -10,6 +10,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [DemoApp][Library] Create component - `Action Card` ([#1052](https://github.com/Orange-OpenSource/ouds-flutter/issues/1052))
 - [DemoApp] For design system toolbox, use `tag` and `inline alert` to show components in `draft` and `WIP` mode ([#1028](https://github.com/Orange-OpenSource/ouds-flutter/issues/1028))
 ### Changed
+- [Library] update tokens 2.9.0 ([#1054](https://github.com/Orange-OpenSource/ouds-flutter/issues/1054))
+- [DemoApp][Library][Tool] chore(deps): bump flutter_svg from 2.5.1 ([#1123](https://github.com/Orange-OpenSource/ouds-flutter/issues/1123))
 - [Library][Tool] chore(deps): bump http from 1.6.0 to 1.7.0 ([#1118](https://github.com/Orange-OpenSource/ouds-flutter/issues/1118))
 - [Tool] chore(deps): bump github.com/apple/swift-protobuf ([#1117](https://github.com/Orange-OpenSource/ouds-flutter/issues/1117))
 - [Tool] chore(deps): bump github.com/firebase/firebase-ios-sdk from 11.6.0 to 13.3.0 ([#1116](https://github.com/Orange-OpenSource/ouds-flutter/issues/1116))

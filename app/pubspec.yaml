@@ -44,7 +44,7 @@ dependencies:
     sdk: flutter
   intl: ^0.20.2
   dotted_border: ^3.1.0
-  flutter_svg: ^2.3.2
+  flutter_svg: ^2.6.0
   # Read markdown.
   markdown: ^7.3.1
   # WebView.
