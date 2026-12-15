@@ -69,7 +69,7 @@ class OudsNavigationBarStatusModifier {
       case OudsNavigationBarControlState.enabled:
         return isSelected
             ? barTheme.colorCurrentIndicatorAndroidSelectedEnabled
-            : barTheme.colorCurrentIndicatorAndroidUnselectedDisabled;
+            : Colors.transparent;
       case OudsNavigationBarControlState.hovered:
         return isSelected
             ? barTheme.colorCurrentIndicatorAndroidSelectedHover

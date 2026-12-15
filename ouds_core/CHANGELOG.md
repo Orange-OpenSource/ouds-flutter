@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 ### Changed
 - [Library] Remove deprecated components APIs ([#1124](https://github.com/Orange-OpenSource/ouds-flutter/pull/1124))
+- [Library] update tokens 2.9.0 ([#1054](https://github.com/Orange-OpenSource/ouds-flutter/issues/1054))
 - [Tool] chore(deps): bump flutter_svg from 2.5.1 ([#1123](https://github.com/Orange-OpenSource/ouds-flutter/issues/1123))
 - [Library] In library, add `list item` component v0.4  ([#958](https://github.com/Orange-OpenSource/ouds-flutter/issues/958))
 - [Library][Tool] Upgrade Flutter version from 3.35 to 3.47 ([#980](https://github.com/Orange-OpenSource/ouds-flutter/issues/980))
