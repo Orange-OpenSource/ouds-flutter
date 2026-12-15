@@ -52,6 +52,51 @@ Flutter 3.47.0 decouples the Material design system from the core SDK into the s
 
 **Reason for Change**: Follow the official Flutter SDK migration path ahead of the formal deprecation of `package:flutter/material.dart`, and get independent, faster-shipping bug fixes/updates for Material widgets via `material_ui`
 
+#### 3. Deprecated component APIs removed
+
+Deprecated compatibility APIs have been removed from `ouds_core`. Update any
+calls using these parameters or types before upgrading; they now fail to
+compile.
+
+**Impact**: Medium (breaking for apps that still use these deprecated APIs)
+
+**Required actions**:
+
+- Replace `OudsButton`/`OudsNavigationButton`'s `loader: Loader(...)` with
+  `isLoading: true` (or `false` when loading is complete). The old progress
+  value is no longer supported.
+- Replace `OudsLink(layout: ...)` with `OudsLink.previous`, `OudsLink.next`,
+  `OudsLink.external`, or `OudsLink.icon`; the default constructor is now
+  text-only. Pass an `OudsIcon` to `OudsLink.icon`.
+- Replace `avatar` on `OudsFilterChip`/`OudsSuggestionChip` with the `.icon`
+  constructor. Move `contentDescription` to
+  `OudsIcon(semanticsLabel: ...)`.
+- Replace the internal `OudsListItemAssetBuilder.buildFlag` helper with
+  `OudsFlag(countryCode)` when rendering a flag.
+
+```dart
+OudsButton(
+  label: 'Save',
+  appearance: OudsButtonAppearance.strong,
+  isLoading: true,
+)
+
+OudsLink.previous(label: 'Back')
+OudsLink.icon(
+  label: 'Favorite',
+  icon: OudsIcon('assets/ic_heart.svg', semanticsLabel: 'Favorite'),
+)
+
+OudsFilterChip.icon(
+  label: 'Favorites',
+  icon: OudsIcon('assets/ic_heart.svg', semanticsLabel: 'Favorites'),
+  selected: true,
+)
+```
+
+**Reason for Change**: Complete the migration to the replacement APIs and
+remove compatibility surfaces that have been deprecated since earlier releases.
+
 ### Typography — replace `color` with `colorBuilder` (breaking)
 
 `OudsDisplayText`, `OudsHeadingText`, `OudsBodyText`, `OudsLabelText` and

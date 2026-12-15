@@ -73,9 +73,9 @@ class NavigationButtonCodeGenerator {
 $onPressedLine$coloredBoxSuffix''';
   }
 
-  /// Returns the `loader:` line when the loader is enabled.
+  /// Returns the `isLoading:` line when loading is enabled.
   static String _loaderCodeModifier(ButtonCustomizationState state) {
-    return state.hasLoader ? '\n loader: Loader(progress: null),' : '';
+    return state.hasLoader ? '\n isLoading: true,' : '';
   }
 
   /// Returns the `isFullWidth:` line when full-width is enabled.

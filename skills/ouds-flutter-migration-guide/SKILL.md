@@ -735,7 +735,7 @@ Before proposing changes:
 
 | Migration | Compatibility | Migration required | Main topics |
 |-----------|---------------|--------------------|-------------|
-| `v3.2.0 → v4.0.0` | No | Yes | Flutter SDK bumped to `>=3.47.0`; minimum supported OS raised to Android API 24 (7.0) and iOS 15.0; OUDS packages migrated from `flutter/material.dart`/`flutter/cupertino.dart` to the standalone `material_ui`/`cupertino_ui` packages; typography `color` replaced by `colorBuilder` (breaking); list/card item text fields now take `OudsListItemText` with rich text (Markdown) and colored text support (breaking) |
+| `v3.2.0 → v4.0.0` | No | Yes | Flutter SDK bumped to `>=3.47.0`; minimum supported OS raised to Android API 24 (7.0) and iOS 15.0; OUDS packages migrated from `flutter/material.dart`/`flutter/cupertino.dart` to the standalone `material_ui`/`cupertino_ui` packages; deprecated button loading, chip avatar/content-description, and link layout/icon APIs removed (breaking); typography `color` replaced by `colorBuilder` (breaking); list/card item text fields now take `OudsListItemText` with rich text (Markdown) and colored text support (breaking) |
 | `v3.1.0 → v3.2.0` | Partial | Yes | List item icon slots (`OudsListItemLeadingIcon`, `OudsListItemTrailingIcon`, `OudsSmallListItemLeadingIcon`, `OudsSmallListItemTrailingIcon`) no longer accept the `Accent` status (breaking, use `Neutral` with a custom icon); `OudsListItemLeadingText`/`LeadingFlag`/`LeadingAvatar`/`TrailingFlag`/`TrailingAvatar` slots removed in favor of `OudsListItemLeadingContent`/`OudsListItemTrailingContent` (breaking, flag/avatar back in v1.0); non-breaking list item additions: `labelContent`, `belowTextContent`/`bottomContent`, small-item badge/tag trailing, `skeleton` parameter, async image slot `.provider` with `placeholder` |
 | `v2.1.0 → v3.0.0` | No | Yes | Shared `OudsIcon` type replacing `OudsLinkIcon`/`OudsChipIcon`/`OudsTextInputPrefixIcon`/`OudsControlItemIcon` (breaking) across `OudsButton`, `OudsLink`, `OudsFilterChip`, `OudsSuggestionChip`, `OudsCheckboxItem`, `OudsRadioButtonItem`, `OudsSwitchButtonItem`, typed `OudsTextInput`/`OudsPhoneNumberInput` prefix/suffix icons; `OudsProgressIndicator` — `semanticLabel` → `semanticsLabel`, helper text API refactored, `left`/`right` → `start`/`end` (breaking); `OudsIconStatus.Neutral`/`Accent` gained `tinted`/`backgroundColor`/`semanticsLabel` (non-breaking); `Link` v2.4.0, icon pack v2.3.0, `OudsListItem` (new component), typography tokens |
 | `v2.0.0 → v2.1.0` | Full | No | `OudsNavigationButton`, `OudsCircularProgressIndicator`, `OudsLinearProgressIndicator`, tokens v2.6.0 |
@@ -777,6 +777,25 @@ Flutter 3.47 decouples Material (and Cupertino) from the core SDK into standalon
 - Replace `GlobalMaterialLocalizations.delegate` / `GlobalCupertinoLocalizations.delegate` / `GlobalWidgetsLocalizations.delegate` (from `flutter_localizations`) with `...GlobalMaterialLocalizations.delegates` from `material_ui` — `flutter_localizations` still depends on the legacy `flutter/material.dart` and causes an ambiguous `GlobalMaterialLocalizations` import otherwise.
 - Replace `GetMaterialApp` (GetX) or any other third-party app-root widget still tied to `flutter/material.dart` with the plain `MaterialApp` from `material_ui`, restoring GetX's imperative navigation via `navigatorKey: Get.key` and `navigatorObservers: [GetObserver()]`. There is no compatibility bridge for a legacy app root hosting modern `material_ui` children — `MaterialUiCompatibilityBridge` only supports the reverse (modern root, legacy child subtree).
 - For other unmigrated third-party packages, wrap only their specific widget subtrees with `MaterialUiCompatibilityBridge` instead of replacing your whole app root.
+
+---
+
+#### 3.3.-0.4 Deprecated component APIs removed (`v3.2.0 → v4.0.0`)
+
+Previously deprecated parameters and types are now removed from `ouds_core`.
+Update remaining usage before upgrading:
+
+- Replace `loader: Loader(...)` on `OudsButton`/`OudsNavigationButton` with
+  `isLoading: true` or `false`. Loading progress values are no longer supported.
+- Replace `OudsLink(layout: ...)` and the default constructor's `icon` with
+  `OudsLink.previous`, `.next`, `.external`, or `.icon`. The default
+  `OudsLink` constructor is text-only; `.icon` takes an `OudsIcon`.
+- Replace chip `avatar` parameters with `.icon` constructors and move
+  `contentDescription` to `OudsIcon(semanticsLabel: ...)`.
+- Replace the internal `OudsListItemAssetBuilder.buildFlag` helper with
+  `OudsFlag(countryCode)`.
+
+**Impact**: Medium (breaking — old calls no longer compile)
 
 ---
 

@@ -203,29 +203,6 @@ class OudsListItemAssetBuilder {
     );
   }
 
-  /// Builds a medium flag image with fixed radius and token-defined dimensions.
-  ///
-  /// @Deprecated Use [OudsFlag] directly instead.
-  /// This method will be removed when [countries.dart] is deleted.
-  @Deprecated(
-    'Use OudsFlag(countryCode) instead. '
-    'This method will be removed together with countries.dart.',
-  )
-  static Widget buildFlag(BuildContext context, ImageProvider asset) {
-    final tokens = OudsTheme.of(context)
-        .componentsTokens(context)
-        .controlListItem;
-    return ClipRRect(
-      borderRadius: BorderRadius.circular(2),
-      child: Image(
-        image: asset,
-        width: tokens.sizeAssetMedium,
-        height: tokens.sizeFlagHeight,
-        fit: BoxFit.cover,
-      ),
-    );
-  }
-
   //   final resolvedSize = size.value(context);
   //   return SizedBox(
   //     width: resolvedSize,
