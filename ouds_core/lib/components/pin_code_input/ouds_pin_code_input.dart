@@ -445,6 +445,9 @@ class _OudsPinCodeInputState extends State<OudsPinCodeInput>
         : widget.helperText != null
         ? widget.helperText!
         : '';
+    final accessibleHintSemanticText = MarkdownSpanBuilder.toPlainText(
+      hintSemanticText,
+    );
     final currentText = _hiddenController.text;
     final semanticsLabel = isError
         ? '${l10n?.core_pinCodeInput_pinCode_label_a11y(digitsCount)},${l10n?.core_common_error_a11y}'
@@ -506,7 +509,7 @@ class _OudsPinCodeInputState extends State<OudsPinCodeInput>
                 : () => _hiddenFocusNode.requestFocus(),
             onLongPress: isSkeletonVisible ? null : _pasteFromClipboard,
             child: Semantics(
-              hint: isSkeletonVisible ? null : hintSemanticText,
+              hint: isSkeletonVisible ? null : accessibleHintSemanticText,
               label: isSkeletonVisible ? null : semanticsLabel,
               child: Row(
                 mainAxisAlignment:
