@@ -117,7 +117,6 @@ class _OudsCardSurfaceState extends State<OudsCardSurface> {
                 focused: focused,
                 hovered: hovered,
                 backgroundColor: widget.backgroundColor,
-                alternativeBackground: widget.alternativeBackground,
               );
 
           final surfaceShape = shape.copyWith(
@@ -137,6 +136,7 @@ class _OudsCardSurfaceState extends State<OudsCardSurface> {
             widget.style,
             enabled,
             widget.alternativeBackground,
+            widget.onBackgroundColor,
           );
 
           final content = ExcludeFocus(
@@ -214,9 +214,9 @@ class _OudsCardSurfaceState extends State<OudsCardSurface> {
                       child: Container(
                         decoration: BoxDecoration(
                           border: OudsBorder().borderAll(
-                            color: OudsTheme.of(
-                              context,
-                            ).colorScheme(context).borderFocusInset,
+                            color: OudsTheme.of(context)
+                                .colorScheme(context)
+                                .borderFocusInset,
                             width: theme.borderTokens.widthFocusInset,
                           ),
                           borderRadius: cardBorderRadius,

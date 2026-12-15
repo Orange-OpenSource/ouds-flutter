@@ -13,6 +13,7 @@
 library;
 
 import 'package:material_ui/material_ui.dart';
+import 'package:ouds_core/components/card/internal/ouds_card_on_background_color.dart';
 import 'package:ouds_core/components/card/internal/ouds_card_style.dart';
 import 'package:ouds_theme_contract/config/ouds_theme_config_model.dart';
 import 'package:ouds_theme_contract/ouds_theme.dart';
@@ -32,7 +33,6 @@ class OudsCardModifier {
     required bool focused,
     required bool hovered,
     required bool backgroundColor,
-    required bool alternativeBackground,
   }) {
     final colors = OudsTheme.of(context).colorScheme(context);
     if (style == OudsCardStyle.outlined) {
@@ -55,7 +55,7 @@ class OudsCardModifier {
       return (
         borderColor: null,
         overlayColor: !enabled
-            ? (alternativeBackground ? colors.actionSupportDisabled : null)
+            ? null
             : loading
             ? colors.actionSupportLoading
             : pressed
@@ -64,8 +64,6 @@ class OudsCardModifier {
             ? colors.actionSupportFocus
             : hovered
             ? colors.actionSupportHover
-            : alternativeBackground
-            ? colors.actionSupportEnabled
             : null,
       );
     }
@@ -92,12 +90,26 @@ class OudsCardModifier {
     OudsCardStyle style,
     bool enabled,
     bool alternativeBackground,
+    OudsCardOnBackgroundColor? onBackgroundColor,
   ) {
     if (style == OudsCardStyle.elevated) {
-      final cardTokens = OudsTheme.of(context).componentsTokens(context).card;
-      return enabled
+      final theme = OudsTheme.of(context);
+      final colors = theme.colorScheme(context);
+      final cardTokens = theme.componentsTokens(context).card;
+      final cardColor = alternativeBackground
+          ? enabled
+                ? colors.actionSupportEnabled
+                : colors.actionSupportDisabled
+          : enabled
           ? cardTokens.colorBgElevatedEnabled
           : cardTokens.colorBgElevatedDisabled;
+      final backgroundColor =
+          (onBackgroundColor ?? OudsCardOnBackgroundColor.defaultColor)
+              .getValue(context);
+
+      // Blend translucent elevated colors onto the actual background.
+      // This keeps the surface opaque so elevated shadows stay outside it.
+      return Color.alphaBlend(cardColor, backgroundColor);
     }
     return Colors.transparent;
   }

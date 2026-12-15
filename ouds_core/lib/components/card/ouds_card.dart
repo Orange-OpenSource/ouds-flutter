@@ -136,7 +136,8 @@ class OudsCard extends StatelessWidget {
   /// The background color on which the elevated card is displayed among [OudsCardOnBackgroundColor].
   final OudsCardOnBackgroundColor? onBackgroundColor;
 
-  /// Controls the display of the alternative color background which provide a different visual appearance. Defaults to `false`.
+  /// Whether to use the alternative action-support background, composited over
+  /// [onBackgroundColor]. Defaults to `false`.
   final bool alternativeBackground;
 
   @override

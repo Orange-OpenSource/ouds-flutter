@@ -11,7 +11,10 @@
  * //
  */
 
+import 'dart:convert';
+
 import 'package:material_ui/material_ui.dart';
+import 'package:ouds_flutter_demo/l10n/app_localizations.dart';
 import 'package:ouds_flutter_demo/ui/components/card/card_customization.dart';
 import 'package:ouds_flutter_demo/ui/components/card/card_enum.dart';
 
@@ -30,10 +33,14 @@ class CardCodeGenerator {
     };
 
     final properties = <String>[
+      if (actionCard)
+        'semanticsLabel: ${jsonEncode(context.l10n.app_components_card_actionCard_semantics_a11y)}',
       if (actionCard) 'onPressed: () {}',
       if (!state.enabled) 'enabled: false',
       if (style == CardStyleEnum.filled && !state.coloredBackground)
         'backgroundColor: false',
+      if (style == CardStyleEnum.elevated)
+        'onBackgroundColor: OudsCardOnBackgroundColor.${state.onBackgroundColor.name}',
       if (style == CardStyleEnum.elevated && state.alternativeBackground)
         'alternativeBackground: true',
       if (style == CardStyleEnum.filled && state.divider) 'divider: true',

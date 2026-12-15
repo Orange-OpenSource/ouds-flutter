@@ -183,6 +183,7 @@ class _CardDemo extends StatelessWidget {
         semanticsLabel: semanticsLabel,
         onPressed: () {},
         enabled: state.enabled,
+        onBackgroundColor: state.onBackgroundColor,
         alternativeBackground: state.alternativeBackground,
         divider: state.divider,
         loader: loader,
@@ -216,6 +217,7 @@ class _CardDemo extends StatelessWidget {
       ),
       CardStyleEnum.elevated => OudsCard.elevated(
         enabled: state.enabled,
+        onBackgroundColor: state.onBackgroundColor,
         alternativeBackground: state.alternativeBackground,
         divider: state.divider,
         skeleton: skeleton,

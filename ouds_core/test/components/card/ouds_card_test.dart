@@ -7,6 +7,7 @@
 // or see the "LICENSE" file for more details.
 
 import 'dart:ui';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/semantics.dart';
 import 'package:flutter/services.dart';
@@ -236,18 +237,25 @@ void main() {
           final cardTokens = OudsTheme.of(context)
               .componentsTokens(context)
               .card;
-          final expectedColor = enabled
+          final cardColor = enabled
               ? cardTokens.colorBgElevatedEnabled
               : cardTokens.colorBgElevatedDisabled;
+          final backgroundColor = OudsCardOnBackgroundColor.defaultColor
+              .getValue(context);
 
-          expect(_surface(tester).color, expectedColor);
+          expect(
+            _surface(tester).color,
+            Color.alphaBlend(cardColor, backgroundColor),
+          );
           expect(find.text('Plan'), findsOneWidget);
           expect(
             find.descendant(
               of: find.byType(OudsCardSurface),
               matching: find.byWidgetPredicate(
                 (widget) =>
-                    widget is ColoredBox && widget.color == expectedColor,
+                    widget is ColoredBox &&
+                    widget.color ==
+                        Color.alphaBlend(cardColor, backgroundColor),
               ),
             ),
             findsNothing,
@@ -255,6 +263,43 @@ void main() {
         }
       },
     );
+
+    testWidgets('alternative elevated background blends over selected color', (
+      tester,
+    ) async {
+      for (final enabled in [true, false]) {
+        await tester.pumpWidget(
+          _host(
+            OudsCard.elevated(
+              enabled: enabled,
+              alternativeBackground: true,
+              onBackgroundColor: OudsCardOnBackgroundColor.backgroundSecondary,
+              child: const SizedBox(height: 48),
+            ),
+          ),
+        );
+
+        final context = tester.element(find.byType(OudsCard));
+        final colors = OudsTheme.of(context).colorScheme(context);
+        final alternativeColor = enabled
+            ? colors.actionSupportEnabled
+            : colors.actionSupportDisabled;
+        expect(
+          _surface(tester).color,
+          Color.alphaBlend(alternativeColor, colors.bgSecondary),
+        );
+        expect(
+          find.descendant(
+            of: find.byType(OudsCardSurface),
+            matching: find.byWidgetPredicate(
+              (widget) =>
+                  widget is ColoredBox && widget.color == alternativeColor,
+            ),
+          ),
+          findsNothing,
+        );
+      }
+    });
 
     testWidgets('disabled card disables control items', (tester) async {
       var changes = 0;
@@ -794,8 +839,10 @@ void main() {
           expect(material.color, switch (style) {
             OudsCardStyle.filled ||
             OudsCardStyle.outlined => Colors.transparent,
-            OudsCardStyle.elevated =>
+            OudsCardStyle.elevated => Color.alphaBlend(
               theme.componentsTokens(context).card.colorBgElevatedEnabled,
+              OudsCardOnBackgroundColor.defaultColor.getValue(context),
+            ),
           });
           final shape = material.shape! as RoundedRectangleBorder;
           expect(
@@ -892,18 +939,15 @@ void main() {
           ),
         );
 
-        final boxContext = tester.element(find.byType(OudsColoredBox));
-        final inverseLow = OudsTheme.of(boxContext)
-            .colorScheme(boxContext)
-            .bgInverseLow;
         final cardContext = tester.element(find.byType(OudsCard));
+        final inverseLow = OudsCardOnBackgroundColor.backgroundInverseLow
+            .getValue(cardContext);
         final token = OudsTheme.of(cardContext)
             .componentsTokens(cardContext)
             .card
             .colorBgElevatedEnabled;
         expect(OudsTheme.modeOf(cardContext), ThemeMode.dark);
-        expect(inverseLow, isNotNull);
-        expect(_surface(tester).color, token);
+        expect(_surface(tester).color, Color.alphaBlend(token, inverseLow));
       },
     );
 
