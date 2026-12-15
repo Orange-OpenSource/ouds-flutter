@@ -55,12 +55,12 @@
     <section class="multi-line-signature">
       const
       <span class="name ">OudsListItem</span>(<wbr>{<ol class="parameter-list"> <li><span class="parameter" id="param-key"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/foundation/Key-class.html">Key</a>?</span> <span class="parameter-name">key</span>, </span></li>
-<li><span class="parameter" id="param-label"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">label</span>, </span></li>
+<li><span class="parameter" id="param-label"><span>required</span> <span class="type-annotation"><a href="../../components_list_item_ouds_list_item/OudsListItemText-class.html">OudsListItemText</a></span> <span class="parameter-name">label</span>, </span></li>
 <li><span class="parameter" id="param-size"><span class="type-annotation"><a href="../../components_list_item_ouds_list_item/OudsListItemSize.html">OudsListItemSize</a></span> <span class="parameter-name">size</span> = <span class="default-value">OudsListItemSize.defaultSize</span>, </span></li>
 <li><span class="parameter" id="param-contentAlignment"><span class="type-annotation"><a href="../../components_list_item_ouds_list_item/OudsListItemContentAlignment.html">OudsListItemContentAlignment</a></span> <span class="parameter-name">contentAlignment</span> = <span class="default-value">OudsListItemDefaults.contentAlignment</span>, </span></li>
-<li><span class="parameter" id="param-overline"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">overline</span>, </span></li>
-<li><span class="parameter" id="param-extraLabel"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">extraLabel</span>, </span></li>
-<li><span class="parameter" id="param-description"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">description</span>, </span></li>
+<li><span class="parameter" id="param-overline"><span class="type-annotation"><a href="../../components_list_item_ouds_list_item/OudsListItemText-class.html">OudsListItemText</a>?</span> <span class="parameter-name">overline</span>, </span></li>
+<li><span class="parameter" id="param-extraLabel"><span class="type-annotation"><a href="../../components_list_item_ouds_list_item/OudsListItemText-class.html">OudsListItemText</a>?</span> <span class="parameter-name">extraLabel</span>, </span></li>
+<li><span class="parameter" id="param-description"><span class="type-annotation"><a href="../../components_list_item_ouds_list_item/OudsListItemText-class.html">OudsListItemText</a>?</span> <span class="parameter-name">description</span>, </span></li>
 <li><span class="parameter" id="param-belowTextContent"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/Widget-class.html">Widget</a></span> <span class="parameter-name">belowTextContent</span>(<ol class="parameter-list single-line"> <li><span class="parameter" id="param-context"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/BuildContext-class.html">BuildContext</a></span> <span class="parameter-name">context</span>, </span></li>
 <li><span class="parameter" id="param-state"><span class="type-annotation">OudsListItemControlState</span> <span class="parameter-name">state</span></span></li>
 </ol>)?, </span></li>
@@ -72,7 +72,7 @@
 <li><span class="parameter" id="param-divider"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">divider</span> = <span class="default-value">true</span>, </span></li>
 <li><span class="parameter" id="param-background"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">background</span> = <span class="default-value">false</span>, </span></li>
 <li><span class="parameter" id="param-decoration"><span class="type-annotation">OudsListItemDecoration?</span> <span class="parameter-name">decoration</span>, </span></li>
-<li><span class="parameter" id="param-helperText"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">helperText</span>, </span></li>
+<li><span class="parameter" id="param-helperText"><span class="type-annotation"><a href="../../components_list_item_ouds_list_item/OudsListItemText-class.html">OudsListItemText</a>?</span> <span class="parameter-name">helperText</span>, </span></li>
 <li><span class="parameter" id="param-boldLabel"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">boldLabel</span> = <span class="default-value">false</span>, </span></li>
 <li><span class="parameter" id="param-enable"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">enable</span> = <span class="default-value">true</span>, </span></li>
 <li><span class="parameter" id="param-onTap"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-ui/VoidCallback.html">VoidCallback</a>?</span> <span class="parameter-name">onTap</span>, </span></li>
@@ -84,7 +84,7 @@
     </section>
     
 <section class="desc markdown">
-  <p>Creates an OUDS list item with a plain text <code>label</code>.</p>
+  <p>Creates an OUDS list item with a text <code>label</code>.</p>
 </section>
 
 
@@ -93,7 +93,7 @@
   <h2><span>Implementation</span></h2>
   <pre class="language-dart"><code class="language-dart">const OudsListItem({
   super.key,
-  required String label,
+  required OudsListItemText label,
   this.size = OudsListItemSize.defaultSize,
   this.contentAlignment = OudsListItemDefaults.contentAlignment,
   this.overline,
