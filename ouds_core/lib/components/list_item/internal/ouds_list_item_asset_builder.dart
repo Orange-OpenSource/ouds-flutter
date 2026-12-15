@@ -176,9 +176,9 @@ class OudsListItemAssetBuilder {
     required OudsListItemImageFormat format,
     required bool rounded,
   }) {
-    final backgroundColor = OudsTheme.of(
-      context,
-    ).colorScheme(context).surfaceBrandPrimary;
+    final backgroundColor = OudsTheme.of(context)
+        .colorScheme(context)
+        .surfaceBrandPrimary;
 
     if (provider != null) {
       return _buildAsyncImage(

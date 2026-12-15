@@ -18,16 +18,74 @@ import 'package:flutter/gestures.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:ouds_theme_contract/ouds_theme.dart';
 
+/// Restricts standard list/card text fields to literal text or strong emphasis.
+///
+/// Kept around individual Typography widgets so custom content slots and other
+/// components retain their existing Markdown behavior.
+class ListItemMarkdownScope extends InheritedWidget {
+  const ListItemMarkdownScope({
+    super.key,
+    required this.allowStrong,
+    this.colorBuilder,
+    required super.child,
+  });
+
+  final bool allowStrong;
+
+  /// When non-null, applies this color to every span, ignoring field and
+  /// segment colors (used for disabled items and uncolored helper text).
+  /// Resolved lazily against the rendering text widget's own context.
+  final Color Function(BuildContext context)? colorBuilder;
+
+  @override
+  bool updateShouldNotify(ListItemMarkdownScope oldWidget) =>
+      allowStrong != oldWidget.allowStrong ||
+      colorBuilder != oldWidget.colorBuilder;
+}
+
 /// A lightweight markdown span builder for Flutter `RichText`.
 ///
 /// Supported syntax:
 /// - `**bold**`
 /// - `__**underline bold**__`
+/// - `~~strikethrough~~`
 /// - `[link](https://example.com)`
 ///
 /// This is not a full markdown parser. It is intended for simple styling
 /// and inline links in lightweight text content.
 class MarkdownSpanBuilder {
+  static final _boldPattern = RegExp(r'(\*\*.*?\*\*)');
+
+  static final _richTextPattern = RegExp(
+    r'(__\*\*.*?\*\*__)|'
+    r'(\*\*.*?\*\*)|'
+    r'(~~.*?~~)|'
+    r'(\[.*?\]\(.*?\))',
+  );
+
+  /// Returns the text represented by the supported inline markup.
+  /// Also omits paired `__` delimiters from screen-reader announcements.
+  ///
+  /// ```dart
+  /// MarkdownSpanBuilder.toPlainText('A **bold** word'); // 'A bold word'
+  /// ```
+  static String toPlainText(String text) {
+    final plainText = text.replaceAllMapped(_richTextPattern, (match) {
+      final token = match.group(0)!;
+      if (token.startsWith('__**')) {
+        return token.substring(4, token.length - 4);
+      }
+      if (token.startsWith('[')) {
+        return token.substring(1, token.indexOf(']('));
+      }
+      return token.substring(2, token.length - 2);
+    });
+    return plainText.replaceAllMapped(
+      RegExp(r'__(.+?)__'),
+      (match) => match.group(1)!,
+    );
+  }
+
   /// Builds an [InlineSpan] from plain text supporting only bold markdown.
   ///
   /// Supported syntax:
@@ -38,17 +96,21 @@ class MarkdownSpanBuilder {
   /// Parameters:
   /// - [text]: The source text to parse.
   /// - [baseStyle]: The default style applied to all text.
+  /// - [strongStyle]: The complete emphasis style. If omitted, uses [baseStyle]
+  ///   with [FontWeight.bold], preserving the behavior of existing callers.
   ///
   /// Returns:
   /// A tree of [InlineSpan] that can be used in `Text.rich` or `RichText`.
-  static InlineSpan buildBoldOnly(String text, {required TextStyle baseStyle}) {
+  static InlineSpan buildBoldOnly(
+    String text, {
+    required TextStyle baseStyle,
+    TextStyle? strongStyle,
+  }) {
     final spans = <InlineSpan>[];
-
-    final regex = RegExp(r'(\*\*.*?\*\*)');
 
     int currentPosition = 0;
 
-    for (final match in regex.allMatches(text)) {
+    for (final match in _boldPattern.allMatches(text)) {
       if (match.start > currentPosition) {
         spans.add(
           TextSpan(
@@ -63,7 +125,7 @@ class MarkdownSpanBuilder {
       spans.add(
         TextSpan(
           text: matchText.substring(2, matchText.length - 2),
-          style: baseStyle.copyWith(fontWeight: FontWeight.bold),
+          style: strongStyle ?? baseStyle.copyWith(fontWeight: FontWeight.bold),
         ),
       );
 
@@ -84,6 +146,7 @@ class MarkdownSpanBuilder {
   /// Supported syntax:
   /// - `**bold**`
   /// - `__**underline bold**__`
+  /// - `~~strikethrough~~`
   /// - `[link](https://example.com)`
   ///
   /// Link text is rendered with an underline style and can trigger [onLinkTap]
@@ -102,6 +165,10 @@ class MarkdownSpanBuilder {
   /// This function only parses and exposes links through [onLinkTap].
   /// The caller is responsible for handling link opening behavior
   /// (for example with `url_launcher` or an in-app WebView).
+  /// Within [ListItemMarkdownScope], text is literal unless
+  /// [ListItemMarkdownScope.allowStrong] permits `**strong**`, which uses the
+  /// complete Label/Medium/Strong token and retains [baseStyle]'s color.
+  /// Other markers remain visible and no link recognizers are created.
   ///
   /// Example:
   /// onLinkTap: (link) async {
@@ -115,18 +182,29 @@ class MarkdownSpanBuilder {
     void Function(String url)? onLinkTap,
   }) {
     final theme = OudsTheme.of(context);
+    final listItemScope = context
+        .dependOnInheritedWidgetOfExactType<ListItemMarkdownScope>();
+    if (listItemScope != null) {
+      final scopeColor = listItemScope.colorBuilder?.call(context);
+      final style = scopeColor == null
+          ? baseStyle
+          : baseStyle.copyWith(color: scopeColor);
+      if (!listItemScope.allowStrong) {
+        return TextSpan(text: text, style: style);
+      }
+      return buildBoldOnly(
+        text,
+        baseStyle: style,
+        strongStyle: theme.typographyTokens
+            .typeLabelStrongMedium(context)
+            .copyWith(color: style.color),
+      );
+    }
     final spans = <InlineSpan>[];
-
-    final regex = RegExp(
-      r'(__\*\*.*?\*\*__)|' // underline bold
-      r'(\*\*.*?\*\*)|' // bold
-      r'(~~.*?~~)|' // line through
-      r'(\[.*?\]\(.*?\))', // link
-    );
 
     int currentPosition = 0;
 
-    for (final match in regex.allMatches(text)) {
+    for (final match in _richTextPattern.allMatches(text)) {
       if (match.start > currentPosition) {
         spans.add(
           TextSpan(

@@ -242,6 +242,9 @@ class _OudsPasswordInputState extends State<OudsPasswordInput> {
     final helperText = isError
         ? widget.decoration.errorText
         : widget.decoration.helperText ?? "";
+    final accessibleHelperText = helperText == null
+        ? null
+        : MarkdownSpanBuilder.toPlainText(helperText);
 
     return OudsSkeletonLayout(
       visible: widget.skeleton,
@@ -299,7 +302,7 @@ class _OudsPasswordInputState extends State<OudsPasswordInput> {
                     Flexible(
                       fit: FlexFit.loose,
                       child: Semantics(
-                        hint: helperText,
+                        hint: accessibleHelperText,
                         child:
                             widget.readOnly == true ||
                                 (widget.decoration.loader != null && _isTyping)

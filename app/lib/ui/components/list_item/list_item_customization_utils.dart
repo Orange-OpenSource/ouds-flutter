@@ -28,6 +28,7 @@ import 'package:ouds_core/components/list_item/ouds_small_card_item.dart';
 import 'package:ouds_core/components/list_item/ouds_small_list_item.dart';
 import 'package:ouds_core/components/list_item/trailing/ouds_list_item_trailing.dart';
 import 'package:ouds_core/components/tag/ouds_tag.dart';
+import 'package:ouds_core/components/typography/ouds_annotated_text.dart';
 import 'package:ouds_flutter_demo/l10n/app_localizations.dart';
 import 'package:ouds_flutter_demo/ui/components/badge/badge_customization_utils.dart';
 import 'package:ouds_flutter_demo/ui/components/badge/badge_enum.dart';
@@ -455,6 +456,21 @@ class ListItemCustomizationUtils {
     );
   }
 
+  /// Explains API-only rich text support above the text controls.
+  static Widget buildRichTextAlert(BuildContext context) {
+    final spaces = OudsTheme.of(context).spaceScheme(context);
+    return Padding(
+      padding: EdgeInsets.symmetric(
+        horizontal: spaces.fixedSmall,
+        vertical: spaces.fixedSmall,
+      ),
+      child: OudsAlertMessage(
+        label: context.l10n.app_components_listItem_richTextApi_tech,
+        status: Info(),
+      ),
+    );
+  }
+
   /// Builds demo content for leading/trailing content slots.
   ///
   /// Displays a colored box with "Content" text, adapting to the control state.
@@ -521,7 +537,49 @@ class ListItemCustomizationUtils {
     };
   }
 
+  /// Status colors resolved lazily from the rendering text's own context so
+  /// each preview box (see LightDarkBox) shows its own theme mode variant.
+  static Color? _statusNegative(BuildContext context) =>
+      OudsTheme.of(context).colorScheme(context).contentStatusNegative;
+
+  static Color? _statusPositive(BuildContext context) =>
+      OudsTheme.of(context).colorScheme(context).contentStatusPositive;
+
+  static Color? _statusAccent(BuildContext context) =>
+      OudsTheme.of(context).colorScheme(context).contentStatusAccent;
+
+  static Color? _statusWarning(BuildContext context) =>
+      OudsTheme.of(context).colorScheme(context).contentStatusWarning;
+
+  /// Builds the demo label, optionally colored with the negative status color.
+  static OudsListItemText _labelText(String value, bool colored) => colored
+      ? OudsListItemText.rich(
+          text: buildOudsAnnotatedText(
+            (builder) =>
+                builder.withColor(_statusNegative, () => builder.append(value)),
+          ),
+        )
+      : OudsListItemText(text: value);
+
   /// Converts blank text input to `null` so optional fields stay omitted.
+  /// When [colorBuilder] is provided, the color is resolved lazily from the
+  /// rendered text's context, following the active theme of its preview box.
+  static OudsListItemText? _optionalText(
+    String value, {
+    Color? Function(BuildContext context)? colorBuilder,
+  }) {
+    final text = emptyToNull(value);
+    if (text == null) return null;
+    if (colorBuilder == null) return OudsListItemText(text: text);
+    return OudsListItemText.rich(
+      text: buildOudsAnnotatedText(
+        (builder) =>
+            builder.withColor(colorBuilder, () => builder.append(text)),
+      ),
+    );
+  }
+
+  /// Converts blank input to `null` and trims nonempty input.
   static String? emptyToNull(String value) {
     final trimmed = value.trim();
     return trimmed.isEmpty ? null : trimmed;
@@ -555,14 +613,23 @@ class ListItemCustomizationUtils {
       themeController,
     );
     return _listItem(
-      label: state.label,
+      label: _labelText(state.label, state.coloredText),
       labelContent: state.labelContentEnabled
           ? (context, controlState) => _buildLabelContent(context, controlState)
           : null,
       contentAlignment: getContentAlignment(state.contentAlignment),
-      overline: emptyToNull(state.overline),
-      extraLabel: emptyToNull(state.extraLabel),
-      description: emptyToNull(state.description),
+      overline: _optionalText(
+        state.overline,
+        colorBuilder: state.coloredText ? _statusPositive : null,
+      ),
+      extraLabel: _optionalText(
+        state.extraLabel,
+        colorBuilder: state.coloredText ? _statusAccent : null,
+      ),
+      description: _optionalText(
+        state.description,
+        colorBuilder: state.coloredText ? _statusWarning : null,
+      ),
       leading: getLeading(
         context,
         state.leading,
@@ -588,7 +655,7 @@ class ListItemCustomizationUtils {
       ),
       divider: state.divider,
       background: state.background,
-      helperText: emptyToNull(state.helperText),
+      helperText: _optionalText(state.helperText),
       boldLabel: state.boldLabel,
       enable: state.enable,
       onTap: () {},
@@ -607,18 +674,18 @@ class ListItemCustomizationUtils {
   /// Builds an [OudsListItem], selecting the plain-label constructor or the
   /// mutually exclusive [OudsListItem.labelContent] constructor.
   static OudsListItem _listItem({
-    required String label,
+    required OudsListItemText label,
     Widget Function(BuildContext context, OudsListItemControlState state)?
     labelContent,
     required OudsListItemContentAlignment contentAlignment,
-    String? overline,
-    String? extraLabel,
-    String? description,
+    OudsListItemText? overline,
+    OudsListItemText? extraLabel,
+    OudsListItemText? description,
     OudsListItemLeading? leading,
     OudsListItemTrailing? trailing,
     required bool divider,
     required bool background,
-    String? helperText,
+    OudsListItemText? helperText,
     required bool boldLabel,
     required bool enable,
     VoidCallback? onTap,
@@ -729,9 +796,12 @@ class ListItemCustomizationUtils {
       themeController,
     );
     return OudsSmallListItem(
-      label: state.label,
+      label: _labelText(state.label, state.coloredText),
       contentAlignment: getContentAlignment(state.contentAlignment),
-      description: emptyToNull(state.description),
+      description: _optionalText(
+        state.description,
+        colorBuilder: state.coloredText ? _statusWarning : null,
+      ),
       leading: getSmallLeading(
         state.leading,
         leadingIconStatus,
@@ -753,7 +823,7 @@ class ListItemCustomizationUtils {
       ),
       divider: state.divider,
       background: state.background,
-      helperText: emptyToNull(state.helperText),
+      helperText: _optionalText(state.helperText),
       boldLabel: state.boldLabel,
       enable: state.enable,
       onTap: () {},
@@ -782,14 +852,23 @@ class ListItemCustomizationUtils {
       themeController,
     );
     return _listItem(
-      label: state.label,
+      label: _labelText(state.label, state.coloredText),
       labelContent: state.labelContentEnabled
           ? (context, controlState) => _buildLabelContent(context, controlState)
           : null,
       contentAlignment: getContentAlignment(state.contentAlignment),
-      overline: emptyToNull(state.overline),
-      extraLabel: emptyToNull(state.extraLabel),
-      description: emptyToNull(state.description),
+      overline: _optionalText(
+        state.overline,
+        colorBuilder: state.coloredText ? _statusPositive : null,
+      ),
+      extraLabel: _optionalText(
+        state.extraLabel,
+        colorBuilder: state.coloredText ? _statusAccent : null,
+      ),
+      description: _optionalText(
+        state.description,
+        colorBuilder: state.coloredText ? _statusWarning : null,
+      ),
       leading: getLeading(
         context,
         state.leading,
@@ -815,7 +894,7 @@ class ListItemCustomizationUtils {
       ),
       divider: state.divider,
       background: state.background,
-      helperText: emptyToNull(state.helperText),
+      helperText: _optionalText(state.helperText),
       boldLabel: state.boldLabel,
       enable: state.enable,
       edgeToEdge: state.edgeToEdge,
@@ -848,9 +927,12 @@ class ListItemCustomizationUtils {
       themeController,
     );
     return OudsSmallListItem(
-      label: state.label,
+      label: _labelText(state.label, state.coloredText),
       contentAlignment: getContentAlignment(state.contentAlignment),
-      description: emptyToNull(state.description),
+      description: _optionalText(
+        state.description,
+        colorBuilder: state.coloredText ? _statusWarning : null,
+      ),
       leading: getSmallLeading(
         state.leading,
         leadingIconStatus,
@@ -872,7 +954,7 @@ class ListItemCustomizationUtils {
       ),
       divider: state.divider,
       background: state.background,
-      helperText: emptyToNull(state.helperText),
+      helperText: _optionalText(state.helperText),
       boldLabel: state.boldLabel,
       enable: state.enable,
       edgeToEdge: state.edgeToEdge,
@@ -1088,14 +1170,23 @@ class ListItemCustomizationUtils {
             _buildLabelContent(context, controlState),
         contentAlignment: contentAlignment,
         decoration: decoration,
-        overline: emptyToNull(state.overline),
-        extraLabel: emptyToNull(state.extraLabel),
-        description: emptyToNull(state.description),
+        overline: _optionalText(
+          state.overline,
+          colorBuilder: state.coloredText ? _statusPositive : null,
+        ),
+        extraLabel: _optionalText(
+          state.extraLabel,
+          colorBuilder: state.coloredText ? _statusAccent : null,
+        ),
+        description: _optionalText(
+          state.description,
+          colorBuilder: state.coloredText ? _statusWarning : null,
+        ),
         belowTextContent: belowTextContent,
         leading: leading,
         trailing: trailing,
         bottomContent: bottomContent,
-        helperText: emptyToNull(state.helperText),
+        helperText: _optionalText(state.helperText),
         boldLabel: state.boldLabel,
         enable: state.enable,
         onTap: state.clickable ? () {} : null,
@@ -1104,17 +1195,26 @@ class ListItemCustomizationUtils {
       );
     }
     return OudsCardItem(
-      label: state.label,
+      label: _labelText(state.label, state.coloredText),
       contentAlignment: contentAlignment,
       decoration: decoration,
-      overline: emptyToNull(state.overline),
-      extraLabel: emptyToNull(state.extraLabel),
-      description: emptyToNull(state.description),
+      overline: _optionalText(
+        state.overline,
+        colorBuilder: state.coloredText ? _statusPositive : null,
+      ),
+      extraLabel: _optionalText(
+        state.extraLabel,
+        colorBuilder: state.coloredText ? _statusAccent : null,
+      ),
+      description: _optionalText(
+        state.description,
+        colorBuilder: state.coloredText ? _statusWarning : null,
+      ),
       belowTextContent: belowTextContent,
       leading: leading,
       trailing: trailing,
       bottomContent: bottomContent,
-      helperText: emptyToNull(state.helperText),
+      helperText: _optionalText(state.helperText),
       boldLabel: state.boldLabel,
       enable: state.enable,
       onTap: state.clickable ? () {} : null,
@@ -1142,9 +1242,12 @@ class ListItemCustomizationUtils {
       themeController,
     );
     return OudsSmallCardItem(
-      label: state.label,
+      label: _labelText(state.label, state.coloredText),
       contentAlignment: getContentAlignment(state.contentAlignment),
-      description: emptyToNull(state.description),
+      description: _optionalText(
+        state.description,
+        colorBuilder: state.coloredText ? _statusWarning : null,
+      ),
       leading: getSmallLeading(
         state.leading,
         leadingIconStatus,
@@ -1164,7 +1267,7 @@ class ListItemCustomizationUtils {
         state,
         themeController,
       ),
-      helperText: emptyToNull(state.helperText),
+      helperText: _optionalText(state.helperText),
       boldLabel: state.boldLabel,
       enable: state.enable,
       onTap: state.clickable ? () {} : null,
