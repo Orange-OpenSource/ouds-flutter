@@ -78,10 +78,11 @@ class _OudsCardSurfaceState extends State<OudsCardSurface> {
     // A nested card cannot re-enable the content of a disabled parent.
     final contentEnabled = enabled && OudsCardScope.enabledOf(context);
     _states.update(WidgetState.disabled, !interactive);
+    final cardTokens = theme.componentsTokens(context).card;
     final rounded = OudsThemeConfigModel.of(context)?.card?.rounded ?? false;
     final radius = rounded
-        ? theme.borderTokens.radiusLarge
-        : theme.borderTokens.radiusNone;
+        ? cardTokens.borderRadiusRounded
+        : cardTokens.borderRadiusDefault;
     final shape = RoundedRectangleBorder(
       borderRadius: BorderRadius.circular(radius),
     );
@@ -252,6 +253,7 @@ class _OudsCardSurfaceState extends State<OudsCardSurface> {
               shape: surfaceShape,
               margin: EdgeInsets.zero,
               semanticContainer: false,
+              clipBehavior: Clip.antiAlias,
               child: cardChild,
             ),
             OudsCardStyle.outlined => Card.outlined(
@@ -261,6 +263,7 @@ class _OudsCardSurfaceState extends State<OudsCardSurface> {
               shape: surfaceShape,
               margin: EdgeInsets.zero,
               semanticContainer: false,
+              clipBehavior: Clip.antiAlias,
               child: cardChild,
             ),
             OudsCardStyle.elevated => Card(
@@ -270,6 +273,7 @@ class _OudsCardSurfaceState extends State<OudsCardSurface> {
               shape: surfaceShape,
               margin: EdgeInsets.zero,
               semanticContainer: false,
+              clipBehavior: Clip.antiAlias,
               child: cardChild,
             ),
           };

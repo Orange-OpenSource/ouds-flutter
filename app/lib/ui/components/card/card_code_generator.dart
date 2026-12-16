@@ -47,7 +47,7 @@ class CardCodeGenerator {
       if (state.skeleton) 'skeleton: OudsSkeleton()',
       if (actionCard && state.loading && !state.skeleton)
         'loader: OudsCardLoader()',
-      'child: /* custom content */',
+      'child: // custom content //',
     ];
 
     return '$component(\n${properties.map((line) => '  $line').join(',\n')}\n)';
