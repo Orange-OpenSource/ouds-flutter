@@ -50,21 +50,6 @@ enum OudsButtonAppearance {
   negative,
 }
 
-///
-/// A circular loading indicator displayed in the button.
-///
-/// param [progress] The loading progress, where 0.0 represents no progress and 1.0 represents full progress.
-///   Values outside of this range are coerced into the range.
-///  Set this value to `null` to display a circular indeterminate progress indicator.
-///
-@Deprecated(
-  "This class is deprecated and will be removed in a future version. Use the isLoading boolean parameter instead.",
-)
-class Loader {
-  final double? progress;
-  Loader({this.progress});
-}
-
 ///The [OudsButtonLayout] defines the layout of the button’s content.
 ///
 /// This enum controls whether the button displays text, an icon, or both.
@@ -190,15 +175,8 @@ enum OudsButtonComponent {
 ///
 class OudsButton extends StatefulWidget {
   final String? label;
-  @Deprecated(
-    'The String type of `icon` is deprecated and will be removed in a future version, use the OudsIcon type instead.',
-  )
   final OudsIcon? icon;
   final VoidCallback? onPressed;
-  @Deprecated(
-    "This parameter is deprecated and will be removed in a future version. Use isLoading instead.",
-  )
-  final Loader? loader;
   final bool? isLoading;
   final OudsButtonAppearance appearance;
   final String? package;
@@ -235,7 +213,6 @@ class OudsButton extends StatefulWidget {
     this.label,
     this.icon,
     this.onPressed,
-    this.loader,
     this.isLoading = false,
     required this.appearance,
     this.package,
@@ -267,7 +244,6 @@ class OudsButton extends StatefulWidget {
     this.label,
     this.icon,
     this.onPressed,
-    this.loader,
     this.isLoading = false,
     required this.appearance,
     this.package,
@@ -290,7 +266,6 @@ class OudsButton extends StatefulWidget {
     required this.appearance,
     this.package,
     this.isFullWidth = false,
-    this.loader,
     this.isLoading = false,
     this.navigationLayout,
     this.semanticsLabel,
@@ -352,8 +327,7 @@ class OudsButton extends StatefulWidget {
        navigationLayout = null,
        tinted = true,
        isLoading = false,
-       loader = null,
-        _size = OudsButtonSize.defaultSize,
+       _size = OudsButtonSize.defaultSize,
        skeleton = false;
 }
 
@@ -428,7 +402,7 @@ class _OudsButtonState extends State<OudsButton> {
       isPressed: _isPressed,
       isHovered: _isHovered,
       isFocused: _isFocused,
-      isLoading: widget.loader != null || widget.isLoading == true,
+      isLoading: widget.isLoading == true,
     );
     final buttonState = buttonStateDeterminer.determineControlState();
     final borderTokens = OudsTheme.of(context).borderTokens;
@@ -1224,10 +1198,6 @@ class OudsNavigationButton extends StatelessWidget {
   final OudsNavigationButtonAppearance appearance;
   final String? label;
   final VoidCallback? onPressed;
-  @Deprecated(
-    "This parameter is deprecated and will be removed in a future version. Use isLoading instead.",
-  )
-  final Loader? loader;
   final bool? isLoading;
   final String? package;
   final bool? isFullWidth;
@@ -1242,7 +1212,6 @@ class OudsNavigationButton extends StatelessWidget {
     required this.layout,
     required this.appearance,
     this.package,
-    this.loader,
     this.isLoading = false,
     this.isFullWidth,
     this.semanticsLabel,
@@ -1271,7 +1240,6 @@ class OudsNavigationButton extends StatelessWidget {
       package: package,
       navigationLayout: layout,
       isFullWidth: isFullWidth,
-      loader: loader,
       isLoading: isLoading,
       semanticsLabel: semanticsLabel,
       skeleton: skeleton,

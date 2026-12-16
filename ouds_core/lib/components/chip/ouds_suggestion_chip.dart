@@ -88,15 +88,7 @@ enum OudsChipStyle { defaultStyle, selected }
 ///
 class OudsSuggestionChip extends StatefulWidget {
   final String? label;
-  @Deprecated(
-    "This parameter is deprecated and will be removed in a future version. Use icon instead in OudsSuggestionChip.icon constructor .",
-  )
-  final String? avatar;
   final OudsIcon? icon;
-  @Deprecated(
-    "This parameter is deprecated and will be removed in a future version. Use icon.semanticsLabel instead in OudsSuggestionChip.icon constructor .",
-  )
-  final String? contentDescription;
   final VoidCallback? onPressed;
   final bool skeleton;
 
@@ -106,14 +98,6 @@ class OudsSuggestionChip extends StatefulWidget {
   const OudsSuggestionChip({
     super.key,
     this.label,
-    @Deprecated(
-      "This parameter is deprecated and will be removed in a future version. Use icon instead in OudsSuggestionChip.icon constructor .",
-    )
-    this.avatar,
-    @Deprecated(
-      "This parameter is deprecated and will be removed in a future version. Use icon.semanticsLabel instead in OudsSuggestionChip.icon constructor .",
-    )
-    this.contentDescription,
     this.onPressed,
     this.skeleton = false,
   }) : icon = null;
@@ -128,25 +112,20 @@ class OudsSuggestionChip extends StatefulWidget {
     this.icon,
     this.onPressed,
     this.skeleton = false,
-  }) : avatar = null,
-       contentDescription = null;
+  });
 
   @override
   State<OudsSuggestionChip> createState() => _OudsSuggestionChipState();
 
   /// Property that detects and returns the chip layout based on the provided elements (text and/or icon)
-  OudsChipLayout get layout => _detectLayout(label, avatar, icon?.assetsName);
+  OudsChipLayout get layout => _detectLayout(label, icon?.assetsName);
 
-  static OudsChipLayout _detectLayout(
-    String? label,
-    String? avatar,
-    String? icon,
-  ) {
-    if (label != null && (icon != null || avatar != null)) {
+  static OudsChipLayout _detectLayout(String? label, String? icon) {
+    if (label != null && icon != null) {
       return OudsChipLayout.iconAndText;
     } else if (label != null) {
       return OudsChipLayout.textOnly;
-    } else if (icon != null || avatar != null) {
+    } else if (icon != null) {
       return OudsChipLayout.iconOnly;
     }
     return OudsChipLayout.textOnly;
@@ -422,7 +401,7 @@ class _OudsSuggestionChipState extends State<OudsSuggestionChip> {
     final resolvedSemanticsLabel =
         widget.icon != null && widget.icon!.semanticsLabel != null
         ? widget.icon!.semanticsLabel
-        : widget.contentDescription ?? l10n?.core_chip_chip_icon_a11y;
+        : l10n?.core_chip_chip_icon_a11y;
 
     return Semantics(
       label: resolvedSemanticsLabel,
@@ -470,7 +449,7 @@ class _OudsSuggestionChipState extends State<OudsSuggestionChip> {
                   ExcludeSemantics(
                     child: _buildIcon(
                       context,
-                      widget.avatar ?? widget.icon?.assetsName ?? "",
+                      widget.icon?.assetsName ?? "",
                       chipState,
                     ),
                   ),
@@ -540,7 +519,7 @@ class _OudsSuggestionChipState extends State<OudsSuggestionChip> {
                   ExcludeSemantics(
                     child: _buildIcon(
                       context,
-                      widget.avatar ?? widget.icon?.assetsName ?? "",
+                      widget.icon?.assetsName ?? "",
                       chipState,
                     ),
                   ),

@@ -29,16 +29,6 @@ import 'package:ouds_core/components/utilities/app_assets.dart';
 import 'package:ouds_core/l10n/gen/ouds_localizations.dart';
 import 'package:ouds_theme_contract/ouds_theme.dart';
 
-///The [OudsLinkLayout] defines the layout of the link's content.
-///
-/// This enum controls whether the link displays text, text and icon, previous or next.
-@Deprecated(
-  'OudsLinkLayout is deprecated and will be removed in a future version. '
-  'Use the dedicated OudsLink.icon, OudsLink.previous, OudsLink.next constructors instead. '
-  ' a new indicator added OudsLink.external.',
-)
-enum OudsLinkLayout { textOnly, textAndIcon, back, next }
-
 /// @nodoc
 /// this is an internal enum should not be exposed to the user
 /// Represents the type of chevron displayed in an [OudsLink].
@@ -82,7 +72,6 @@ enum OudsLinkDensity {
 /// - [size] : The size of the link, [OudsLinkSize] such as small or default, to fit various visual needs.
 /// - [density] : The density of the link, [OudsLinkDensity] such as compact or default.
 /// - [label] : A text to display in link component.
-/// - [icon] : An optional [OudsIcon] to display within the link (used with [OudsLink.icon]).
 /// - [onPressed]: Callback invoked when the link is clicked.
 /// - [skeleton]: Whether to display a skeleton in place of the link.
 ///
@@ -181,16 +170,7 @@ enum OudsLinkDensity {
 ///
 class OudsLink extends StatefulWidget {
   final String label;
-  @Deprecated(
-    'This parameter is deprecated and will be removed in a future version. Use the dedicated OudsLink.icon constructor instead with new object OudsIcon.',
-  )
   final OudsIcon? icon;
-  @Deprecated(
-    'OudsLinkLayout is deprecated and will be removed in a future version. '
-    'Use the dedicated OudsLink.icon, OudsLink.previous, OudsLink.next or '
-    'OudsLink.external constructors instead.',
-  )
-  final OudsLinkLayout layout;
   final OudsLinkSize size;
   final OudsLinkDensity density;
   final VoidCallback? onPressed;
@@ -204,9 +184,6 @@ class OudsLink extends StatefulWidget {
   ///
   /// - [label] : The text displayed by the link. Required, non-empty; wraps
   ///   onto multiple lines automatically if it doesn't fit the available width.
-  /// - [layout] : Deprecated `OudsLinkLayout` (`textOnly`, `textAndIcon`,
-  ///   `back`, `next`). Use [OudsLink.icon], [OudsLink.previous], [OudsLink.next]
-  ///   or [OudsLink.external] instead. Defaults to [OudsLinkLayout.textOnly].
   /// - [size] : The size of the link, [OudsLinkSize.defaultSize] or
   ///   [OudsLinkSize.small], controlling text style and touch target dimensions.
   ///   Defaults to [OudsLinkSize.defaultSize].
@@ -216,27 +193,15 @@ class OudsLink extends StatefulWidget {
   /// - [onPressed] : Callback invoked when the link is tapped or activated
   ///   (keyboard/screen reader). When `null`, the link is rendered and
   ///   announced as disabled and cannot receive focus.
-  /// - [icon] : Deprecated [OudsIcon] used to display a custom icon
-  ///   alongside the [label] when combined with `layout: OudsLinkLayout.textAndIcon`.
-  ///   Use [OudsLink.icon] instead.
   const OudsLink({
     super.key,
     required this.label,
-    @Deprecated(
-      'This parameter is deprecated and will be removed in a future version. Use the dedicated OudsLink.icon constructor instead with new object OudsIcon.',
-    )
-    this.icon,
-    @Deprecated(
-      'OudsLinkLayout is deprecated and will be removed in a future version. '
-      'Use the dedicated OudsLink.icon, OudsLink.previous, OudsLink.next or '
-      'OudsLink.external constructors instead.',
-    )
-    this.layout = OudsLinkLayout.textOnly,
     this.size = OudsLinkSize.defaultSize,
     this.density = OudsLinkDensity.defaultDensity,
     this.onPressed,
     this.skeleton = false,
-  }) : _indicator = null;
+  }) : icon = null,
+       _indicator = null;
 
   /// Creates an [OudsLink] displaying its [label] alongside a custom [icon].
   ///
@@ -265,8 +230,7 @@ class OudsLink extends StatefulWidget {
     this.density = OudsLinkDensity.defaultDensity,
     this.onPressed,
     this.skeleton = false,
-  }) : _indicator = null,
-       layout = OudsLinkLayout.textAndIcon;
+  }) : _indicator = null;
 
   /// Creates an [OudsLink] used for "backward" navigation, displaying a
   /// leading chevron before the [label].
@@ -294,8 +258,7 @@ class OudsLink extends StatefulWidget {
     this.onPressed,
     this.skeleton = false,
   }) : icon = null,
-       _indicator = OudsLinkIndicator.previous,
-       layout = OudsLinkLayout.back;
+       _indicator = OudsLinkIndicator.previous;
 
   /// Creates an [OudsLink] used for standard navigation, displaying a
   /// trailing chevron after the [label].
@@ -323,8 +286,7 @@ class OudsLink extends StatefulWidget {
     this.onPressed,
     this.skeleton = false,
   }) : icon = null,
-       _indicator = OudsLinkIndicator.next,
-       layout = OudsLinkLayout.next;
+       _indicator = OudsLinkIndicator.next;
 
   /// Creates an [OudsLink] navigating outside the current product, service or
   /// application, displaying a trailing external indicator after the [label].
@@ -354,8 +316,7 @@ class OudsLink extends StatefulWidget {
     this.onPressed,
     this.skeleton = false,
   }) : icon = null,
-       _indicator = OudsLinkIndicator.external,
-       layout = OudsLinkLayout.next;
+       _indicator = OudsLinkIndicator.external;
 
   @override
   State<OudsLink> createState() => _OudsLinkState();
@@ -417,9 +378,7 @@ class _OudsLinkState extends State<OudsLink> {
     final linkTextStyleModifier = OudsLinkTextStyleModifier(context);
 
     //case link with text only
-    if (widget._indicator == null &&
-        widget.icon == null &&
-        widget.layout == OudsLinkLayout.textOnly) {
+    if (widget._indicator == null && widget.icon == null) {
       return _buildLabelText(
         linkControlState,
         linkStatusModifier,
@@ -435,39 +394,13 @@ class _OudsLinkState extends State<OudsLink> {
         linkTextStyleModifier,
         linkSizeModifier,
       );
-    } else if (widget._indicator != null &&
-        widget._indicator != OudsLinkIndicator.previous) {
+    } else {
       return _getNextOrExternalContent(
         linkControlState,
         linkStatusModifier,
         linkTextStyleModifier,
         linkSizeModifier,
       );
-      //deprecated enum , will be removed
-    } else {
-      switch (widget.layout) {
-        case OudsLinkLayout.textOnly:
-          return _buildLabelText(
-            linkControlState,
-            linkStatusModifier,
-            linkTextStyleModifier,
-          );
-        case OudsLinkLayout.next:
-          return _getNextOrExternalContent(
-            linkControlState,
-            linkStatusModifier,
-            linkTextStyleModifier,
-            linkSizeModifier,
-          );
-        case OudsLinkLayout.back:
-        case OudsLinkLayout.textAndIcon:
-          return _buildTextIconOrPreviousContent(
-            linkControlState,
-            linkStatusModifier,
-            linkTextStyleModifier,
-            linkSizeModifier,
-          );
-      }
     }
   }
 
@@ -520,8 +453,7 @@ class _OudsLinkState extends State<OudsLink> {
             color: textAndIconColor,
             decoration: linkTextStyleModifier.getTextDecorationStatus(
               linkControlState,
-              (widget._indicator == null && widget.icon == null) ||
-                  widget.layout == OudsLinkLayout.textOnly,
+              widget._indicator == null && widget.icon == null,
             ),
             decorationColor: textAndIconColor,
           ),
@@ -554,10 +486,9 @@ class _OudsLinkState extends State<OudsLink> {
         );
     final columnGap = linkSizeModifier.getSizeColumnGap(
       widget.size,
-      widget.layout,
       widget._indicator,
       widget.icon?.assetsName,
-    )!;
+    );
 
     // A WidgetSpan is laid out as an independent replacement object, so a
     // word joiner between the label text and the icon is not enough to
@@ -593,7 +524,6 @@ class _OudsLinkState extends State<OudsLink> {
                     context,
                     widget.icon?.assetsName,
                     linkControlState,
-                    widget.layout,
                     widget.size,
                     widget._indicator,
                   ),
@@ -619,20 +549,16 @@ class _OudsLinkState extends State<OudsLink> {
       crossAxisAlignment: CrossAxisAlignment.center,
       spacing: linkSizeModifier.getSizeColumnGap(
         widget.size,
-        widget.layout,
         widget._indicator,
         widget.icon?.assetsName,
-      )!,
+      ),
       children: [
-        if (widget.layout == OudsLinkLayout.back ||
-            widget.layout == OudsLinkLayout.textAndIcon ||
-            widget._indicator == OudsLinkIndicator.previous ||
+        if (widget._indicator == OudsLinkIndicator.previous ||
             widget.icon != null)
           _buildIcon(
             context,
             widget.icon?.assetsName,
             linkControlState,
-            widget.layout,
             widget.size,
             widget._indicator,
           ),
@@ -768,14 +694,13 @@ class _OudsLinkState extends State<OudsLink> {
     BuildContext context,
     String? assetName,
     OudsLinkControlState controlItemState,
-    OudsLinkLayout layout,
     OudsLinkSize size,
     OudsLinkIndicator? indicator,
   ) {
     final statusModifier = OudsLinkStatusModifier(context);
     final sizeModifier = OudsLinkSizeModifier(context);
     final iconSize = sizeModifier.getIconSize(size);
-    final isIcon = assetName != null || layout == OudsLinkLayout.textAndIcon;
+    final isIcon = assetName != null;
 
     final baseWidth = iconSize[OudsLinkDimensions.width.name];
     final baseHeight = iconSize[OudsLinkDimensions.height.name];
@@ -793,7 +718,7 @@ class _OudsLinkState extends State<OudsLink> {
 
     final svgIcon = SvgPicture.asset(
       excludeFromSemantics: true,
-      assetName ?? _getIcon(layout, indicator)!,
+      assetName ?? _getIcon(indicator!),
       package: assetName == null ? OudsTheme.of(context).packageName : null,
       width: scaledWidth,
       height: scaledHeight,
@@ -820,30 +745,14 @@ class _OudsLinkState extends State<OudsLink> {
   }
 
   /// Return the icon based on link layout
-  String? _getIcon(OudsLinkLayout layout, OudsLinkIndicator? indicator) {
-    //new API
-    if (indicator != null) {
-      switch (indicator) {
-        case OudsLinkIndicator.next:
-          return AppAssets.icons.componentLinkNext;
-        case OudsLinkIndicator.previous:
-          return AppAssets.icons.componentLinkPrevious;
-        case OudsLinkIndicator.external:
-          return AppAssets.icons.componentLinkExternal;
-      }
-    }
-    //old API
-    switch (layout) {
-      case OudsLinkLayout.textOnly:
-        throw UnimplementedError("Error status for textOnly is not relevant");
-      case OudsLinkLayout.textAndIcon:
-        throw UnimplementedError(
-          "Error status for textAndIcon is not relevant",
-        ); // it will be implemented from user
-      case OudsLinkLayout.next:
+  String _getIcon(OudsLinkIndicator indicator) {
+    switch (indicator) {
+      case OudsLinkIndicator.next:
         return AppAssets.icons.componentLinkNext;
-      case OudsLinkLayout.back:
+      case OudsLinkIndicator.previous:
         return AppAssets.icons.componentLinkPrevious;
+      case OudsLinkIndicator.external:
+        return AppAssets.icons.componentLinkExternal;
     }
   }
 }

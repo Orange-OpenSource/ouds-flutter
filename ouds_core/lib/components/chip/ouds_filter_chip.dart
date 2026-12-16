@@ -95,15 +95,7 @@ enum OudsChipStyle { defaultStyle, selected }
 /// ```
 class OudsFilterChip extends StatefulWidget {
   final String? label;
-  @Deprecated(
-    "This parameter is deprecated and will be removed in a future version. Use icon instead in OudsFilterChip.icon constructor .",
-  )
-  final String? avatar;
   final OudsIcon? icon;
-  @Deprecated(
-    "This parameter is deprecated and will be removed in a future version. Use icon.semanticsLabel instead in OudsFilterChip.icon constructor .",
-  )
-  final String? contentDescription;
   final bool selected;
   final ValueChanged<bool>? onSelected;
   final bool skeleton;
@@ -114,15 +106,10 @@ class OudsFilterChip extends StatefulWidget {
   const OudsFilterChip({
     super.key,
     this.label,
-    @Deprecated(
-      "This parameter is deprecated and will be removed in a future version. Use icon instead in OudsFilterChip.icon constructor .",
-    )
-    this.avatar,
     this.selected = false,
     this.onSelected,
     this.skeleton = false,
-  }) : contentDescription = null,
-       icon = null;
+  }) : icon = null;
 
   /// Creates an [OudsFilterChip] with a text and an icon.
   ///
@@ -134,26 +121,21 @@ class OudsFilterChip extends StatefulWidget {
     this.icon,
     this.selected = false,
     this.onSelected,
-    this.contentDescription,
     this.skeleton = false,
-  }) : avatar = null;
+  });
 
   @override
   State<OudsFilterChip> createState() => _OudsFilterChipState();
 
   /// Property that detects and returns the chip layout based on the provided elements (text and/or icon)
-  OudsChipLayout get layout => _detectLayout(label, avatar, icon);
+  OudsChipLayout get layout => _detectLayout(label, icon);
 
-  static OudsChipLayout _detectLayout(
-    String? label,
-    String? avatar,
-    OudsIcon? icon,
-  ) {
-    if (label != null && (icon != null || avatar != null)) {
+  static OudsChipLayout _detectLayout(String? label, OudsIcon? icon) {
+    if (label != null && icon != null) {
       return OudsChipLayout.iconAndText;
     } else if (label != null) {
       return OudsChipLayout.textOnly;
-    } else if (icon != null || avatar != null) {
+    } else if (icon != null) {
       return OudsChipLayout.iconOnly;
     }
     return OudsChipLayout.textOnly;
@@ -266,8 +248,7 @@ class _OudsFilterChipState extends State<OudsFilterChip> {
     final borderTokens = OudsTheme.of(context).borderTokens;
     final l10n = OudsLocalizations.of(context);
     final enabled = widget.onSelected != null;
-    final resolvedSemanticsLabel =
-        widget.contentDescription ?? widget.icon?.semanticsLabel;
+    final resolvedSemanticsLabel = widget.icon?.semanticsLabel;
 
     String? accessibilityLabel = widget.label == null && widget.icon != null
         ? resolvedSemanticsLabel
@@ -507,7 +488,7 @@ class _OudsFilterChipState extends State<OudsFilterChip> {
                 ExcludeSemantics(
                   child: _buildIcon(
                     context,
-                    widget.avatar ?? widget.icon?.assetsName ?? "",
+                    widget.icon?.assetsName ?? "",
                     chipState,
                     widget.selected,
                   ),
@@ -621,7 +602,7 @@ class _OudsFilterChipState extends State<OudsFilterChip> {
                 ExcludeSemantics(
                   child: _buildIcon(
                     context,
-                    widget.avatar ?? widget.icon?.assetsName ?? "",
+                    widget.icon?.assetsName ?? "",
                     chipState,
                     widget.selected,
                   ),
