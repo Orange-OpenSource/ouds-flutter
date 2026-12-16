@@ -517,6 +517,13 @@ OudsButton(
   appearance: OudsButtonAppearance.strong,
   onPressed: () {},
 )
+
+OudsButton(
+  label: 'Save',
+  appearance: OudsButtonAppearance.strong,
+  isLoading: true,
+  onPressed: () {},
+)
 ```
 
 ---
@@ -667,8 +674,6 @@ OudsSuggestionChip.icon(
 )
 ```
 
-> `avatar` is deprecated on both `OudsFilterChip` and `OudsSuggestionChip` default constructors — use the `.icon` named constructor with its `icon` parameter instead.
-
 ---
 
 ### Divider
@@ -720,8 +725,6 @@ OudsLink.previous(label: 'Back', onPressed: () {})
 OudsLink.next(label: 'Next', onPressed: () {})
 OudsLink.external(label: 'Visit website', onPressed: () {})
 ```
-
-> ⚠️ Deprecated: `OudsLink(layout: OudsLinkLayout.back/textAndIcon/next)` → use `OudsLink.previous`, `OudsLink.icon` or `OudsLink.next`/`OudsLink.external` instead.
 
 ---
 

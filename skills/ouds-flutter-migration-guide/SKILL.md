@@ -764,7 +764,7 @@ Before proposing changes:
 
 | Migration | Compatibility | Migration required | Main topics |
 |-----------|---------------|--------------------|-------------|
-| `v3.2.0 → v4.0.0` | No | Yes | Flutter SDK bumped to `>=3.47.0`; minimum supported OS raised to Android API 24 (7.0) and iOS 15.0; OUDS packages migrated from `flutter/material.dart`/`flutter/cupertino.dart` to the standalone `material_ui`/`cupertino_ui` packages; `OudsColoredBox` now switches the theme mode of its content on inverse colors (non-breaking, may change rendered token values) and provides its background to descendant elevated cards | typography `color` replaced by `colorBuilder` (breaking); list/card item text fields now take `OudsListItemText` with rich text (Markdown) and colored text support (breaking) |
+| `v3.2.0 → v4.0.0` | No | Yes | Flutter SDK bumped to `>=3.47.0`; minimum supported OS raised to Android API 24 (7.0) and iOS 15.0; OUDS packages migrated from `flutter/material.dart`/`flutter/cupertino.dart` to the standalone `material_ui`/`cupertino_ui` packages;deprecated button loading, chip avatar/content-description, and link layout/icon APIs removed (breaking); `OudsColoredBox` now switches the theme mode of its content on inverse colors (non-breaking, may change rendered token values) and provides its background to descendant elevated cards | typography `color` replaced by `colorBuilder` (breaking); list/card item text fields now take `OudsListItemText` with rich text (Markdown) and colored text support (breaking) |
 | `v3.1.0 → v3.2.0` | Partial | Yes | List item icon slots (`OudsListItemLeadingIcon`, `OudsListItemTrailingIcon`, `OudsSmallListItemLeadingIcon`, `OudsSmallListItemTrailingIcon`) no longer accept the `Accent` status (breaking, use `Neutral` with a custom icon); `OudsListItemLeadingText`/`LeadingFlag`/`LeadingAvatar`/`TrailingFlag`/`TrailingAvatar` slots removed in favor of `OudsListItemLeadingContent`/`OudsListItemTrailingContent` (breaking, flag/avatar back in v1.0); non-breaking list item additions: `labelContent`, `belowTextContent`/`bottomContent`, small-item badge/tag trailing, `skeleton` parameter, async image slot `.provider` with `placeholder` |
 | `v2.1.0 → v3.0.0` | No | Yes | Shared `OudsIcon` type replacing `OudsLinkIcon`/`OudsChipIcon`/`OudsTextInputPrefixIcon`/`OudsControlItemIcon` (breaking) across `OudsButton`, `OudsLink`, `OudsFilterChip`, `OudsSuggestionChip`, `OudsCheckboxItem`, `OudsRadioButtonItem`, `OudsSwitchButtonItem`, typed `OudsTextInput`/`OudsPhoneNumberInput` prefix/suffix icons; `OudsProgressIndicator` — `semanticLabel` → `semanticsLabel`, helper text API refactored, `left`/`right` → `start`/`end` (breaking); `OudsIconStatus.Neutral`/`Accent` gained `tinted`/`backgroundColor`/`semanticsLabel` (non-breaking); `Link` v2.4.0, icon pack v2.3.0, `OudsListItem` (new component), typography tokens |
 | `v2.0.0 → v2.1.0` | Full | No | `OudsNavigationButton`, `OudsCircularProgressIndicator`, `OudsLinearProgressIndicator`, tokens v2.6.0 |
@@ -809,7 +809,30 @@ Flutter 3.47 decouples Material (and Cupertino) from the core SDK into standalon
 
 ---
 
+#### 3.3.-0.4 Deprecated component APIs removed (`v3.2.0 → v4.0.0`)
+
+Previously deprecated parameters and types are now removed from `ouds_core`.
+They were removed in v4.0.0; update any remaining usage before upgrading.
+
+- Replace `loader: Loader(...)` on `OudsButton`/`OudsNavigationButton` with
+  `isLoading: true` or `false`. Loading progress values are no longer supported.
+- Replace `OudsLink(layout: ...)` and the default constructor's `icon` with
+  `OudsLink.previous`, `.next`, `.external`, or `.icon`. The default
+  `OudsLink` constructor is text-only; `.icon` takes an `OudsIcon`.
+- Replace chip `avatar` parameters with `.icon` constructors and move
+  `contentDescription` to `OudsIcon(semanticsLabel: ...)`.
+- Replace the internal `OudsListItemAssetBuilder.buildFlag` helper with
+  `OudsFlag(countryCode)`.
+
+**Impact**: Medium (breaking — old calls no longer compile)
+
+---
+
 #### 3.3.0 `OudsLink` → dedicated named constructors (`v1.3.1 → v2.0.0`)
+
+The deprecated `layout` parameter and `OudsLinkLayout` were removed in
+v4.0.0. The `Before` examples below are historical and do not compile on
+v4.0.0.
 
 **Before:**
 
@@ -847,7 +870,6 @@ OudsLink.external(label: 'Label')
 - Replace `OudsLink(layout: OudsLinkLayout.next)` with `OudsLink.next(...)`.
 - Use `OudsLink.external(...)` for links navigating outside the current product, service or application.
 - Text-only links keep using the default `OudsLink(...)` constructor unchanged.
-- The deprecated `layout` (`OudsLinkLayout`) parameter on the default constructor still works but should be migrated.
 
 ---
 
@@ -1127,7 +1149,10 @@ OudsListItem(
 
 ---
 
-#### 3.3.0bis `OudsFilterChip` → `avatar` deprecated in favor of `OudsFilterChip.icon` (`v1.3.1 → v2.0.0`)
+#### 3.3.0bis `OudsFilterChip` → `avatar` removed in v4.0.0; use `OudsFilterChip.icon` (`v1.3.1 → v2.0.0`)
+
+The `avatar` parameter was removed in v4.0.0. The `Before` example below is
+historical and does not compile on v4.0.0.
 
 **Before:**
 
@@ -1155,11 +1180,13 @@ OudsFilterChip.icon(
 
 - Replace `OudsFilterChip(avatar: ...)` with `OudsFilterChip.icon(icon: ...)`.
 - Text-only filter chips keep using the default `OudsFilterChip(...)` constructor unchanged.
-- The deprecated `avatar` parameter on the default constructor still works but should be migrated.
 
 ---
 
-#### 3.3.0ter `OudsSuggestionChip` → `avatar` deprecated in favor of `OudsSuggestionChip.icon` (`v1.3.1 → v2.0.0`)
+#### 3.3.0ter `OudsSuggestionChip` → `avatar` removed in v4.0.0; use `OudsSuggestionChip.icon` (`v1.3.1 → v2.0.0`)
+
+The `avatar` parameter was removed in v4.0.0. The `Before` example below is
+historical and does not compile on v4.0.0.
 
 **Before:**
 
@@ -1186,7 +1213,6 @@ OudsSuggestionChip.icon(
 
 - Replace `OudsSuggestionChip(avatar: ...)` with `OudsSuggestionChip.icon(icon: ...)`.
 - Text-only suggestion chips keep using the default `OudsSuggestionChip(...)` constructor unchanged.
-- The deprecated `avatar` parameter on the default constructor still works but should be migrated.
 
 ---
 

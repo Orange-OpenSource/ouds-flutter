@@ -41,11 +41,11 @@ class OudsLinkTextStyleModifier {
     } else {
       switch (state) {
         case OudsLinkControlState.enabled:
+        case OudsLinkControlState.disabled:
           return null;
         case OudsLinkControlState.hovered:
         case OudsLinkControlState.focused:
         case OudsLinkControlState.pressed:
-        case OudsLinkControlState.disabled:
           return TextDecoration.underline;
       }
     }
