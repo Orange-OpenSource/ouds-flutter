@@ -6,6 +6,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased](https://github.com/Orange-OpenSource/ouds-flutter/compare/3.2.0...develop)
 ### Added
+- [DemoApp][Library] In library, add `content card` component ([#92](https://github.com/Orange-OpenSource/ouds-flutter/issues/92))
+- [DemoApp][Library] Create component - `Action Card` ([#1052](https://github.com/Orange-OpenSource/ouds-flutter/issues/1052))
 - [DemoApp] For design system toolbox, use `tag` and `inline alert` to show components in `draft` and `WIP` mode ([#1028](https://github.com/Orange-OpenSource/ouds-flutter/issues/1028))
 ### Changed
 - [DemoApp][Library] Remove deprecated components APIs ([#1124](https://github.com/Orange-OpenSource/ouds-flutter/pull/1124))

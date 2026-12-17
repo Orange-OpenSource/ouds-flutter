@@ -27,6 +27,9 @@ enum ComponentType {
   /// Button and navigation button components.
   button,
 
+  /// Card and Action Card components.
+  card,
+
   /// Checkbox component.
   checkbox,
 
@@ -141,6 +144,7 @@ class ComponentLifeCycle {
         OudsComponentVersion.button,
         OudsComponentVersion.navigationButton,
       ],
+      ComponentType.card => [OudsComponentVersion.card],
       ComponentType.checkbox => [OudsComponentVersion.checkbox],
       ComponentType.chip => [
         OudsComponentVersion.filterChip,

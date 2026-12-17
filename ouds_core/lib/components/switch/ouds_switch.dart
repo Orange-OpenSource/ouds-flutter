@@ -12,6 +12,7 @@
 /// {@category Switch}
 library;
 
+import 'package:ouds_core/components/card/internal/ouds_card_scope.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -80,6 +81,10 @@ class OudsSwitch extends StatefulWidget {
 }
 
 class _OudsSwitchState extends State<OudsSwitch> {
+  // A disabled card disables its OUDS content.
+  ValueChanged<bool>? get _onChanged =>
+      OudsCardScope.enabledOf(context) ? widget.onChanged : null;
+
   bool _isHovered = false;
   bool _isPressed = false;
   bool _isFocused = false;
@@ -119,10 +124,10 @@ class _OudsSwitchState extends State<OudsSwitch> {
     final isPressedInherited =
         interactionModelPressed?.state.isPressed ?? false;
     final isFocused = interactionModelFocused?.state.isFocused ?? false;
-    final bool isReadOnly = widget.readOnly;
+    final isReadOnly = widget.readOnly && OudsCardScope.enabledOf(context);
 
     final switchStateDeterminer = OudsControlStateDeterminer(
-      enabled: widget.onChanged != null || isReadOnly,
+      enabled: _onChanged != null || isReadOnly,
       isPressed: (!isReadOnly) && (isPressedInherited || _isPressed),
       isHovered: (!isReadOnly) && (isHoveredInherited || _isHovered),
       isReadOnly: isReadOnly,
@@ -136,7 +141,7 @@ class _OudsSwitchState extends State<OudsSwitch> {
 
     return MergeSemantics(
       child: Semantics(
-        enabled: isSkeletonVisible ? null : widget.onChanged != null,
+        enabled: isSkeletonVisible ? null : _onChanged != null && !isReadOnly,
         toggled: isSkeletonVisible ? null : widget.value,
         button: isSkeletonVisible ? null : true,
         child: Material(
@@ -154,8 +159,9 @@ class _OudsSwitchState extends State<OudsSwitch> {
                       // Added to improve visual rendering fluidity by allowing Flutter
                       // to complete the current frame before executing the state change logic.
                       SchedulerBinding.instance.addPostFrameCallback((_) {
-                        widget.onChanged!(!widget.value);
-                        _isPressed = false;
+                        if (!mounted) return;
+                        _onChanged?.call(!widget.value);
+                        if (mounted) _isPressed = false;
                       });
                     }
                   : null,

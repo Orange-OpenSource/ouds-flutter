@@ -15,6 +15,7 @@ library;
 
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:ouds_core/components/card/internal/ouds_card_scope.dart';
 import 'package:ouds_core/components/typography/internal/ouds_typography_size_modifier.dart';
 import 'package:ouds_core/components/typography/ouds_annotated_text.dart';
 import 'package:ouds_core/components/utilities/app_assets.dart';
@@ -172,9 +173,12 @@ class OudsHeadingText extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final style = textStyle(context);
-    final definedColor =
-        colorBuilder?.call(context) ??
-        OudsTheme.of(context).colorScheme(context).contentDefault;
+    final cardEnabled = OudsCardScope.enabledOf(context);
+    final colorScheme = OudsTheme.of(context).colorScheme(context);
+    // A disabled card always dims its text, even when a color is provided.
+    final definedColor = !cardEnabled
+        ? colorScheme.contentDisabled
+        : colorBuilder?.call(context) ?? colorScheme.contentDefault;
     final annotatedText = _annotatedText;
     final Text textContent;
     final List<InlineSpan> children;
@@ -182,7 +186,9 @@ class OudsHeadingText extends StatelessWidget {
     // bold and links are always supported, whether the text is plain or annotated with colors.
     if (annotatedText != null) {
       children = annotatedText.resolveSpans(context).map((span) {
-        final segmentColor = span.style?.color ?? definedColor;
+        final segmentColor = cardEnabled
+            ? span.style?.color ?? definedColor
+            : definedColor;
         return MarkdownSpanBuilder.buildRichText(
           context,
           span.toPlainText(),
@@ -224,7 +230,7 @@ class OudsHeadingText extends StatelessWidget {
     );
 
     // The marker follows its own rules, independent of the text content (plain, colored, bold or
-    // linked): it only depends on `marker`, `size` and the theme's support for it.
+    // linked), except that card-disabled content dims it along with the heading.
     if (!marker ||
         size != OudsHeadingTextSize.large ||
         !typographyTokens.headingLargeMarker) {
@@ -243,7 +249,9 @@ class OudsHeadingText extends StatelessWidget {
           fit: BoxFit.contain,
           matchTextDirection: true,
           colorFilter: ColorFilter.mode(
-            typographyTokens.colorContentMarker,
+            cardEnabled
+                ? typographyTokens.colorContentMarker
+                : colorScheme.contentDisabled,
             BlendMode.srcIn,
           ),
         ),

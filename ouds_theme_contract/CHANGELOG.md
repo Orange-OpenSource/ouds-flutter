@@ -6,6 +6,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased](https://github.com/Orange-OpenSource/ouds-flutter/compare/3.2.0...develop)
 ### Added
+- [Library] In library, add `content card` component ([#92](https://github.com/Orange-OpenSource/ouds-flutter/issues/92))
+- [Library] Create component - `Action Card` ([#1052](https://github.com/Orange-OpenSource/ouds-flutter/issues/1052))
 ### Changed
 - [Library] update tokens 2.9.0 ([#1054](https://github.com/Orange-OpenSource/ouds-flutter/issues/1054))
 - [Library] In library, add `list item` component v0.4  ([#958](https://github.com/Orange-OpenSource/ouds-flutter/issues/958))

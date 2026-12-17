@@ -13,6 +13,7 @@
 library;
 
 import 'package:material_ui/material_ui.dart';
+import 'package:ouds_core/components/card/internal/ouds_card_scope.dart';
 import 'package:ouds_core/components/common/ouds_icon.dart';
 import 'package:ouds_core/components/control/ouds_control_item.dart';
 import 'package:ouds_core/components/switch/ouds_switch.dart';
@@ -116,11 +117,13 @@ class OudsSwitchButtonItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = OudsLocalizations.of(context);
+    final cardEnabled = OudsCardScope.enabledOf(context);
+    final isReadOnly = readOnly && cardEnabled;
 
     return Semantics(
       toggled: value,
-      readOnly: readOnly,
-      enabled: onChanged != null && !readOnly,
+      readOnly: isReadOnly,
+      enabled: cardEnabled && onChanged != null && !isReadOnly,
       hint: isError ? l10n?.core_common_error_a11y : null,
       child: OudsControlItem(
         text: title,
@@ -128,7 +131,7 @@ class OudsSwitchButtonItem extends StatelessWidget {
         icon: icon,
         error: isError,
         errorText: errorText,
-        readOnly: readOnly,
+        readOnly: isReadOnly,
         errorComponentName: "OudsSwitchButtonItem",
         componentType: OudsControlItemType.switchButton,
         divider: divider,
@@ -146,8 +149,8 @@ class OudsSwitchButtonItem extends StatelessWidget {
         indicator: () => ExcludeSemantics(
           child: OudsSwitch(
             value: value,
-            onChanged: !readOnly && onChanged != null ? onChanged : null,
-            readOnly: readOnly,
+            onChanged: !isReadOnly && onChanged != null ? onChanged : null,
+            readOnly: isReadOnly,
           ),
         ),
       ),

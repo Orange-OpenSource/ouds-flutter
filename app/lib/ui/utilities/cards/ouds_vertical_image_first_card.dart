@@ -11,6 +11,7 @@
 //
 
 import 'package:material_ui/material_ui.dart';
+import 'package:ouds_core/components/card/ouds_action_card.dart';
 import 'package:ouds_core/components/typography/ouds_heading_text.dart';
 import 'package:ouds_flutter_demo/ui/utilities/cards/ouds_cards_common.dart';
 import 'package:ouds_theme_contract/ouds_theme.dart';
@@ -45,40 +46,33 @@ class OudsVerticalImageFirstCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = OudsTheme.of(context);
 
-    return Card.outlined(
-      elevation: 1,
-      //color: theme.colorScheme(context).overlayModal,
-      shape: const RoundedRectangleBorder(borderRadius: BorderRadius.zero),
-      child: Semantics(
-        button: true,
-        child: InkWell(
-          onTap: onClick,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              ExcludeSemantics(
-                child: SizedBox(
-                  width: double.infinity,
-                  height: _imageHeight,
-                  child: image,
-                ),
-              ),
-              Padding(
-                padding: EdgeInsetsDirectional.symmetric(
-                  horizontal: theme
-                      .spaceScheme(context)
-                      .paddingInlineExtraLarge,
-                  vertical: theme.spaceScheme(context).paddingBlockLarge,
-                ),
-
-                child: OudsHeadingText(
-                  text: title,
-                  size: OudsHeadingTextSize.medium,
-                ),
-              ),
-            ],
+    return OudsActionCard.elevated(
+      semanticsLabel: title,
+      onPressed: onClick,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          ExcludeSemantics(
+            child: SizedBox(
+              width: double.infinity,
+              height: _imageHeight,
+              child: image,
+            ),
           ),
-        ),
+          Padding(
+            padding: EdgeInsetsDirectional.symmetric(
+              horizontal: theme.spaceScheme(context).paddingInlineExtraLarge,
+              vertical: theme.spaceScheme(context).paddingBlockLarge,
+            ),
+
+            child: ExcludeSemantics(
+              child: OudsHeadingText(
+                text: title,
+                size: OudsHeadingTextSize.medium,
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }

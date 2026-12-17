@@ -74,7 +74,10 @@ class CustomizationDropdownMenu<T> extends StatelessWidget {
             child: DropdownMenu<T>(
               initialSelection: options[selectedItemIndex],
               expandedInsets: EdgeInsets.zero,
-              inputDecorationTheme: const InputDecorationTheme(isDense: true),
+              inputDecorationTheme: InputDecorationTheme(
+                isDense: true,
+                fillColor: currentTheme.colorScheme(context).actionSupportDisabled,
+                filled: true,),
               textStyle: currentTheme.typographyTokens.typeBodyStrongLarge(
                 context,
               ),
