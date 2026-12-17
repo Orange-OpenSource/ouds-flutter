@@ -470,11 +470,6 @@ class _OudsListItemState extends State<OudsListItem> {
       isFocused: _isFocused,
     ).determineControlState();
 
-    // Resolve foreground colors once — reused in the content column and helper text.
-    final foreground = OudsListItemForegroundModifier(context);
-    final contentColor = foreground.contentColor(_enable);
-    final mutedColor = foreground.mutedColor(_enable);
-
     // Indicator placement: Previous → start, Next/External → end.
     final showPreviousIndicator =
         widget.onTap != null &&

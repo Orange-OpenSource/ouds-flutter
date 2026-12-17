@@ -23,7 +23,7 @@ class OudsControlTickModifier {
   OudsControlTickModifier(this.context);
 
   /// Gets the tick color based on the control state and error status.
-  Color getTickColor(OudsControlState state, bool error, bool _isHighContrast) {
+  Color getTickColor(OudsControlState state, bool error, bool isHighContrast) {
     final colorsScheme = OudsTheme.of(context).colorScheme;
 
     if (error) {
@@ -53,7 +53,7 @@ class OudsControlTickModifier {
       switch (state) {
         case OudsControlState.enabled:
           // In order to reach the a11y AAA level, the selected checkbox is black
-          return _isHighContrast
+          return isHighContrast
               ? colorsScheme(context).contentDefault
               : colorsScheme(context).actionSelected;
         case OudsControlState.disabled:
@@ -63,7 +63,7 @@ class OudsControlTickModifier {
           return colorsScheme(context).actionHover; // Color for hovered state
         case OudsControlState.pressed:
           // In order to reach the a11y AAA level, the pressed checkbox is black
-          return _isHighContrast
+          return isHighContrast
               ? colorsScheme(context).contentDefault
               : colorsScheme(context).actionPressed;
         case OudsControlState.focused:
