@@ -12,11 +12,11 @@
 /// {@category Switch}
 library;
 
-import 'package:ouds_core/components/card/internal/ouds_card_scope.dart';
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:ouds_accessibility_plugin/ouds_accessibility_plugin.dart';
+import 'package:ouds_core/components/card/internal/ouds_card_scope.dart';
 import 'package:ouds_core/components/control/internal/interaction/ouds_inherited_interaction_model.dart';
 import 'package:ouds_core/components/control/internal/modifier/ouds_control_tick_modifier.dart';
 import 'package:ouds_core/components/control/internal/ouds_control_state.dart';
@@ -307,10 +307,10 @@ class _OudsSwitchState extends State<OudsSwitch> {
     final double width = widget.value
         ? (isActive
               ? switchButton.sizeWidthCursorSelectedPressed
-              : switchButton.sizeWidthCursorSelected)
+              : switchButton.sizeCursorSelected)
         : (isActive
               ? switchButton.sizeWidthCursorUnselectedPressed
-              : switchButton.sizeWidthCursorUnselected);
+              : switchButton.sizeCursorUnselected);
 
     final double height = widget.value
         ? switchButton.sizeHeightCursorSelected
