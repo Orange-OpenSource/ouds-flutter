@@ -13,7 +13,7 @@
 /// {@category PIN code input}
 library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:ouds_core/components/pin_code_input/digit_input/ouds_digit_input.dart';
@@ -312,7 +312,8 @@ class _OudsPinCodeInputState extends State<OudsPinCodeInput>
 
         final nextIndex = _activeIndex + 1;
 
-        SemanticsService.announce(
+        SemanticsService.sendAnnouncement(
+          View.of(context),
           OudsLocalizations.of(
                 context,
               )?.core_pinCodeInput_digitPosition_a11y(nextIndex, totalDigits) ??
@@ -337,9 +338,8 @@ class _OudsPinCodeInputState extends State<OudsPinCodeInput>
   /// Triggered by a long-press on the cell row.
   Future<void> _pasteFromClipboard() async {
     try {
-      final data = await Clipboard.getData(
-        Clipboard.kTextPlain,
-      ).timeout(const Duration(seconds: 2), onTimeout: () => null);
+      final data = await Clipboard.getData(Clipboard.kTextPlain)
+          .timeout(const Duration(seconds: 2), onTimeout: () => null);
       if (!mounted) return;
       final text = data?.text;
       if (text == null || text.isEmpty) return;
@@ -398,7 +398,7 @@ class _OudsPinCodeInputState extends State<OudsPinCodeInput>
 
     switch (Localizations.localeOf(context).languageCode) {
       case 'fr':
-        ordinal = position == 1 ? '${position}er' : '${position}ème';
+        ordinal = position == 1 ? '${position}er' : '$positionème';
         break;
 
       case 'en':
@@ -426,7 +426,8 @@ class _OudsPinCodeInputState extends State<OudsPinCodeInput>
   Widget build(BuildContext context) {
     // The hidden input and gestures are outside the digit skeleton layouts,
     // so they must also respond to the shared skeleton state.
-    final isSkeletonVisible = widget.skeleton || OudsSkeletonProvider.isEnabledOf(context);
+    final isSkeletonVisible =
+        widget.skeleton || OudsSkeletonProvider.isEnabledOf(context);
     final pinCodeToken = OudsTheme.of(
       context,
     ).componentsTokens(context).pinCodeInput;
@@ -444,6 +445,9 @@ class _OudsPinCodeInputState extends State<OudsPinCodeInput>
         : widget.helperText != null
         ? widget.helperText!
         : '';
+    final accessibleHintSemanticText = MarkdownSpanBuilder.toPlainText(
+      hintSemanticText,
+    );
     final currentText = _hiddenController.text;
     final semanticsLabel = isError
         ? '${l10n?.core_pinCodeInput_pinCode_label_a11y(digitsCount)},${l10n?.core_common_error_a11y}'
@@ -505,7 +509,7 @@ class _OudsPinCodeInputState extends State<OudsPinCodeInput>
                 : () => _hiddenFocusNode.requestFocus(),
             onLongPress: isSkeletonVisible ? null : _pasteFromClipboard,
             child: Semantics(
-              hint: isSkeletonVisible ? null : hintSemanticText,
+              hint: isSkeletonVisible ? null : accessibleHintSemanticText,
               label: isSkeletonVisible ? null : semanticsLabel,
               child: Row(
                 mainAxisAlignment:
@@ -566,13 +570,13 @@ class _OudsPinCodeInputState extends State<OudsPinCodeInput>
               constraints: BoxConstraints(
                 maxWidth: widget.digitInputDecoration.constrainedMaxWidth
                     ? double.infinity
-                    : digitsCount * pinCodeToken.sizeMaxWidth +
+                    : digitsCount * pinCodeToken.sizeMaxWidthDigitInput +
                           (digitsCount - 1) *
                               pinCodeToken.spaceColumnGapDigitInput,
               ),
               child: Padding(
                 padding: EdgeInsets.only(
-                  top: textInputToken.spacePaddingBlockTopHelperText,
+                  top: textInputToken.spacePaddingBlockHelperText,
                 ),
                 child: Align(
                   alignment: AlignmentDirectional.centerStart,
@@ -586,9 +590,8 @@ class _OudsPinCodeInputState extends State<OudsPinCodeInput>
                         baseStyle: theme.typographyTokens
                             .typeLabelDefaultMedium(context)
                             .copyWith(
-                              color: OudsPinCodeInputTextColorModifier(
-                                context,
-                              ).getPinCodeHelperTextColor(isError),
+                              color: OudsPinCodeInputTextColorModifier(context)
+                                  .getPinCodeHelperTextColor(isError),
                             ),
                       ),
                     ),

@@ -11,14 +11,14 @@
  * //
  */
 
-/// {@category Badge}
-/// {@category Tag}
 /// {@category Alert}
+/// {@category Badge}
 /// {@category List item}
 /// {@category Progress indicator}
+/// {@category Tag}
 library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:ouds_core/components/alert/ouds_alert_message.dart';
 import 'package:ouds_core/components/badge/ouds_badge.dart';
 

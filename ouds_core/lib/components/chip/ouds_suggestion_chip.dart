@@ -12,7 +12,8 @@
 /// {@category Chip}
 library;
 
-import 'package:flutter/material.dart';
+import 'package:ouds_core/components/card/internal/ouds_card_scope.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:ouds_accessibility_plugin/ouds_accessibility_plugin.dart';
 import 'package:ouds_core/components/chip/internal/ouds_chip_background_modifier.dart';
@@ -20,7 +21,7 @@ import 'package:ouds_core/components/chip/internal/ouds_chip_border_modifier.dar
 import 'package:ouds_core/components/chip/internal/ouds_chip_control_state.dart';
 import 'package:ouds_core/components/chip/internal/ouds_chip_icon_style_modifier.dart';
 import 'package:ouds_core/components/chip/internal/ouds_chip_text_style_modifier.dart';
-import 'package:ouds_core/components/common/OudsBorder.dart';
+import 'package:ouds_core/components/common/ouds_border.dart';
 import 'package:ouds_core/components/common/ouds_icon.dart';
 import 'package:ouds_core/components/control/internal/interaction/ouds_inherited_interaction_model.dart';
 import 'package:ouds_core/components/skeleton/internal/ouds_skeleton_layout.dart';
@@ -88,15 +89,7 @@ enum OudsChipStyle { defaultStyle, selected }
 ///
 class OudsSuggestionChip extends StatefulWidget {
   final String? label;
-  @Deprecated(
-    "This parameter is deprecated and will be removed in a future version. Use icon instead in OudsSuggestionChip.icon constructor .",
-  )
-  final String? avatar;
   final OudsIcon? icon;
-  @Deprecated(
-    "This parameter is deprecated and will be removed in a future version. Use icon.semanticsLabel instead in OudsSuggestionChip.icon constructor .",
-  )
-  final String? contentDescription;
   final VoidCallback? onPressed;
   final bool skeleton;
 
@@ -106,14 +99,6 @@ class OudsSuggestionChip extends StatefulWidget {
   const OudsSuggestionChip({
     super.key,
     this.label,
-    @Deprecated(
-      "This parameter is deprecated and will be removed in a future version. Use icon instead in OudsSuggestionChip.icon constructor .",
-    )
-    this.avatar,
-    @Deprecated(
-      "This parameter is deprecated and will be removed in a future version. Use icon.semanticsLabel instead in OudsSuggestionChip.icon constructor .",
-    )
-    this.contentDescription,
     this.onPressed,
     this.skeleton = false,
   }) : icon = null;
@@ -128,25 +113,20 @@ class OudsSuggestionChip extends StatefulWidget {
     this.icon,
     this.onPressed,
     this.skeleton = false,
-  }) : avatar = null,
-       contentDescription = null;
+  });
 
   @override
   State<OudsSuggestionChip> createState() => _OudsSuggestionChipState();
 
   /// Property that detects and returns the chip layout based on the provided elements (text and/or icon)
-  OudsChipLayout get layout => _detectLayout(label, avatar, icon?.assetsName);
+  OudsChipLayout get layout => _detectLayout(label, icon?.assetsName);
 
-  static OudsChipLayout _detectLayout(
-    String? label,
-    String? avatar,
-    String? icon,
-  ) {
-    if (label != null && (icon != null || avatar != null)) {
+  static OudsChipLayout _detectLayout(String? label, String? icon) {
+    if (label != null && icon != null) {
       return OudsChipLayout.iconAndText;
     } else if (label != null) {
       return OudsChipLayout.textOnly;
-    } else if (icon != null || avatar != null) {
+    } else if (icon != null) {
       return OudsChipLayout.iconOnly;
     }
     return OudsChipLayout.textOnly;
@@ -154,6 +134,10 @@ class OudsSuggestionChip extends StatefulWidget {
 }
 
 class _OudsSuggestionChipState extends State<OudsSuggestionChip> {
+  // A disabled card disables its OUDS content.
+  VoidCallback? get _onPressed =>
+      OudsCardScope.enabledOf(context) ? widget.onPressed : null;
+
   late FocusNode _focusNode;
   bool _isHovered = false;
   bool _isPressed = false;
@@ -190,7 +174,7 @@ class _OudsSuggestionChipState extends State<OudsSuggestionChip> {
   }
 
   void _handleFocusChange(bool focus) {
-    if (widget.onPressed == null) {
+    if (_onPressed == null) {
       _isFocused = false; // Ignore focus changes if disabled
     }
     setState(() => _isFocused = focus);
@@ -198,7 +182,7 @@ class _OudsSuggestionChipState extends State<OudsSuggestionChip> {
 
   @override
   Widget build(BuildContext context) {
-    final isDisabled = widget.onPressed == null;
+    final isDisabled = _onPressed == null;
     final interactionModelHover = OudsInheritedInteractionModel.of(
       context,
       InteractionAspect.hover,
@@ -301,15 +285,16 @@ class _OudsSuggestionChipState extends State<OudsSuggestionChip> {
                     child: Container(
                       decoration: BoxDecoration(
                         border: OudsBorder().borderAll(
-                          color: OudsTheme.of(
-                            context,
-                          ).colorScheme(context).borderFocus,
+                          color: OudsTheme.of(context)
+                              .colorScheme(context)
+                              .borderFocus,
                           width: OudsTheme.of(context).borderTokens.widthFocus,
                         ),
                         borderRadius: BorderRadius.circular(
-                          OudsTheme.of(
-                                context,
-                              ).componentsTokens(context).chip.borderRadius +
+                          OudsTheme.of(context)
+                                  .componentsTokens(context)
+                                  .chip
+                                  .borderRadius +
                               OudsTheme.of(context).borderTokens.widthFocus,
                         ),
                       ),
@@ -321,25 +306,27 @@ class _OudsSuggestionChipState extends State<OudsSuggestionChip> {
                   hasSecurityMargin: false,
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(
-                      OudsTheme.of(
-                        context,
-                      ).componentsTokens(context).chip.borderRadius,
+                      OudsTheme.of(context)
+                          .componentsTokens(context)
+                          .chip
+                          .borderRadius,
                     ),
                   ),
                   content: (context) => Container(
                     decoration: BoxDecoration(
                       border: OudsBorder().borderAll(
                         color: _isFocused
-                            ? OudsTheme.of(
-                                context,
-                              ).colorScheme(context).borderFocusInset
+                            ? OudsTheme.of(context)
+                                  .colorScheme(context)
+                                  .borderFocusInset
                             : Colors.transparent,
                         width: borderTokens.widthFocusInset,
                       ),
                       borderRadius: BorderRadius.circular(
-                        OudsTheme.of(
-                          context,
-                        ).componentsTokens(context).chip.borderRadius,
+                        OudsTheme.of(context)
+                            .componentsTokens(context)
+                            .chip
+                            .borderRadius,
                       ),
                     ),
                     child: _buildLayout(
@@ -419,12 +406,12 @@ class _OudsSuggestionChipState extends State<OudsSuggestionChip> {
     final resolvedSemanticsLabel =
         widget.icon != null && widget.icon!.semanticsLabel != null
         ? widget.icon!.semanticsLabel
-        : widget.contentDescription ?? l10n?.core_chip_chip_icon_a11y;
+        : l10n?.core_chip_chip_icon_a11y;
 
     return Semantics(
       label: resolvedSemanticsLabel,
       button: true,
-      enabled: widget.onPressed != null,
+      enabled: _onPressed != null,
       child: Stack(
         children: [
           // Draws the border behind the content without affecting layout size.
@@ -439,9 +426,10 @@ class _OudsSuggestionChipState extends State<OudsSuggestionChip> {
                   _isHighContrast,
                 ),
                 borderRadius: BorderRadius.circular(
-                  OudsTheme.of(
-                    context,
-                  ).componentsTokens(context).chip.borderRadius,
+                  OudsTheme.of(context)
+                      .componentsTokens(context)
+                      .chip
+                      .borderRadius,
                 ),
               ),
             ),
@@ -466,7 +454,7 @@ class _OudsSuggestionChipState extends State<OudsSuggestionChip> {
                   ExcludeSemantics(
                     child: _buildIcon(
                       context,
-                      widget.avatar ?? widget.icon?.assetsName ?? "",
+                      widget.icon?.assetsName ?? "",
                       chipState,
                     ),
                   ),
@@ -492,7 +480,7 @@ class _OudsSuggestionChipState extends State<OudsSuggestionChip> {
 
     return Semantics(
       button: true,
-      enabled: widget.onPressed != null,
+      enabled: _onPressed != null,
       child: Stack(
         children: [
           // Draws the border behind the content without affecting layout size.
@@ -507,9 +495,10 @@ class _OudsSuggestionChipState extends State<OudsSuggestionChip> {
                   _isHighContrast,
                 ),
                 borderRadius: BorderRadius.circular(
-                  OudsTheme.of(
-                    context,
-                  ).componentsTokens(context).chip.borderRadius,
+                  OudsTheme.of(context)
+                      .componentsTokens(context)
+                      .chip
+                      .borderRadius,
                 ),
               ),
             ),
@@ -535,7 +524,7 @@ class _OudsSuggestionChipState extends State<OudsSuggestionChip> {
                   ExcludeSemantics(
                     child: _buildIcon(
                       context,
-                      widget.avatar ?? widget.icon?.assetsName ?? "",
+                      widget.icon?.assetsName ?? "",
                       chipState,
                     ),
                   ),
@@ -575,7 +564,7 @@ class _OudsSuggestionChipState extends State<OudsSuggestionChip> {
 
     return Semantics(
       button: true,
-      enabled: widget.onPressed != null,
+      enabled: _onPressed != null,
       child: Stack(
         children: [
           // Draws the border behind the content without affecting layout size.
@@ -590,9 +579,10 @@ class _OudsSuggestionChipState extends State<OudsSuggestionChip> {
                   _isHighContrast,
                 ),
                 borderRadius: BorderRadius.circular(
-                  OudsTheme.of(
-                    context,
-                  ).componentsTokens(context).chip.borderRadius,
+                  OudsTheme.of(context)
+                      .componentsTokens(context)
+                      .chip
+                      .borderRadius,
                 ),
               ),
             ),
@@ -644,9 +634,10 @@ class _OudsSuggestionChipState extends State<OudsSuggestionChip> {
     OudsChipControlState controlItemState,
   ) {
     final controlIconModifier = OudsChipControlIconColorModifier(context);
-    final sizeIcon = OudsTheme.of(
-      context,
-    ).componentsTokens(context).chip.sizeIcon;
+    final sizeIcon = OudsTheme.of(context)
+        .componentsTokens(context)
+        .chip
+        .sizeIcon;
 
     final isTinted = widget.icon != null && widget.icon!.tinted;
 

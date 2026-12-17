@@ -14,7 +14,7 @@
 /// @nodoc
 library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:ouds_core/components/navigation/internal/ouds_navigation_bar_state.dart';
 import 'package:ouds_theme_contract/ouds_theme.dart';
 import 'package:ouds_theme_contract/theme/utilities/theme_utils.dart';
@@ -69,7 +69,7 @@ class OudsNavigationBarStatusModifier {
       case OudsNavigationBarControlState.enabled:
         return isSelected
             ? barTheme.colorCurrentIndicatorAndroidSelectedEnabled
-            : barTheme.colorCurrentIndicatorAndroidUnselectedDisabled;
+            : Colors.transparent;
       case OudsNavigationBarControlState.hovered:
         return isSelected
             ? barTheme.colorCurrentIndicatorAndroidSelectedHover

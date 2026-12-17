@@ -10,7 +10,7 @@
  * Software description: Flutter library of reusable graphical components for Android and iOS
  */
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:ouds_theme_contract/ouds_theme_contract.dart';
 import 'package:ouds_theme_contract/ouds_tokens_provider.dart';
 import 'package:ouds_theme_contract/theme/scheme/color/ouds_color_scheme.dart';
@@ -36,6 +36,7 @@ import 'package:ouds_theme_sosh/components/sosh_bar_tokens.dart';
 import 'package:ouds_theme_sosh/components/sosh_bulletList_tokens.dart';
 import 'package:ouds_theme_sosh/components/sosh_buttonMono_tokens.dart';
 import 'package:ouds_theme_sosh/components/sosh_button_tokens.dart';
+import 'package:ouds_theme_sosh/components/sosh_card_tokens.dart';
 import 'package:ouds_theme_sosh/components/sosh_checkbox_tokens.dart';
 import 'package:ouds_theme_sosh/components/sosh_chip_tokens.dart';
 import 'package:ouds_theme_sosh/components/sosh_divider_tokens.dart';
@@ -239,6 +240,7 @@ class SoshTheme implements OudsThemeContract {
       bulletList: SoshBulletListTokens(providersTokens(context)),
       button: SoshButtonTokens(providersTokens(context)),
       buttonMono: SoshButtonMonoTokens(providersTokens(context)),
+      card: SoshCardTokens(providersTokens(context)),
       checkbox: SoshCheckboxTokens(providersTokens(context)),
       chip: SoshChipTokens(providersTokens(context)),
       divider: SoshDividerTokens(providersTokens(context)),

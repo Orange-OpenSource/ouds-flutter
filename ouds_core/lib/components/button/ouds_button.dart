@@ -13,7 +13,7 @@
 library;
 
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:ouds_core/components/button/internal/ouds_button_border_modifier.dart';
@@ -22,7 +22,8 @@ import 'package:ouds_core/components/button/internal/ouds_button_icon_modifier.d
 import 'package:ouds_core/components/button/internal/ouds_button_loading_modifier.dart';
 import 'package:ouds_core/components/button/internal/ouds_button_style_modifier.dart';
 import 'package:ouds_core/components/button/internal/ouds_button_utils.dart';
-import 'package:ouds_core/components/common/OudsBorder.dart';
+import 'package:ouds_core/components/common/ouds_border.dart';
+import 'package:ouds_core/components/card/internal/ouds_card_scope.dart';
 import 'package:ouds_core/components/common/ouds_icon.dart';
 import 'package:ouds_core/components/progress_indicator/ouds_progress_indicator.dart';
 import 'package:ouds_core/components/skeleton/internal/ouds_skeleton_layout.dart';
@@ -48,21 +49,6 @@ enum OudsButtonAppearance {
   brand,
   minimal,
   negative,
-}
-
-///
-/// A circular loading indicator displayed in the button.
-///
-/// param [progress] The loading progress, where 0.0 represents no progress and 1.0 represents full progress.
-///   Values outside of this range are coerced into the range.
-///  Set this value to `null` to display a circular indeterminate progress indicator.
-///
-@Deprecated(
-  "This class is deprecated and will be removed in a future version. Use the isLoading boolean parameter instead.",
-)
-class Loader {
-  final double? progress;
-  Loader({this.progress});
 }
 
 ///The [OudsButtonLayout] defines the layout of the button’s content.
@@ -190,15 +176,8 @@ enum OudsButtonComponent {
 ///
 class OudsButton extends StatefulWidget {
   final String? label;
-  @Deprecated(
-    'The String type of `icon` is deprecated and will be removed in a future version, use the OudsIcon type instead.',
-  )
   final OudsIcon? icon;
   final VoidCallback? onPressed;
-  @Deprecated(
-    "This parameter is deprecated and will be removed in a future version. Use isLoading instead.",
-  )
-  final Loader? loader;
   final bool? isLoading;
   final OudsButtonAppearance appearance;
   final String? package;
@@ -219,13 +198,13 @@ class OudsButton extends StatefulWidget {
   /// Navigation layout used internally by [OudsNavigationButton].
   ///
   /// `null` for standard buttons.
-  final OudsNavigationButtonLayout? _navigationLayout;
+  final OudsNavigationButtonLayout? navigationLayout;
 
   /// Custom accessibility label used in icon-only navigation buttons.
-  final String? _semanticsLabel;
+  final String? semanticsLabel;
 
   /// Optional badge to display on the button.
-  final OudsTopBarActionBadge? _badge;
+  final OudsTopBarActionBadge? badge;
 
   /// Whether to display the button's skeleton.
   final bool skeleton;
@@ -235,7 +214,6 @@ class OudsButton extends StatefulWidget {
     this.label,
     this.icon,
     this.onPressed,
-    this.loader,
     this.isLoading = false,
     required this.appearance,
     this.package,
@@ -244,9 +222,9 @@ class OudsButton extends StatefulWidget {
     this.skeleton = false,
   }) : _size = OudsButtonSize.defaultSize,
        _component = OudsButtonComponent.defaultButton,
-       _navigationLayout = null,
-       _semanticsLabel = null,
-       _badge = null;
+       navigationLayout = null,
+       semanticsLabel = null,
+       badge = null;
 
   /// Creates an [OudsButton] with [OudsButtonSize.small], for contexts where space is constrained.
   ///
@@ -267,7 +245,6 @@ class OudsButton extends StatefulWidget {
     this.label,
     this.icon,
     this.onPressed,
-    this.loader,
     this.isLoading = false,
     required this.appearance,
     this.package,
@@ -276,9 +253,9 @@ class OudsButton extends StatefulWidget {
     this.skeleton = false,
   }) : _size = OudsButtonSize.small,
        _component = OudsButtonComponent.defaultButton,
-       _navigationLayout = null,
-       _semanticsLabel = null,
-       _badge = null;
+       navigationLayout = null,
+       semanticsLabel = null,
+       badge = null;
 
   /// Internal constructor used exclusively by [OudsNavigationButton].
   ///
@@ -290,25 +267,21 @@ class OudsButton extends StatefulWidget {
     required this.appearance,
     this.package,
     this.isFullWidth = false,
-    OudsButtonSize size = OudsButtonSize.defaultSize,
-    this.loader,
     this.isLoading = false,
-    required OudsNavigationButtonLayout navigationLayout,
-    String? semanticsLabel,
+    this.navigationLayout,
+    this.semanticsLabel,
     this.skeleton = false,
-  }) : _size = size,
-       _component = OudsButtonComponent.navigationButton,
-       _navigationLayout = navigationLayout,
-       _semanticsLabel = semanticsLabel,
+  }) : _component = OudsButtonComponent.navigationButton,
        tinted = true,
-       _badge = null;
+       _size = OudsButtonSize.defaultSize,
+       badge = null;
 
   @override
   State<OudsButton> createState() => _OudsButtonState();
 
   /// Property that detects and returns the button layout based on the provided elements (text and/or icon)
   OudsButtonLayout get layout =>
-      _detectLayout(label, icon?.assetsName, _navigationLayout);
+      _detectLayout(label, icon?.assetsName, navigationLayout);
 
   /// Derives the [OudsButtonLayout] from the supplied parameters.
   ///
@@ -347,23 +320,23 @@ class OudsButton extends StatefulWidget {
     required this.appearance,
     this.package,
     this.isFullWidth = false,
-    OudsButtonSize size = OudsButtonSize.defaultSize,
-    String? semanticsLabel,
-    OudsTopBarActionBadge? badge,
+    this.semanticsLabel,
+    this.badge,
     required OudsButtonControlState buttonState,
   }) : label = null,
-       _size = size,
        _component = OudsButtonComponent.defaultButton,
-       _navigationLayout = null,
-       _semanticsLabel = semanticsLabel,
-       _badge = badge,
+       navigationLayout = null,
        tinted = true,
        isLoading = false,
-       loader = null,
+       _size = OudsButtonSize.defaultSize,
        skeleton = false;
 }
 
 class _OudsButtonState extends State<OudsButton> {
+  /// The press callback, ignored while the button sits in a disabled card.
+  VoidCallback? get _onPressed =>
+      OudsCardScope.enabledOf(context) ? widget.onPressed : null;
+
   // Tracks hover and press states manually for custom SVG icon rendering.
   //
   // Flutter’s [ButtonStyle] uses [WidgetStateProperty] for styling based on
@@ -398,7 +371,7 @@ class _OudsButtonState extends State<OudsButton> {
   }
 
   void _handleFocusChange(bool focus) {
-    if (widget.onPressed == null) {
+    if (_onPressed == null) {
       _isFocused = false;
     } // Ignore focus changes if disabled
     setState(() => _isFocused = focus);
@@ -430,11 +403,11 @@ class _OudsButtonState extends State<OudsButton> {
     // using internal flags managed via a [MouseRegion] and gesture listeners.
     // This state is used to compute dynamic styling (e.g., background color).
     final buttonStateDeterminer = OudsButtonControlStateDeterminer(
-      enabled: widget.onPressed != null,
+      enabled: _onPressed != null,
       isPressed: _isPressed,
       isHovered: _isHovered,
       isFocused: _isFocused,
-      isLoading: widget.loader != null || widget.isLoading == true,
+      isLoading: widget.isLoading == true,
     );
     final buttonState = buttonStateDeterminer.determineControlState();
     final borderTokens = OudsTheme.of(context).borderTokens;
@@ -487,9 +460,9 @@ class _OudsButtonState extends State<OudsButton> {
                     child: Container(
                       decoration: BoxDecoration(
                         border: OudsBorder().borderAll(
-                          color: OudsTheme.of(
-                            context,
-                          ).colorScheme(context).borderFocusInset,
+                          color: OudsTheme.of(context)
+                              .colorScheme(context)
+                              .borderFocusInset,
                           width: borderTokens.widthFocusInset,
                         ),
                         borderRadius: buttonBorderRadius,
@@ -529,15 +502,15 @@ class _OudsButtonState extends State<OudsButton> {
 
     switch (widget.layout) {
       case OudsButtonLayout.iconOnly:
-        if (widget._badge != null) {
+        if (widget.badge != null) {
           return buildIconBadgeButton(
             context,
             widget.layout,
             widget.appearance,
             buttonState,
-            widget.onPressed,
+            _onPressed,
             widget.icon?.assetsName,
-            widget._badge,
+            widget.badge,
             widget.package,
           );
         } else {
@@ -597,7 +570,7 @@ class _OudsButtonState extends State<OudsButton> {
                     appearance: widget.appearance,
                     layout: widget.layout,
                     buttonState: buttonState,
-                    navigationLayout: widget._navigationLayout,
+                    navigationLayout: widget.navigationLayout,
                     componentType: widget._component,
                   ),
                   child: Row(
@@ -610,9 +583,9 @@ class _OudsButtonState extends State<OudsButton> {
                       Flexible(
                         fit: FlexFit.loose,
                         child: Opacity(
-                          opacity: OudsTheme.of(
-                            context,
-                          ).opacityTokens.invisible,
+                          opacity: OudsTheme.of(context)
+                              .opacityTokens
+                              .invisible,
                           child: Text(
                             widget.label ?? "",
                             style: _labelTypography(context),
@@ -628,7 +601,7 @@ class _OudsButtonState extends State<OudsButton> {
                     appearance: OudsButtonAppearance.minimal,
                     layout: OudsButtonLayout.iconOnly,
                     buttonState: buttonState,
-                    navigationLayout: widget._navigationLayout,
+                    navigationLayout: widget.navigationLayout,
                     componentType: widget._component,
                   ),
                   onPressed: null,
@@ -653,15 +626,15 @@ class _OudsButtonState extends State<OudsButton> {
               child: ExcludeSemantics(
                 child: OutlinedButton(
                   focusNode: _focusNode,
-                  onPressed: widget.onPressed == null
+                  onPressed: _onPressed == null
                       ? null
-                      : () => _handlePressed(widget.onPressed),
+                      : () => _handlePressed(_onPressed),
                   style: OudsButtonStyleModifier.buildButtonStyle(
                     context,
                     appearance: widget.appearance,
                     layout: widget.layout,
                     buttonState: buttonState,
-                    navigationLayout: widget._navigationLayout,
+                    navigationLayout: widget.navigationLayout,
                     componentType: widget._component,
                     size: widget._size,
                   ),
@@ -704,7 +677,7 @@ class _OudsButtonState extends State<OudsButton> {
 
   /// Builds the navigation button layout (next or previous chevron with optional label).
   ///
-  /// Used exclusively when [widget._navigationLayout] is not `null`, i.e. when
+  /// Used exclusively when [widget.navigationLayout] is not `null`, i.e. when
   /// [OudsButton] is instantiated via [OudsButton._internal] by [OudsNavigationButton].
   Widget _buildNavigationButton(
     BuildContext context,
@@ -712,7 +685,7 @@ class _OudsButtonState extends State<OudsButton> {
   ) {
     final buttonToken = OudsTheme.of(context).componentsTokens(context).button;
     final isNextLayout =
-        widget._navigationLayout == OudsNavigationButtonLayout.next;
+        widget.navigationLayout == OudsNavigationButtonLayout.next;
     switch (buttonState) {
       case OudsButtonControlState.loading:
         final buttonIconAndText = Semantics(
@@ -730,7 +703,7 @@ class _OudsButtonState extends State<OudsButton> {
                     appearance: widget.appearance,
                     layout: widget.layout,
                     buttonState: buttonState,
-                    navigationLayout: widget._navigationLayout,
+                    navigationLayout: widget.navigationLayout,
                     componentType: widget._component,
                     size: widget._size,
                   ),
@@ -741,9 +714,8 @@ class _OudsButtonState extends State<OudsButton> {
                         fit: FlexFit.loose,
                         child: Text(
                           widget.label ?? "",
-                          style: _labelTypography(
-                            context,
-                          ).copyWith(color: Colors.transparent),
+                          style: _labelTypography(context)
+                              .copyWith(color: Colors.transparent),
                         ),
                       ),
                       SizedBox(
@@ -759,7 +731,7 @@ class _OudsButtonState extends State<OudsButton> {
                     appearance: OudsButtonAppearance.minimal,
                     layout: OudsButtonLayout.iconOnly,
                     buttonState: buttonState,
-                    navigationLayout: widget._navigationLayout,
+                    navigationLayout: widget.navigationLayout,
                     componentType: widget._component,
                     size: widget._size,
                   ),
@@ -780,21 +752,21 @@ class _OudsButtonState extends State<OudsButton> {
             onTapUp: (_) => setState(() => _isPressed = false),
             onTapCancel: () => setState(() => _isPressed = false),
             child: Semantics(
-              label: widget.label ?? "${widget._semanticsLabel}",
+              label: widget.label ?? "${widget.semanticsLabel}",
               button: true,
-              enabled: widget.onPressed != null,
+              enabled: _onPressed != null,
               child: ExcludeSemantics(
                 child: OutlinedButton(
                   focusNode: _focusNode,
-                  onPressed: widget.onPressed == null
+                  onPressed: _onPressed == null
                       ? null
-                      : () => _handlePressed(widget.onPressed),
+                      : () => _handlePressed(_onPressed),
                   style: OudsButtonStyleModifier.buildButtonStyle(
                     context,
                     appearance: widget.appearance,
                     layout: widget.layout,
                     buttonState: buttonState,
-                    navigationLayout: widget._navigationLayout,
+                    navigationLayout: widget.navigationLayout,
                     componentType: widget._component,
                     size: widget._size,
                   ),
@@ -871,7 +843,7 @@ class _OudsButtonState extends State<OudsButton> {
 
   /// Builds the icon-only layout for a standard or navigation [OudsButton].
   ///
-  /// In navigation context, [widget._semanticsLabel] is used as the accessibility
+  /// In navigation context, [widget.semanticsLabel] is used as the accessibility
   /// label instead of the default localized string.
   Widget _buildButtonIconOnly(
     BuildContext context,
@@ -892,7 +864,7 @@ class _OudsButtonState extends State<OudsButton> {
               appearance: widget.appearance,
               layout: OudsButtonLayout.iconOnly,
               buttonState: buttonState,
-              navigationLayout: widget._navigationLayout,
+              navigationLayout: widget.navigationLayout,
               componentType: widget._component,
               size: widget._size,
             ),
@@ -914,11 +886,11 @@ class _OudsButtonState extends State<OudsButton> {
             onTapUp: (_) => setState(() => _isPressed = false),
             onTapCancel: () => setState(() => _isPressed = false),
             child: Semantics(
-              label: widget._navigationLayout != null
-                  ? widget._semanticsLabel
+              label: widget.navigationLayout != null
+                  ? widget.semanticsLabel
                   : widget.icon?.semanticsLabel,
               button: true,
-              enabled: widget.onPressed != null,
+              enabled: _onPressed != null,
               child: ExcludeSemantics(
                 child: SizedBox(
                   width: buttonToken.sizeMinWidth(widget._size),
@@ -929,13 +901,13 @@ class _OudsButtonState extends State<OudsButton> {
                       appearance: widget.appearance,
                       layout: widget.layout,
                       buttonState: buttonState,
-                      navigationLayout: widget._navigationLayout,
+                      navigationLayout: widget.navigationLayout,
                       componentType: widget._component,
                       size: widget._size,
                     ),
-                    onPressed: widget.onPressed == null
+                    onPressed: _onPressed == null
                         ? null
-                        : () => _handlePressed(widget.onPressed),
+                        : () => _handlePressed(_onPressed),
                     icon: _buildIcon(
                       context,
                       widget.icon?.assetsName ?? "",
@@ -1003,9 +975,9 @@ class _OudsButtonState extends State<OudsButton> {
             componentType: widget._component,
             size: widget._size,
           ),
-          onPressed: widget.onPressed == null
+          onPressed: _onPressed == null
               ? null
-              : () => _handlePressed(widget.onPressed),
+              : () => _handlePressed(_onPressed),
           child: Text(
             widget.label ?? "",
             textAlign: TextAlign.center,
@@ -1019,9 +991,10 @@ class _OudsButtonState extends State<OudsButton> {
   /// Builds the [OudsCircularProgressIndicator] shown inside the button during a loading state.
   Widget _buildLoadingIndicator(BuildContext context) {
     {
-      final progressIndicatorSize = OudsTheme.of(
-        context,
-      ).componentsTokens(context).button.sizeProgressIndicator(widget._size);
+      final progressIndicatorSize = OudsTheme.of(context)
+          .componentsTokens(context)
+          .button
+          .sizeProgressIndicator(widget._size);
 
       return SizedBox(
         width: progressIndicatorSize,
@@ -1053,7 +1026,7 @@ class _OudsButtonState extends State<OudsButton> {
   /// Renders the correct SVG icon for the current button state and appearance.
   ///
   /// For navigation buttons, the chevron asset is selected based on
-  /// [widget._navigationLayout] ([OudsNavigationButtonLayout.next] or
+  /// [widget.navigationLayout] ([OudsNavigationButtonLayout.next] or
   /// [OudsNavigationButtonLayout.previous]). The icon is scaled with the
   /// system text scale factor, clamped between `1.0×` and `2.0×`.
   ///
@@ -1062,9 +1035,9 @@ class _OudsButtonState extends State<OudsButton> {
   Widget _buildIcon(
     BuildContext context,
     String assetName,
-    final OudsButtonAppearance appearance,
-    final OudsButtonLayout layout,
-    final OudsButtonControlState buttonState,
+    OudsButtonAppearance appearance,
+    OudsButtonLayout layout,
+    OudsButtonControlState buttonState,
   ) {
     final bool isTinted = widget.icon?.tinted ?? true;
     final Color? iconColor = isTinted
@@ -1080,8 +1053,8 @@ class _OudsButtonState extends State<OudsButton> {
     );
     final scaledIconSize = baseIconSize * textScaleFactor.clamp(1.0, 2.0);
 
-    if (widget._navigationLayout != null) {
-      switch (widget._navigationLayout) {
+    if (widget.navigationLayout != null) {
+      switch (widget.navigationLayout) {
         case OudsNavigationButtonLayout.next:
           return SvgPicture.asset(
             package: widget.package,
@@ -1230,10 +1203,6 @@ class OudsNavigationButton extends StatelessWidget {
   final OudsNavigationButtonAppearance appearance;
   final String? label;
   final VoidCallback? onPressed;
-  @Deprecated(
-    "This parameter is deprecated and will be removed in a future version. Use isLoading instead.",
-  )
-  final Loader? loader;
   final bool? isLoading;
   final String? package;
   final bool? isFullWidth;
@@ -1248,7 +1217,6 @@ class OudsNavigationButton extends StatelessWidget {
     required this.layout,
     required this.appearance,
     this.package,
-    this.loader,
     this.isLoading = false,
     this.isFullWidth,
     this.semanticsLabel,
@@ -1277,10 +1245,8 @@ class OudsNavigationButton extends StatelessWidget {
       package: package,
       navigationLayout: layout,
       isFullWidth: isFullWidth,
-      loader: loader,
       isLoading: isLoading,
       semanticsLabel: semanticsLabel,
-      size: size,
       skeleton: skeleton,
     );
   }

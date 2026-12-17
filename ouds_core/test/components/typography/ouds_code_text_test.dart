@@ -10,7 +10,7 @@
 // Software description: Flutter library of reusable graphical components
 //
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ouds_core/components/typography/ouds_annotated_text.dart';
 import 'package:ouds_core/components/typography/ouds_code_text.dart';
@@ -31,7 +31,7 @@ void main() {
     testWidgets('applies the color override when provided', (tester) async {
       await tester.pumpWidget(
         testableWidget(
-          const OudsCodeText(text: 'Colored text', color: Colors.red),
+          OudsCodeText(text: 'Colored text', colorBuilder: (_) => Colors.red),
         ),
       );
 
@@ -58,7 +58,10 @@ void main() {
           OudsCodeText.rich(
             text: buildOudsAnnotatedText((builder) {
               builder.append('Plain ');
-              builder.withColor((context) => Colors.red, () => builder.append('Colored'));
+              builder.withColor(
+                (context) => Colors.red,
+                () => builder.append('Colored'),
+              );
             }),
           ),
         ),

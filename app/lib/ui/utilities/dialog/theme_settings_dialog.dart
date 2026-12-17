@@ -10,7 +10,7 @@
  * Software description: Flutter library of reusable graphical components for Android and iOS
  */
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:ouds_core/components/button/ouds_button.dart';
 import 'package:ouds_flutter_demo/l10n/app_localizations.dart';
 import 'package:ouds_flutter_demo/ui/theme/theme_controller.dart';
@@ -52,6 +52,7 @@ class _ThemeSettingsDialogState extends State<ThemeSettingsDialog> {
   late bool _isTextInputRounded;
   late bool _isAlertMessageRounded;
   late bool _isCardItemRounded;
+  late bool _isCardRounded;
   late bool _isProgressIndicatorRounded;
 
   @override
@@ -62,6 +63,7 @@ class _ThemeSettingsDialogState extends State<ThemeSettingsDialog> {
     _isAlertMessageRounded =
         widget.themeController.onBorderRadiusAlertMessageState;
     _isCardItemRounded = widget.themeController.onBorderRadiusCardItemState;
+    _isCardRounded = widget.themeController.onBorderRadiusCardState;
     _isProgressIndicatorRounded =
         widget.themeController.onBorderRadiusProgressIndicatorState;
   }
@@ -71,15 +73,15 @@ class _ThemeSettingsDialogState extends State<ThemeSettingsDialog> {
     return AlertDialog(
       title: Text(
         context.l10n.app_themeSettingsDialog_label,
-        style: OudsTheme.of(
-          context,
-        ).typographyTokens.typeHeadingMedium(context),
+        style: OudsTheme.of(context).typographyTokens
+            .typeHeadingMedium(context),
       ),
       content: ThemeSettingsDialogContent(
         buttonRoundedConfig: _isButtonRounded,
         textInputRoundedConfig: _isTextInputRounded,
         alertMessageRoundedConfig: _isAlertMessageRounded,
         cardItemRoundedConfig: _isCardItemRounded,
+        cardRoundedConfig: _isCardRounded,
         progressIndicatorRoundedConfig: _isProgressIndicatorRounded,
 
         onAlertMessageRoundedChanged: (value) {
@@ -107,6 +109,11 @@ class _ThemeSettingsDialogState extends State<ThemeSettingsDialog> {
             _isCardItemRounded = value;
           });
         },
+        onCardRoundedChanged: (value) {
+          setState(() {
+            _isCardRounded = value;
+          });
+        },
       ),
       actions: <Widget>[
         OudsButton(
@@ -132,6 +139,7 @@ class _ThemeSettingsDialogState extends State<ThemeSettingsDialog> {
             widget.themeController.setOnBorderRadiusCardItemState(
               _isCardItemRounded,
             );
+            widget.themeController.setOnBorderRadiusCardState(_isCardRounded);
             widget.themeController.setOnBorderRadiusProgressIndicatorState(
               _isProgressIndicatorRounded,
             );

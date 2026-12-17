@@ -10,7 +10,8 @@
  * Software description: Flutter library of reusable graphical components for Android and iOS
  */
 
-import 'package:flutter/material.dart';
+import 'package:flutter/foundation.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:ouds_theme_contract/ouds_theme_contract.dart';
 import 'package:ouds_theme_contract/ouds_tokens_provider.dart';
 import 'package:ouds_theme_contract/theme/scheme/color/ouds_color_scheme.dart';
@@ -36,6 +37,7 @@ import 'package:ouds_theme_orange/components/orange_bar_tokens.dart';
 import 'package:ouds_theme_orange/components/orange_bulletList_tokens.dart';
 import 'package:ouds_theme_orange/components/orange_buttonMono_tokens.dart';
 import 'package:ouds_theme_orange/components/orange_button_tokens.dart';
+import 'package:ouds_theme_orange/components/orange_card_tokens.dart';
 import 'package:ouds_theme_orange/components/orange_checkbox_tokens.dart';
 import 'package:ouds_theme_orange/components/orange_chip_tokens.dart';
 import 'package:ouds_theme_orange/components/orange_divider_tokens.dart';
@@ -396,6 +398,7 @@ class OrangeTheme implements OudsThemeContract {
       bulletList: OrangeBulletListTokens(providersTokens(context)),
       button: OrangeButtonTokens(providersTokens(context)),
       buttonMono: OrangeButtonMonoTokens(providersTokens(context)),
+      card: OrangeCardTokens(providersTokens(context)),
       checkbox: OrangeCheckboxTokens(providersTokens(context)),
       chip: OrangeChipTokens(providersTokens(context)),
       divider: OrangeDividerTokens(providersTokens(context)),

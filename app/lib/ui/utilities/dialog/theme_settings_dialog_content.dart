@@ -10,7 +10,7 @@
  * Software description: Flutter library of reusable graphical components for Android and iOS
  */
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:ouds_core/components/switch/ouds_switch_item.dart';
 import 'package:ouds_flutter_demo/l10n/app_localizations.dart';
 
@@ -25,11 +25,13 @@ class ThemeSettingsDialogContent extends StatelessWidget {
     required this.textInputRoundedConfig,
     required this.alertMessageRoundedConfig,
     required this.cardItemRoundedConfig,
+    required this.cardRoundedConfig,
     required this.progressIndicatorRoundedConfig,
     required this.onButtonRoundedChanged,
     required this.onTextInputRoundedChanged,
     required this.onAlertMessageRoundedChanged,
     required this.onCardItemRoundedChanged,
+    required this.onCardRoundedChanged,
     required this.onProgressIndicatorRoundedChanged,
   });
 
@@ -37,12 +39,14 @@ class ThemeSettingsDialogContent extends StatelessWidget {
   final bool textInputRoundedConfig;
   final bool alertMessageRoundedConfig;
   final bool cardItemRoundedConfig;
+  final bool cardRoundedConfig;
   final bool progressIndicatorRoundedConfig;
 
   final ValueChanged<bool> onButtonRoundedChanged;
   final ValueChanged<bool> onTextInputRoundedChanged;
   final ValueChanged<bool> onAlertMessageRoundedChanged;
   final ValueChanged<bool> onCardItemRoundedChanged;
+  final ValueChanged<bool> onCardRoundedChanged;
   final ValueChanged<bool> onProgressIndicatorRoundedChanged;
 
   @override
@@ -82,6 +86,11 @@ class ThemeSettingsDialogContent extends StatelessWidget {
               context.l10n.app_themeSettingsDialog_roundedCornerCardItems_label,
           value: cardItemRoundedConfig,
           onChanged: onCardItemRoundedChanged,
+        ),
+        OudsSwitchButtonItem(
+          title: context.l10n.app_themeSettingsDialog_roundedCornerCards_label,
+          value: cardRoundedConfig,
+          onChanged: onCardRoundedChanged,
         ),
       ],
     );

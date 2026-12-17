@@ -12,10 +12,11 @@
 /// {@category BottomSheet}
 library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:ouds_core/components/bottom_sheet/internal/ouds_bottom_sheet_constants.dart';
 import 'package:ouds_core/components/bottom_sheet/internal/ouds_bottom_sheet_defaults.dart';
 import 'package:ouds_core/components/bottom_sheet/internal/ouds_bottom_sheet_theme_helper.dart';
+import 'package:ouds_core/components/card/ouds_card_on_background_color.dart';
 import 'package:ouds_core/l10n/gen/ouds_localizations.dart';
 import 'package:ouds_theme_contract/ouds_theme.dart';
 
@@ -25,6 +26,8 @@ const double kOudsBottomSheetPeekHeight =
 
 /// A scaffold that displays a standard (persistent) bottom sheet anchored to
 /// the bottom of the screen, co-existing with the main content.
+///
+/// **Reference design version : draft**
 ///
 /// Unlike a modal bottom sheet, a standard bottom sheet remains visible while
 /// the user interacts with the rest of the screen.
@@ -301,7 +304,14 @@ class OudsBottomSheetScaffoldState extends State<OudsBottomSheetScaffold>
                                     context,
                                     onTap: _isExpanded ? partialExpand : expand,
                                   ),
-                                Flexible(child: widget.sheetContent(context)),
+                                Flexible(
+                                  child: OudsCardOnBackgroundColorScope(
+                                    color: theme
+                                        .colorScheme(context)
+                                        .overlayModal,
+                                    child: widget.sheetContent(context),
+                                  ),
+                                ),
                               ],
                             ),
                           ),

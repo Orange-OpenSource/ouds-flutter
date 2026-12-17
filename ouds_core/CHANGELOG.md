@@ -4,10 +4,27 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased](https://github.com/Orange-OpenSource/ouds-flutter/compare/3.2.0...develop)
+## [Unreleased](https://github.com/Orange-OpenSource/ouds-flutter/compare/4.0.0...develop)
 ### Added
 ### Changed
 ### Fixed
+
+## [4.0.0](https://github.com/Orange-OpenSource/ouds-flutter/compare/3.2.0...4.0.0) - 2026-12-18
+### Added
+- [Library] In library, add `content card` component ([#92](https://github.com/Orange-OpenSource/ouds-flutter/issues/92))
+- [Library] Create component - `Action Card` ([#1052](https://github.com/Orange-OpenSource/ouds-flutter/issues/1052))
+### Changed
+- [Library] Remove deprecated components APIs ([#1124](https://github.com/Orange-OpenSource/ouds-flutter/pull/1124))
+- [Library] update tokens 2.9.0 ([#1054](https://github.com/Orange-OpenSource/ouds-flutter/issues/1054))
+- [Tool] chore(deps): bump flutter_svg from 2.5.1 ([#1123](https://github.com/Orange-OpenSource/ouds-flutter/issues/1123))
+- [Library] In library, add `list item` component v0.4  ([#958](https://github.com/Orange-OpenSource/ouds-flutter/issues/958))
+- [Library][Tool] Upgrade Flutter version from 3.35 to 3.47 ([#980](https://github.com/Orange-OpenSource/ouds-flutter/issues/980))
+- [Library] In library, update pack icons to v2.4 ([#1045](https://github.com/Orange-OpenSource/ouds-flutter/issues/1045))
+- [Library] For documentation, update DSM references ([#996](https://github.com/Orange-OpenSource/ouds-flutter/issues/996))
+- [Library] update tokens 2.8.0 ([#1044](https://github.com/Orange-OpenSource/ouds-flutter/issues/1044))
+### Fixed
+- [Library] Bug `A11Y` Markdown characters used to annotate text are read ([#1025](https://github.com/Orange-OpenSource/ouds-flutter/issues/1025))
+- [Library] Fix `typography` color resolution to respect the local context ([#1082](https://github.com/Orange-OpenSource/ouds-flutter/issues/1082))
 
 ## [3.2.0](https://github.com/Orange-OpenSource/ouds-flutter/compare/3.1.0...3.2.0) - 2026-11-17
 ### Added
@@ -292,8 +309,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 - [Library] Remove style loading `Button` and replace with loader ([#304](https://github.com/Orange-OpenSource/ouds-flutter/issues/304))
 - [Library] Update component - `Button version 3.0` ([#279](https://github.com/Orange-OpenSource/ouds-flutter/issues/279))
-- [Library] Refactor with custom configuration Rounded `Button`, `Tag` and `TextInput` ([#299](-https://github.com/Orange-OpenSource/ouds-flutter/issues/299))
-- [Library] Refactor `Chip` and `Button` classes name ([#298](-https://github.com/Orange-OpenSource/ouds-flutter/issues/298))
+- [Library] Refactor with custom configuration Rounded `Button`, `Tag` and `TextInput` ([#299](https://github.com/Orange-OpenSource/ouds-flutter/issues/299))
+- [Library] Refactor `Chip` and `Button` classes name ([#298](https://github.com/Orange-OpenSource/ouds-flutter/issues/298))
 
 ### Fixed
 - [Library] Wrong token used in tag input for disabled status ([#310](https://github.com/Orange-OpenSource/ouds-flutter/issues/310))

@@ -3,6 +3,7 @@ library;
 
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'ouds_flutter_app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -103,6 +104,10 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get app_themeSettingsDialog_roundedCornerCardItems_label =>
       'Éléments de card à coins arrondis';
+
+  @override
+  String get app_themeSettingsDialog_roundedCornerCards_label =>
+      'Cartes à coins arrondis';
 
   @override
   String get app_themeSettingsDialog_roundedCornerProgressIndicators_label =>
@@ -207,6 +212,20 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get app_tokens_border_style_label => 'Style';
+
+  @override
+  String get app_components_maturity_draft_label => 'Draft';
+
+  @override
+  String get app_components_maturity_wip_label => 'WIP';
+
+  @override
+  String get app_components_maturity_draft_description =>
+      'This component is available for use, but its design is not yet finalized.';
+
+  @override
+  String get app_components_maturity_wip_description =>
+      'This component can be used with limited functionality and no breaking change, as its development is not yet complete.';
 
   @override
   String get app_components_common_color_label => 'Color';
@@ -333,6 +352,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get app_components_common_skeleton_tech => 'Skeleton';
 
   @override
+  String get app_components_common_content_tech => 'Content';
+
+  @override
   String get app_components_alert_tech => 'Alert';
 
   @override
@@ -374,6 +396,69 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get app_components_alert_inlineAlert_description_text =>
       'Une Inline alert est un élément d\'interface utilisateur léger, placé dans le flux de contenu, qui affiche des informations, des commentaires système et des changements d\'état au moyen d\'une communication courte, visible, persistante et non exploitable.';
+
+  @override
+  String get app_components_card_tech => 'Card';
+
+  @override
+  String get app_components_card_description_text =>
+      'Les cartes regroupent des contenus liés dans une surface délimitée. Choisissez une carte de contenu pour des actions indépendantes ou une carte action lorsque toute la surface représente une seule action.';
+
+  @override
+  String get app_components_card_contentCard_tech => 'Content card';
+
+  @override
+  String get app_components_card_actionCard_tech => 'Action card';
+
+  @override
+  String get app_components_card_contentCard_description_text =>
+      'Un card (ou une carte) est un élément d’interface semblable à une surface. Il regroupe des informations liées au sein d’une surface non interactive unique, qui peut contenir des éléments interactifs indépendants.';
+
+  @override
+  String get app_components_card_actionCard_description_text =>
+      'Un action card (ou une carte d’action) est un élément d’interface semblable à une surface. Il regroupe des informations liées au sein d’une surface interactive et permet à l’utilisateur d’effectuer une action principale ou d’accéder à une destination.';
+
+  @override
+  String get app_components_card_actionCard_semantics_a11y =>
+      'Commander Samsung Galaxy S26 FE EE';
+
+  @override
+  String get app_components_card_button => 'Order';
+
+  @override
+  String get app_components_card_contentExampleTagLabel_label => 'New';
+
+  @override
+  String get app_components_card_contentExampleTitle_tech => 'Samsung';
+
+  @override
+  String get app_components_card_contentExampleSubtitle_tech =>
+      'Galaxy S26 FE EE';
+
+  @override
+  String get app_components_card_backgroundColor_tech => 'Background';
+
+  @override
+  String get app_components_card_onBackgroundColor_tech => 'Card on background';
+
+  @override
+  String get app_components_card_alternativeBackground_tech =>
+      'Alternative background';
+
+  @override
+  String get app_components_card_loading_tech => 'Loading';
+
+  @override
+  String get app_components_card_style_filled_tech => 'Filled';
+
+  @override
+  String get app_components_card_style_outlined_tech => 'Outlined';
+
+  @override
+  String get app_components_card_style_elevated_tech => 'Elevated';
+
+  @override
+  String get app_components_card_content_exemple_tech => 'Content example';
 
   @override
   String get app_components_bottomSheet_tech => 'Bottom sheet';
@@ -717,6 +802,12 @@ class AppLocalizationsFr extends AppLocalizations {
   String get app_components_listItem_tech => 'List item';
 
   @override
+  String get app_components_listItem_label => 'Label';
+
+  @override
+  String get app_components_listItem_description => 'Description';
+
+  @override
   String get app_components_listItem_description_text =>
       'L\'élément de liste est un composant d\'interface utilisateur qui affiche une unité d\'information dans une ligne interactive ou non interactive, au sein d\'une liste structurée.\n L\'élément de carte est un composant d\'interface utilisateur qui affiche une unité d\'information dans une carte interactive ou non interactive, au sein d\'une disposition en cartes ou de manière indépendante.';
 
@@ -796,10 +887,19 @@ class AppLocalizationsFr extends AppLocalizations {
   String get app_components_listItem_boldLabel_tech => 'Bold label';
 
   @override
-  String get app_components_listItem_labelContent_tech => 'Label content';
+  String get app_components_listItem_coloredTextsExample_tech =>
+      'Colored texts exemple';
 
   @override
-  String get app_components_listItem_content_tech => 'Content';
+  String get app_components_listItem_coloredTextsExample_description_tech =>
+      'The colors have been set to test all available options. Users can apply them to any text label.';
+
+  @override
+  String get app_components_listItem_richTextApi_tech =>
+      'The Ouds Api Allows the use Rich Text mode .';
+
+  @override
+  String get app_components_listItem_labelContent_tech => 'Label content';
 
   @override
   String get app_components_listItem_contentExampleAlert_label =>
