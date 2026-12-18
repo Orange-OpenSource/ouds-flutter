@@ -23,7 +23,7 @@ dependencies:
   # Orange Theme
   ouds_theme_orange: ^4.0.0
   # material ui
-  material_ui: ^1.13.0
+  material_ui: ^1.14.0
 
 dev_dependencies:
   flutter_test:
