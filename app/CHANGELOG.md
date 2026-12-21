@@ -4,10 +4,33 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased](https://github.com/Orange-OpenSource/ouds-flutter/compare/3.2.0...develop)
+## [Unreleased](https://github.com/Orange-OpenSource/ouds-flutter/compare/4.0.0...develop)
 ### Added
 ### Changed
 ### Fixed
+
+## [4.0.0](https://github.com/Orange-OpenSource/ouds-flutter/compare/3.2.0...4.0.0) - 2026-12-18
+### Added
+- [DemoApp][Library] In library, add `content card` component ([#92](https://github.com/Orange-OpenSource/ouds-flutter/issues/92))
+- [DemoApp][Library] Create component - `Action Card` ([#1052](https://github.com/Orange-OpenSource/ouds-flutter/issues/1052))
+- [DemoApp] For design system toolbox, use `tag` and `inline alert` to show components in `draft` and `WIP` mode ([#1028](https://github.com/Orange-OpenSource/ouds-flutter/issues/1028))
+### Changed
+- [DemoApp][Library] Remove deprecated components APIs ([#1124](https://github.com/Orange-OpenSource/ouds-flutter/pull/1124))
+- [Library] update tokens 2.9.0 ([#1054](https://github.com/Orange-OpenSource/ouds-flutter/issues/1054))
+- [DemoApp][Library][Tool] chore(deps): bump flutter_svg from 2.5.1 ([#1123](https://github.com/Orange-OpenSource/ouds-flutter/issues/1123))
+- [Library][Tool] chore(deps): bump http from 1.6.0 to 1.7.0 ([#1118](https://github.com/Orange-OpenSource/ouds-flutter/issues/1118))
+- [Tool] chore(deps): bump github.com/apple/swift-protobuf ([#1117](https://github.com/Orange-OpenSource/ouds-flutter/issues/1117))
+- [Tool] chore(deps): bump github.com/firebase/firebase-ios-sdk from 11.6.0 to 13.3.0 ([#1116](https://github.com/Orange-OpenSource/ouds-flutter/issues/1116))
+- [Tool] chore(deps): bump ossf/scorecard-action from 2.4.1 to 2.6.0 ([#1114](https://github.com/Orange-OpenSource/ouds-flutter/issues/1114))
+- [DemoApp][Library] In library, add `list item` component v0.4  ([#958](https://github.com/Orange-OpenSource/ouds-flutter/issues/958))
+- [DemoApp][Library][Tool] Upgrade Flutter version from 3.35 to 3.47 ([#980](https://github.com/Orange-OpenSource/ouds-flutter/issues/980))
+- [DemoApp][Library] In library, update pack icons to v2.4 ([#1045](https://github.com/Orange-OpenSource/ouds-flutter/issues/1045))
+- [Library] For documentation, update DSM references ([#996](https://github.com/Orange-OpenSource/ouds-flutter/issues/996))
+- [DemoApp][Library] update tokens 2.8.0 ([#1044](https://github.com/Orange-OpenSource/ouds-flutter/issues/1044))
+### Fixed
+- [Library] Bug `A11Y` Markdown characters used to annotate text are read ([#1025](https://github.com/Orange-OpenSource/ouds-flutter/issues/1025))
+- [Tool] Upgrade deprecated GitHub Actions and fix badges workflow ([#1111](https://github.com/Orange-OpenSource/ouds-flutter/issues/1111))
+- [Library] Fix `typography` color resolution to respect the local context ([#1082](https://github.com/Orange-OpenSource/ouds-flutter/issues/1082))
 
 ## [3.2.0](https://github.com/Orange-OpenSource/ouds-flutter/compare/3.1.0...3.2.0) - 2026-11-17
 ### Added
@@ -330,8 +353,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [DemoApp][Library] Remove style loading `Button` and replace with loader ([#304](https://github.com/Orange-OpenSource/ouds-flutter/issues/304))
 - [DemoApp] Update Kotlin version to 2.0.0 ([#303](https://github.com/Orange-OpenSource/ouds-flutter/issues/303))
 - [DemoApp][Library] Update component - `Button version 3.0` ([#279](https://github.com/Orange-OpenSource/ouds-flutter/issues/279))
-- [DemoApp][Library] Refactor with custom configuration Rounded `Button`, `Tag` and `TextInput` ([#299](-https://github.com/Orange-OpenSource/ouds-flutter/issues/299))
-- [Library] Refactor `Chip` and `Button` classes name ([#298](-https://github.com/Orange-OpenSource/ouds-flutter/issues/298))
+- [DemoApp][Library] Refactor with custom configuration Rounded `Button`, `Tag` and `TextInput` ([#299](https://github.com/Orange-OpenSource/ouds-flutter/issues/299))
+- [Library] Refactor `Chip` and `Button` classes name ([#298](https://github.com/Orange-OpenSource/ouds-flutter/issues/298))
 - [DemoApp] Include Design Component version in Design Toolbox App ([#240](https://github.com/Orange-OpenSource/ouds-flutter/issues/240))
 - [DemoApp] Replace components illustrations by the components themselves ([#247](https://github.com/Orange-OpenSource/ouds-flutter/issues/247))
 - [DemoApp] Replace app icon with Flutter icon for Design Toolbox ([#268](https://github.com/Orange-OpenSource/ouds-flutter/issues/268))

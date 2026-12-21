@@ -11,14 +11,17 @@
 /// {@category BottomSheet}
 library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:ouds_core/components/bottom_sheet/internal/ouds_bottom_sheet_constants.dart';
 import 'package:ouds_core/components/bottom_sheet/internal/ouds_bottom_sheet_defaults.dart';
 import 'package:ouds_core/components/bottom_sheet/internal/ouds_bottom_sheet_theme_helper.dart';
+import 'package:ouds_core/components/card/ouds_card_on_background_color.dart';
 import 'package:ouds_theme_contract/ouds_theme.dart';
 
 /// A modal bottom sheet that temporarily blocks interaction with the main
 /// screen, displaying secondary content anchored to the bottom.
+///
+/// **Reference design version : draft**
 ///
 /// The sheet appears in front of app content with a scrim overlay, and remains
 /// on screen until dismissed by the user (tap outside, swipe down, or back
@@ -132,7 +135,12 @@ class OudsModalBottomSheet {
                     sheetContext,
                     onTap: () => Navigator.of(sheetContext).pop(),
                   ),
-                Expanded(child: builder(sheetContext)),
+                Expanded(
+                  child: OudsCardOnBackgroundColorScope(
+                    color: colorScheme.overlayModal,
+                    child: builder(sheetContext),
+                  ),
+                ),
               ],
             ),
           ),

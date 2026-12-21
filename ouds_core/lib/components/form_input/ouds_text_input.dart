@@ -12,7 +12,8 @@
 /// {@category Text input}
 library;
 
-import 'package:flutter/material.dart';
+import 'package:ouds_core/components/card/internal/ouds_card_scope.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:ouds_core/components/button/ouds_button.dart';
 import 'package:ouds_core/components/common/ouds_icon.dart';
@@ -141,10 +142,15 @@ class OudsTextField extends StatefulWidget {
 }
 
 class _OudsTextInputState extends State<OudsTextField> {
+  // A disabled card disables its OUDS content.
+  bool? get _enabled =>
+      OudsCardScope.enabledOf(context) ? widget.enabled : false;
+
   final bool _isHovered = false;
   bool _isFocused = false;
   FocusNode? _internalFocusNode;
   bool _isTyping = false;
+  String _uncontrolledText = '';
 
   @override
   void initState() {
@@ -167,16 +173,11 @@ class _OudsTextInputState extends State<OudsTextField> {
 
   void _handleTextChanged() {
     // Get the current text from the controller
-    final text = widget.controller?.text ?? '';
+    final text = widget.controller?.text ?? _uncontrolledText;
 
-    // Trigger a rebuild only when the "typing" state actually changes
-    // (prevents unnecessary rebuilds on every keystroke)
-    final typing = text.isNotEmpty;
-    if (typing != _isTyping) {
-      setState(() {
-        _isTyping = typing;
-      });
-    }
+    setState(() {
+      _isTyping = text.isNotEmpty;
+    });
   }
 
   @override
@@ -185,6 +186,22 @@ class _OudsTextInputState extends State<OudsTextField> {
     if (oldWidget.controller != widget.controller) {
       oldWidget.controller?.removeListener(_handleTextChanged);
       widget.controller?.addListener(_handleTextChanged);
+      if (widget.controller == null) {
+        _uncontrolledText = oldWidget.controller?.text ?? _uncontrolledText;
+      }
+    }
+    if (oldWidget.focusNode != widget.focusNode) {
+      (oldWidget.focusNode ?? _internalFocusNode)?.removeListener(
+        _handleFocusChange,
+      );
+      if (widget.focusNode == null) {
+        _internalFocusNode ??= FocusNode();
+        _internalFocusNode!.addListener(_handleFocusChange);
+      } else {
+        _internalFocusNode?.dispose();
+        _internalFocusNode = null;
+        widget.focusNode!.addListener(_handleFocusChange);
+      }
     }
   }
 
@@ -224,7 +241,7 @@ class _OudsTextInputState extends State<OudsTextField> {
 
     // Determine the current control state (enabled, focused, hovered, loading)
     final inputTextStateDeterminer = OudsFormFieldsControlStateDeterminer(
-      enabled: widget.enabled ?? true,
+      enabled: _enabled ?? true,
       isFocused: effectiveIsFocused,
       isHovered: _isHovered,
       isLoading: (widget.decoration.loader != null && _isTyping) ? true : false,
@@ -251,7 +268,7 @@ class _OudsTextInputState extends State<OudsTextField> {
     final l10n = OudsLocalizations.of(context);
 
     //needed for accessibility
-    final contentText = widget.controller?.text ?? "";
+    final contentText = widget.controller?.text ?? _uncontrolledText;
     final prefixText = contentText.isNotEmpty
         ? ", ${widget.decoration.prefix ?? ""}"
         : "";
@@ -261,9 +278,13 @@ class _OudsTextInputState extends State<OudsTextField> {
     final helperText = isError
         ? widget.decoration.errorText ?? ""
         : widget.decoration.helperText ?? "";
+    final accessibleHelperText = MarkdownSpanBuilder.buildBoldOnly(
+      helperText,
+      baseStyle: const TextStyle(),
+    ).toPlainText();
 
     // Determine disabled/readOnly label
-    final isEnabled = widget.enabled ?? true;
+    final isEnabled = _enabled ?? true;
     final isReadOnly = widget.readOnly ?? false;
     final statusLabel = !isEnabled
         ? l10n?.core_common_disabled_a11y ?? ""
@@ -282,9 +303,9 @@ class _OudsTextInputState extends State<OudsTextField> {
       l10n?.core_textInput_trait_a11y,
       widget.decoration.labelText,
       prefixText,
-      contentText,
+      if (!_isFocused) MarkdownSpanBuilder.toPlainText(contentText),
       suffixText,
-      helperText,
+      accessibleHelperText,
       statusLabel,
       hintLabel,
       loadingLabel,
@@ -302,8 +323,12 @@ class _OudsTextInputState extends State<OudsTextField> {
             ? ''
             : l10n?.core_common_hint_a11y,
         value: isError ? l10n?.core_common_error_a11y : null,
-        focused: effectiveFocusNode != null,
+        focused: _isFocused,
         focusable: true,
+        textField: !_isFocused ? true : null,
+        onTap: !_isFocused && isEnabled && !isReadOnly
+            ? effectiveFocusNode?.requestFocus
+            : null,
         child: ConstrainedBox(
           constraints: BoxConstraints(
             minWidth: textInput.sizeMinWidth,
@@ -345,7 +370,7 @@ class _OudsTextInputState extends State<OudsTextField> {
                           (widget.decoration.suffixIcon != null ||
                               widget.decoration.errorText != null ||
                               widget.decoration.loader != null)
-                          ? textInput.spacePaddingInlineTrailingAction
+                          ? textInput.spacePaddingInlineLeadingTrailingAction
                           : textInput.spacePaddingInlineDefault,
                       top: textInput.spacePaddingBlockDefault,
                       bottom: textInput.spacePaddingBlockDefault,
@@ -363,6 +388,7 @@ class _OudsTextInputState extends State<OudsTextField> {
                         Flexible(
                           fit: FlexFit.loose,
                           child: ExcludeSemantics(
+                            excluding: !_isFocused,
                             child:
                                 widget.readOnly == true ||
                                     (widget.decoration.loader != null &&
@@ -481,11 +507,13 @@ class _OudsTextInputState extends State<OudsTextField> {
       style: theme.typographyTokens
           .typeLabelModerateLarge(context)
           .copyWith(color: inputTextTextModifier.getTextColor(state, isError)),
-      enabled: widget.enabled,
+      enabled: _enabled,
       readOnly: widget.readOnly ?? false,
       onChanged: (value) {
         if (widget.controller != null) {
           widget.controller!.text = value;
+        } else {
+          _uncontrolledText = value;
         }
         _handleTextChanged();
         widget.onEditingComplete?.call(value);
@@ -644,7 +672,7 @@ class _OudsTextInputState extends State<OudsTextField> {
     // Return the Text widget with proper color and padding
     return Padding(
       padding: EdgeInsets.only(
-        top: textInput.spacePaddingBlockTopHelperText,
+        top: textInput.spacePaddingBlockHelperText,
         left: textInput.spacePaddingInlineDefault,
         right: textInput.spacePaddingInlineDefault,
       ),
@@ -780,8 +808,7 @@ class _OudsTextInputState extends State<OudsTextField> {
               child: OudsButton(
                 appearance: OudsButtonAppearance.minimal,
                 icon: suffixIcon.icon,
-                onPressed:
-                    ((widget.enabled ?? true) && !(widget.readOnly ?? false))
+                onPressed: ((_enabled ?? true) && !(widget.readOnly ?? false))
                     ? suffixIcon.onPressed
                     : null,
               ),

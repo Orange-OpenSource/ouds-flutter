@@ -13,7 +13,7 @@ This skill applies to the OUDS Flutter repository. Use it for Flutter components
 ## 1. Basic setup
 
 ```dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:ouds_core/l10n/gen/ouds_localizations.dart';
 import 'package:ouds_theme_contract/ouds_theme.dart';
@@ -517,7 +517,78 @@ OudsButton(
   appearance: OudsButtonAppearance.strong,
   onPressed: () {},
 )
+
+OudsButton(
+  label: 'Save',
+  appearance: OudsButtonAppearance.strong,
+  isLoading: true,
+  onPressed: () {},
+)
 ```
+
+---
+
+### Card
+
+Import `package:ouds_core/components/card/ouds_card.dart` for `OudsCard` and
+`package:ouds_core/components/card/ouds_action_card.dart` for `OudsActionCard`.
+Choose a card variant with `OudsCard.elevated()`, `OudsCard.filled()` or
+`OudsCard.outlined()`. For action cards, use `OudsActionCard.elevated()`,
+`OudsActionCard.filled()` or `OudsActionCard.outlined()`. Both components
+expose only named variant constructors and no `style` parameter. Both card
+types support `backgroundColor`, `divider` (filled only), `enabled` and
+`skeleton`. The slot controls its own padding.
+
+Configure corners for both variants through
+`OudsThemeConfigModel(card: OudsCardConfig(rounded: true), child: ...)`.
+Import `package:ouds_theme_contract/config/component/ouds_card_config.dart`.
+There is no per-widget `rounded` parameter; the default is square corners.
+
+```dart
+OudsCard.elevated(
+  semanticsLabel: 'Manage your plan',
+  child: Column(
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      OudsLink(label: 'View plan', onPressed: () {}),
+      OudsLink(label: 'Manage options', onPressed: () {}),
+    ],
+  ),
+)
+
+OudsCard.filled(child: Text('Featured plan'))
+OudsCard.outlined(child: Text('Available options'))
+
+OudsActionCard.elevated(
+  semanticsLabel: 'View your plan',
+  onPressed: () {},
+  child: Text('200 GB plan'),
+)
+
+OudsActionCard.filled(
+  semanticsLabel: 'View your plan',
+  onPressed: () {},
+  child: Text('200 GB plan'),
+)
+
+OudsActionCard.outlined(
+  semanticsLabel: 'View your plan',
+  onPressed: () {},
+  child: Text('200 GB plan'),
+)
+```
+
+Provide a concise, localized `semanticsLabel`, not the complete slot text.
+`OudsCard` is a non-interactive group; its children retain independent
+accessibility and keyboard focus. Disabling it blocks interaction in the slot, and OUDS children (typography,
+button, link, list items, checkbox/radio/switch and their items, chips, tags,
+text/password/phone inputs) automatically render and behave as disabled.
+Non-OUDS children must receive their disabled state explicitly.
+`OudsActionCard` exposes one accessible action and prevents descendant focus and
+activation. Any nested visual action must represent the card's primary action;
+its hover/focus/press styling is not automatically synchronized with the card.
+Use `loader: OudsCardLoader(progress: null)` for indeterminate loading or pass a
+finite progress value (clamped to 0–1) for determinate loading.
 
 ---
 
@@ -603,8 +674,6 @@ OudsSuggestionChip.icon(
 )
 ```
 
-> `avatar` is deprecated on both `OudsFilterChip` and `OudsSuggestionChip` default constructors — use the `.icon` named constructor with its `icon` parameter instead.
-
 ---
 
 ### Divider
@@ -632,7 +701,7 @@ OudsFlag('US')   // case-insensitive
 
 // Inside a list item (dedicated flag slot returns in v1.0)
 OudsListItem(
-  label: 'France',
+  label: OudsListItemText(text: 'France'),
   leading: OudsListItemLeadingContent((context, state) => OudsFlag('fr')),
 )
 ```
@@ -657,39 +726,62 @@ OudsLink.next(label: 'Next', onPressed: () {})
 OudsLink.external(label: 'Visit website', onPressed: () {})
 ```
 
-> ⚠️ Deprecated: `OudsLink(layout: OudsLinkLayout.back/textAndIcon/next)` → use `OudsLink.previous`, `OudsLink.icon` or `OudsLink.next`/`OudsLink.external` instead.
-
 ---
 
 ### List item
 
 `OudsListItem` mirrors Flutter's `ListTile` spirit (leading / label / trailing) using OUDS tokens. Static (read-only) by default, becomes a navigation item when `onTap` is provided. `OudsSmallListItem` is a compact variant restricted to icon/image leading content; `OudsCardItem` / `OudsSmallCardItem` apply card styling.
 
+All supported text fields accept `OudsListItemText(text: 'Text', color: ...)`,
+not String arguments. It is declared in `ouds_list_item.dart`. Use
+`OudsListItemText.rich(text: annotatedText, color: ...)` for annotated segments;
+the items themselves have no `.rich` constructor. Field sizes and weights remain
+controlled by the item and are rendered through `OudsLabelText.rich`.
+Only description and helper text interpret `**strong**` Markdown, using the full
+Label/Medium/Strong token. Other Markdown syntax remains literal (no underline,
+strikethrough or link actions); nested `**strong**` is still interpreted.
+Keep each strong marker pair within one appended annotation segment.
+Segment colors override the field color; a null segment color inherits it.
+Resolve segment colors with `builder.withColor((context) => ..., () { ... })`
+so they follow the consuming widget's active theme.
+Custom content slots keep their own behavior.
+Helper text supports strong emphasis but always uses its default muted color;
+whole-field and segment colors are not applied to it.
+Labels, extra labels and overlines display all Markdown literally.
+Colors are customizable only on label, extra label, overline and description;
+all OUDS content color tokens are supported. Disabled items override field and
+segment colors with `contentDisabled`.
+Use emphasis sparingly, use semantically appropriate content color tokens, and
+verify contrast against the actual background. Text must make sense without
+color. These usage requirements are not automatically validated.
+Neither emphasis nor color should compensate for unclear writing; color should
+not be used solely for visual emphasis.
+
 ```dart
 // Static, with leading icon
 OudsListItem(
-  label: 'Title',
-  description: 'Secondary text',
+  label: OudsListItemText(text: 'Title'),
+  description: OudsListItemText(text: 'Secondary text'),
   leading: OudsListItemLeadingIcon(Neutral(icon: 'assets/icons/star.svg')),
   background: true,
 )
 
 // Navigation item — chevron indicator shown automatically
 OudsListItem(
-  label: 'Navigate',
+  label: OudsListItemText(text: 'Navigate'),
   onTap: () => Navigator.of(context).push(route),
 )
 
 // Compact variant
 OudsSmallListItem(
-  label: 'Compact row',
+  label: OudsListItemText(text: 'Compact row'),
   leading: OudsSmallListItemLeadingIcon(Positive()),
 )
 
 // Custom leading/trailing widgets receiving the control state
 // (text, flag, avatar, … — replaces the removed Text/Flag/Avatar slots)
 OudsListItem(
-  label: 'Price',
+  label: OudsListItemText(text: 'Price'),
   leading: OudsListItemLeadingContent((context, state) => Text('99€')),
 )
 
@@ -702,7 +794,7 @@ OudsListItem.labelContent(
 
 // Asynchronous image, with a placeholder shown while loading and on error
 OudsListItem(
-  label: 'Product',
+  label: OudsListItemText(text: 'Product'),
   leading: OudsListItemLeadingImage.provider(
     provider: NetworkImage('https://example.com/photo.jpg'),
     semanticsLabel: 'Product photo',
@@ -712,14 +804,14 @@ OudsListItem(
 
 // Small item badge / tag trailing (also usable on OudsSmallCardItem)
 OudsSmallListItem(
-  label: 'Inbox',
+  label: OudsListItemText(text: 'Inbox'),
   trailing: OudsSmallListItemTrailingBadge(
     (enable) => OudsBadge.standard(status: Info(), enabled: enable),
   ),
 )
 
 // Skeleton loading placeholder (all four widgets)
-OudsListItem(label: 'Title', skeleton: OudsSkeleton())
+OudsListItem(label: OudsListItemText(text: 'Title'), skeleton: OudsSkeleton())
 ```
 
 ---
@@ -861,7 +953,7 @@ Use `OudsTopAppBar` when you need the full Material top app bar implementation (
 
 ### Typography
 
-Five typography widgets — `OudsDisplayText`, `OudsHeadingText`, `OudsBodyText`, `OudsLabelText`, `OudsCodeText` — render text using OUDS typography tokens. Each exposes a plain constructor (`text: String`) and a `.rich` constructor (`text: OudsAnnotatedText`) for coloring or styling part of the text. All support `color` (override the default content color), `maxLines`, `textAlign`, `overflow` and `softWrap`.
+Five typography widgets — `OudsDisplayText`, `OudsHeadingText`, `OudsBodyText`, `OudsLabelText`, `OudsCodeText` — render text using OUDS typography tokens. Each exposes a plain constructor (`text: String`) and a `.rich` constructor (`text: OudsAnnotatedText`) for coloring or styling part of the text. All support `colorBuilder` (resolve the base content color), `maxLines`, `textAlign`, `overflow` and `softWrap`.
 
 | Widget | Size enum | Extra params |
 |---|---|---|
@@ -901,14 +993,12 @@ Use `buildOudsAnnotatedText` with the `.rich` constructor to color only part of 
 ```dart
 import 'package:ouds_core/components/typography/ouds_annotated_text.dart';
 
-final colors = OudsTheme.of(context).colorScheme(context);
-
 OudsHeadingText.rich(
   size: OudsHeadingTextSize.medium,
   text: buildOudsAnnotatedText((builder) {
     builder.append('Here is the ');
     builder.withColor(
-      colors.contentBrandPrimary,
+      (context) => OudsTheme.of(context).colorScheme(context).contentBrandPrimary,
       () => builder.append('new Livebox'),
     );
   }),
@@ -918,14 +1008,39 @@ OudsBodyText.rich(
   text: buildOudsAnnotatedText((builder) {
     builder.append('Your option has been ');
     builder.withColor(
-      colors.contentStatusNegative,
+      (context) => OudsTheme.of(context).colorScheme(context).contentStatusNegative,
       () => builder.append('removed'),
     );
   }),
 )
 ```
 
-> Never hardcode the `Color` passed to `withColor` — always resolve it from `OudsTheme.of(context).colorScheme(context)` (e.g. `contentBrandPrimary`, `contentStatusPositive`, `contentStatusNegative`, `contentStatusInfo`, `contentStatusWarning`).
+> `withColor` takes a callback, not a pre-resolved `Color`. Always resolve the token inside that callback from `OudsTheme.of(context).colorScheme(context)` using its supplied context (e.g. `contentBrandPrimary`, `contentStatusPositive`, `contentStatusNegative`, `contentStatusInfo`, `contentStatusWarning`).
+
+#### Coloring the text — `colorBuilder`
+
+All five typography widgets accept `colorBuilder` in plain and `.rich`
+constructors. **Use `colorBuilder` to apply an OUDS color token**, resolving
+it inside the callback using the supplied context. Do not capture an ancestor
+context or pre-resolved color: the callback must resolve the token at build
+time so reused widgets follow local light/dark theme tweaks. The app selects
+the token; the library invokes the callback.
+
+```dart
+OudsHeadingText(
+  text: 'Saved',
+  colorBuilder: (context) =>
+      OudsTheme.of(context).colorScheme(context).contentStatusPositive,
+)
+```
+
+**Breaking change:** the `color` parameter and property have been removed.
+Replace every typography `color: ...` with `colorBuilder: (context) => ...`.
+For an explicit fixed color, use `colorBuilder: (_) => fixedColor`.
+Constructors remain `const`, but calls with inline callbacks cannot be const;
+remove `const` or pass a top-level/static function tear-off.
+Priority is: annotated segment color, non-null builder result, then
+`contentDefault`. An absent callback or null result uses `contentDefault`.
 
 ---
 
@@ -962,4 +1077,3 @@ cd ouds_core && flutter gen-l10n
 - [ ] Component tested with all 4 themes: **Orange**, **Orange Compact**, **Sosh**, **Wireframe**
 - [ ] Component tested in **light** and **dark** mode
 - [ ] Full accessibility checklist completed → load **`ouds-flutter-accessibility`** skill for details
-

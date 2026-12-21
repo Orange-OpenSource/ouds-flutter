@@ -11,7 +11,8 @@
  * //
  */
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:ouds_core/components/card/ouds_action_card.dart';
 import 'package:ouds_core/components/typography/ouds_heading_text.dart';
 import 'package:ouds_theme_contract/ouds_theme.dart';
 
@@ -21,6 +22,7 @@ class OudsIllustrationComponentCard extends StatelessWidget {
     super.key,
     required this.title,
     this.customComponent,
+    this.lifeCycleComponent,
     this.child,
     this.onClick,
   });
@@ -29,6 +31,9 @@ class OudsIllustrationComponentCard extends StatelessWidget {
 
   /// The optional custom widget displayed in the card (replaces image).
   final Widget? customComponent;
+
+  /// Optional content displayed at the top trailing corner of the illustration.
+  final Widget? lifeCycleComponent;
 
   /// The optional custom widget displayed inside the card.
   final Widget? child;
@@ -43,40 +48,44 @@ class OudsIllustrationComponentCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = OudsTheme.of(context);
 
-    return Card.outlined(
-      elevation: OudsTheme.of(context).elevationTokens.raised,
-      //color: theme.colorScheme(context).overlayDrag,
-      shape: const RoundedRectangleBorder(borderRadius: BorderRadius.zero),
-      child: Semantics(
-        button: true,
-        child: InkWell(
-          onTap: onClick,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              ExcludeSemantics(
-                child: SizedBox(
-                  width: double.infinity,
-                  height: _contentHeight,
-                  child: customComponent,
-                ),
-              ),
-              Padding(
-                padding: EdgeInsetsDirectional.symmetric(
-                  horizontal: theme
-                      .spaceScheme(context)
-                      .paddingInlineExtraLarge,
-                  vertical: theme.spaceScheme(context).paddingBlockLarge,
-                ),
-                child: OudsHeadingText(
-                  text: title,
-                  size: OudsHeadingTextSize.medium,
-                ),
-              ),
-              if (child != null) child!,
-            ],
+    return OudsActionCard.elevated(
+      semanticsLabel: title,
+      onPressed: () {
+        onClick?.call();
+      },
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          SizedBox(
+            width: double.infinity,
+            height: _contentHeight,
+            child: Stack(
+              fit: StackFit.expand,
+              children: [
+                ExcludeSemantics(child: customComponent),
+                if (lifeCycleComponent != null)
+                  PositionedDirectional(
+                    top: theme.spaceScheme(context).insetMedium,
+                    end: theme.spaceScheme(context).insetMedium,
+                    child: lifeCycleComponent!,
+                  ),
+              ],
+            ),
           ),
-        ),
+          Padding(
+            padding: EdgeInsetsDirectional.symmetric(
+              horizontal: theme.spaceScheme(context).paddingInlineExtraLarge,
+              vertical: theme.spaceScheme(context).paddingBlockLarge,
+            ),
+            child: ExcludeSemantics(
+              child: OudsHeadingText(
+                text: title,
+                size: OudsHeadingTextSize.medium,
+              ),
+            ),
+          ),
+          ?child,
+        ],
       ),
     );
   }

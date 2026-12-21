@@ -14,7 +14,7 @@
 /// @nodoc
 library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:ouds_core/components/common/ouds_icon_status.dart';
 import 'package:ouds_core/components/list_item/internal/ouds_list_item_icon_modifier.dart';
@@ -176,9 +176,9 @@ class OudsListItemAssetBuilder {
     required OudsListItemImageFormat format,
     required bool rounded,
   }) {
-    final backgroundColor = OudsTheme.of(
-      context,
-    ).colorScheme(context).surfaceBrandPrimary;
+    final backgroundColor = OudsTheme.of(context)
+        .colorScheme(context)
+        .surfaceBrandPrimary;
 
     if (provider != null) {
       return _buildAsyncImage(
@@ -200,29 +200,6 @@ class OudsListItemAssetBuilder {
       rounded: rounded,
       semanticsLabel: semanticsLabel,
       backgroundColor: backgroundColor,
-    );
-  }
-
-  /// Builds a medium flag image with fixed radius and token-defined dimensions.
-  ///
-  /// @Deprecated Use [OudsFlag] directly instead.
-  /// This method will be removed when [countries.dart] is deleted.
-  @Deprecated(
-    'Use OudsFlag(countryCode) instead. '
-    'This method will be removed together with countries.dart.',
-  )
-  static Widget buildFlag(BuildContext context, ImageProvider asset) {
-    final tokens = OudsTheme.of(
-      context,
-    ).componentsTokens(context).controlListItem;
-    return ClipRRect(
-      borderRadius: BorderRadius.circular(2),
-      child: Image(
-        image: asset,
-        width: tokens.sizeAssetMedium,
-        height: tokens.sizeFlagHeight,
-        fit: BoxFit.cover,
-      ),
     );
   }
 
@@ -290,8 +267,7 @@ class OudsListItemAssetBuilder {
     bool enable = true,
     OudsListItemAssetSize size = OudsListItemAssetSize.medium,
   }) {
-    return OudsListItemIconModifier(
-      context,
-    ).buildIcon(iconStatus, enable: enable, size: size);
+    return OudsListItemIconModifier(context)
+        .buildIcon(iconStatus, enable: enable, size: size);
   }
 }

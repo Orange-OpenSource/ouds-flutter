@@ -1,4 +1,5 @@
 # Migration Guide
+- [v3.2.0 → v4.0.0](#v320--v400)
 - [v3.1.0 → v3.2.0](#v310--v320)
 - [v2.1.0 → v3.0.0](#v210--v300)
 - [v2.0.0 → v2.1.0](#v200--v210)
@@ -8,6 +9,199 @@
 - [v1.1.x → v1.2.0](#v11x--v120)
 - [v1.0.0 → v1.1.1](#v100--v111)
 - [Support](#support)
+
+## v3.2.0 → v4.0.0
+
+### Overview
+
+This release updates the Flutter SDK requirement from `>=3.35.0` to `>=3.47.0`. As a direct consequence of this update, the minimum supported OS versions enforced by the Flutter tooling are raised: **Android API 24 (Android 7.0)** instead of API 21 (Android 5.0), and **iOS 15.0** instead of iOS 13.0. Also replaces typography color overrides with context-aware color builders, and adds rich text (Markdown) and colored text support to the `List item` component family ([#958](https://github.com/Orange-OpenSource/ouds-flutter/issues/958)).
+
+### Before You Begin
+
+#### Prerequisites
+
+- Upgrade your local Flutter SDK to `>=3.47.0`
+
+### Breaking Changes
+
+#### 1. Minimum supported Android and iOS versions raised
+
+Flutter 3.47's Gradle plugin defaults `minSdkVersion` to API 24 (Android 7.0), and its iOS tooling migrates the Xcode project's `IPHONEOS_DEPLOYMENT_TARGET` to 15.0. Apps consuming OUDS Flutter that still targeted Android API 21-23 or iOS 13-14 can no longer be installed on those older OS versions.
+
+**Impact**: High (breaking for end users on devices running Android 5.0–6.0 or iOS 13–14 — the app will no longer be installable on these OS versions)
+
+**Required Action**:
+- Upgrade your project's Flutter SDK to `>=3.47.0`
+- If your app explicitly overrides `minSdk` in `android/app/build.gradle`, align it to at least `24`, or confirm you accept the drop below it (unsupported by Flutter's default tooling)
+- If your app explicitly overrides `IPHONEOS_DEPLOYMENT_TARGET` in Xcode, raise it to at least `15.0`
+- Communicate the raised minimum OS requirements to your users/stores (Play Store listing, App Store listing) if your app's own minimums were lower than these new floors
+- Re-run accessibility and functional testing on the lowest OS versions you now support (Android 7.0+, iOS 15.0+)
+
+**Reason for Change**: Keep up to date with the Flutter SDK, which no longer supports building against lower Android/iOS minimums without manual overrides
+
+#### 2. `package:flutter/material.dart` and `package:flutter/cupertino.dart` replaced by the standalone `package:material_ui` and `package:cupertino_ui` packages
+
+Flutter 3.47.0 decouples the Material design system from the core SDK into the standalone `material_ui` package (and Cupertino into `cupertino_ui`), published independently on pub.dev. `package:flutter/material.dart` and `package:flutter/cupertino.dart` are both scheduled for formal deprecation in the Fall stable release. All OUDS Flutter packages (`ouds_core`, `ouds_theme_contract`, `ouds_theme_orange`, `ouds_theme_orange_compact`, `ouds_theme_sosh`, `ouds_theme_wireframe`, `ouds_global_raw_tokens`) now import `package:material_ui/material_ui.dart` instead of `package:flutter/material.dart`, and `package:cupertino_ui/cupertino_ui.dart` instead of `package:flutter/cupertino.dart` wherever Cupertino widgets are used. As a result, public getters such as `OudsThemeContract.themeData`/`darkThemeData` now return `material_ui`'s `ThemeData`, which is a distinct type from Flutter SDK's `ThemeData`, and Cupertino APIs (e.g. `CupertinoLocalizations`) must come from `cupertino_ui` to match the app's localization delegates.
+**Impact**: High (breaking — any app passing `themeData`/`darkThemeData` to a `flutter/material.dart`-based `MaterialApp`, or otherwise mixing OUDS Flutter widgets with `flutter/material.dart` types, will fail to compile)
+
+**Required Action**:
+- Run `dart fix --apply --code=migrate_design_widgets` in your app to migrate its own imports from `package:flutter/material.dart` to `package:material_ui/material_ui.dart` (add the dependency first with `flutter pub add material_ui`, and `flutter pub add cupertino_ui` if you use Cupertino widgets)
+- Replace `GlobalMaterialLocalizations.delegate` / `GlobalCupertinoLocalizations.delegate` / `GlobalWidgetsLocalizations.delegate` from `package:flutter_localizations` with `...GlobalMaterialLocalizations.delegates` from `package:material_ui`, since `flutter_localizations` still depends on the legacy `package:flutter/material.dart` and causes an ambiguous `GlobalMaterialLocalizations` import when combined with `material_ui`
+- If your app uses `GetMaterialApp` (GetX) or any other third-party widget still tied to `package:flutter/material.dart`, replace it with the plain `MaterialApp` from `material_ui` and restore the imperative navigation/dialog/snackbar helpers via `navigatorKey: Get.key` and `navigatorObservers: [GetObserver()]` — `GetMaterialApp` has not been migrated to `material_ui` and there is currently no compatibility bridge for a legacy app root hosting modern `material_ui` child widgets (`MaterialUiCompatibilityBridge` only supports the reverse: a modern root with legacy child subtrees)
+- If you still depend on other third-party packages that haven't migrated to `material_ui`, wrap only their specific widget subtrees with `material_ui`'s `MaterialUiCompatibilityBridge` instead of replacing your whole app root
+
+**Reason for Change**: Follow the official Flutter SDK migration path ahead of the formal deprecation of `package:flutter/material.dart`, and get independent, faster-shipping bug fixes/updates for Material widgets via `material_ui`
+
+#### 3. Deprecated component APIs removed in v4.0.0
+
+Deprecated compatibility APIs were removed from `ouds_core` in v4.0.0. Update
+any calls using these parameters or types before upgrading; they no longer
+compile.
+
+**Impact**: Medium (breaking for apps that still use these deprecated APIs)
+
+**Required actions**:
+
+- Replace `OudsButton`/`OudsNavigationButton`'s `loader: Loader(...)` with
+  `isLoading: true` (or `false` when loading is complete). The old progress
+  value is no longer supported.
+- Replace `OudsLink(layout: ...)` with `OudsLink.previous`, `OudsLink.next`,
+  `OudsLink.external`, or `OudsLink.icon`; the default constructor is now
+  text-only. Pass an `OudsIcon` to `OudsLink.icon`.
+- Replace `avatar` on `OudsFilterChip`/`OudsSuggestionChip` with the `.icon`
+  constructor. Move `contentDescription` to
+  `OudsIcon(semanticsLabel: ...)`.
+- Replace the internal `OudsListItemAssetBuilder.buildFlag` helper with
+  `OudsFlag(countryCode)` when rendering a flag.
+
+```dart
+OudsButton(
+  label: 'Save',
+  appearance: OudsButtonAppearance.strong,
+  isLoading: true,
+)
+
+OudsLink.previous(label: 'Back')
+OudsLink.icon(
+  label: 'Favorite',
+  icon: OudsIcon('assets/ic_heart.svg', semanticsLabel: 'Favorite'),
+)
+
+OudsFilterChip.icon(
+  label: 'Favorites',
+  icon: OudsIcon('assets/ic_heart.svg', semanticsLabel: 'Favorites'),
+  selected: true,
+)
+```
+
+**Reason for Change**: Complete the migration to the replacement APIs and
+remove compatibility surfaces that have been deprecated since earlier releases.
+
+### Typography — replace `color` with `colorBuilder` (breaking)
+
+`OudsDisplayText`, `OudsHeadingText`, `OudsBodyText`, `OudsLabelText` and
+`OudsCodeText` replace the `color` parameter and property with an optional
+`Color? Function(BuildContext context)? colorBuilder` in both plain and `.rich`
+constructors. **The `color` parameter is removed**, not deprecated.
+Calls without a color override are unchanged, and constructors remain `const`.
+**Use `colorBuilder` to apply an OUDS color token.** Resolve the token inside
+the callback using the supplied context, not a captured ancestor context or
+a pre-resolved color. This ensures the correct value under light/dark theme
+overrides, even when the same widget is reused. The app chooses the token;
+the library only invokes the callback at build time.
+
+Before (no longer supported):
+
+```dart
+OudsHeadingText(
+  text: 'Saved',
+  color: OudsTheme.of(context).colorScheme(context).contentStatusPositive,
+)
+```
+
+After:
+
+```dart
+OudsHeadingText(
+  text: 'Saved',
+  colorBuilder: (context) =>
+      OudsTheme.of(context).colorScheme(context).contentStatusPositive,
+)
+```
+
+**Required actions:** replace every typography `color: ...` argument with
+`colorBuilder: (context) => ...`. Remove `const` from calls using inline
+callbacks (or supply a top-level/static function tear-off). For an explicit
+fixed color, return it from the callback: `colorBuilder: (_) => fixedColor`.
+
+Priority is: annotated segment color, non-null `colorBuilder` result,
+then the theme's `contentDefault`. An absent callback or null result uses
+`contentDefault`.
+For individual annotated segments, use
+`builder.withColor((context) => OudsTheme.of(context).colorScheme(context).contentStatusPositive, ...)`
+with the same deferred resolution rule.
+
+### Rich text in list and card items
+
+**Breaking API change:** the four list-item variants now use
+`OudsListItemText` directly for `label`, `description` and `helperText`.
+Full-size variants also use it for `overline` and `extraLabel`, including the
+optional fields of `.labelContent`. Each field stores a single text/color value;
+there are no parallel rich-text fields or `.rich` constructors on the items.
+`OudsListItemText` is declared in `ouds_list_item.dart`, without a separate widget
+or global configuration. Rendering uses `OudsLabelText.rich`, preserving each
+field's base size and weight.
+
+Replace string arguments such as `label: 'Title'` with
+`label: OudsListItemText(text: 'Title')`. The value's default constructor supports
+only `**strong**` Markdown and remains const-compatible. Use `OudsListItemText.rich` with
+Typography's `OudsAnnotatedText` for independently colored segments.
+
+```dart
+import 'package:ouds_core/components/list_item/ouds_list_item.dart';
+
+const OudsListItem(
+  label: OudsListItemText(text: 'eSIM activation'),
+  description: OudsListItemText(
+    text: 'Your eSIM will be activated on **24 July**',
+  ),
+)
+```
+
+Set `OudsListItemText.color` to an active theme color to customize a whole field.
+Colorable fields are `label`, `extraLabel`, `overline` and `description`.
+All OUDS content color tokens are supported, not only status colors.
+When an item is disabled, `contentDisabled` overrides both whole-field and
+segment colors.
+Omitted colors retain the item's default content or muted colors.
+Helper text is an exception: it supports strong emphasis but always keeps its
+default muted color, including the disabled color when disabled. Field and
+segment color overrides are not applied to helper text.
+For independently colored segments, use `builder.withColor` with a
+`(context) => OudsTheme.of(context).colorScheme(context).contentStatusPositive`
+resolver, so colors follow the consuming widget's active theme. Segment colors
+override the whole-field color; a null segment color inherits it.
+Keep each pair of `**strong**` markers within one appended segment.
+Both constructors support the same Markdown. Only `description` and
+`helperText` interpret inline emphasis. `label`, `extraLabel` and `overline`
+display Markdown literally while retaining their existing base typography
+(including `boldLabel` and the strong extra-label style). Inline
+`**strong**` uses the full Label/Medium/Strong token, including within a field
+whose base style is different. Underline, strikethrough and link syntax are
+retained as visible markers, without decorations or tap actions; nested
+`**strong**` is still interpreted in descriptions and helper text (for example,
+`__**date**__` displays
+`__date__` with a strong date but no underline). Only the standard text
+fields use this restricted Markdown mode; custom content slots and other
+components retain their existing behavior. `OudsLabelText` is unchanged.
+
+Use emphasis sparingly in descriptions and helper text; it must not compensate
+for unclear writing. Use color sparingly and consistently, never solely for
+visual emphasis. Choose semantically
+appropriate OUDS content color tokens and verify contrast against the actual
+background in each theme and state. Color must not be the only indication of
+meaning. These editorial and contrast requirements remain the caller's
+responsibility; arbitrary supplied colors are not automatically validated.
 
 ## v3.1.0 → v3.2.0
 
@@ -85,6 +279,7 @@ OudsListItem(
 | Component | Change |
 |-----------|--------|
 | List Item | Added `OudsListItem.labelContent` / `OudsCardItem.labelContent` constructors for a fully custom label widget, `belowTextContent`/`bottomContent` slots (Default size only), `OudsListItemLeadingContent`/`OudsListItemTrailingContent` for custom leading/trailing widgets receiving the current `OudsListItemControlState`, `OudsSmallListItemTrailingBadge`/`OudsSmallListItemTrailingTag` trailing options on `OudsSmallListItem` and `OudsSmallCardItem`, a `skeleton` parameter on `OudsListItem`, `OudsCardItem`, `OudsSmallListItem` and `OudsSmallCardItem`, and asynchronous image support on the image slots (`OudsListItemLeadingImage`/`TrailingImage`, `OudsSmallListItemLeadingImage`/`TrailingImage`) via the new `.provider(ImageProvider)` constructor with an optional custom `placeholder` shown while loading and on error |
+| Colored Box | `OudsColoredBox` now switches the theme mode of its content on inverse colors (`backgroundInverseLow` / `surfaceInverseLow` force dark mode, `backgroundInverseHigh` / `surfaceInverseHigh` invert the current mode) and provides the background to descendant elevated cards using `OudsCardOnBackgroundColor.defaultColor`. Content placed on these colors may render with different token values than before. |
 
 ---
 
@@ -473,11 +668,17 @@ The OUDS icon library has been updated to version 1.6. Some icon names or asset 
 
 #### 4. `OudsLink` — Dedicated named constructors for icon and navigation variants
 
-`OudsLink` now provides dedicated named constructors for every non text-only variant. The generic `OudsLink()` constructor's `layout` parameter is now **deprecated** in favor of these constructors.
+`OudsLink` provides dedicated named constructors for every non text-only variant.
+The generic `OudsLink()` constructor's `layout` parameter was deprecated and
+removed in v4.0.0 in favor of these constructors.
 
-**Impact**: Low (additive — the default constructor keeps working for text-only and legacy usages)
+**Impact**: Medium (breaking for code that still uses the removed `layout` parameter)
 
 **Before**:
+
+> Historical example: `layout` and `OudsLinkLayout` were removed in v4.0.0;
+> this example only shows code that must be migrated.
+
 ```dart
 
 OudsLink(
@@ -520,13 +721,19 @@ OudsLink.external(label: 'Label')
 
 **Reason for Change**: Improve type safety and API clarity by making each link variant explicit through its own constructor, consistent with `OudsTag` and `OudsBadge`
 
-#### 5. `OudsFilterChip` — `avatar` parameter deprecated in favor of `OudsFilterChip.icon`
+#### 5. `OudsFilterChip` — `avatar` removed in v4.0.0 in favor of `OudsFilterChip.icon`
 
-The `avatar` parameter of the default `OudsFilterChip()` constructor is now **deprecated**. Use the `OudsFilterChip.icon` named constructor with its `icon` parameter instead, for consistency with the rest of the API.
+The `avatar` parameter of the default `OudsFilterChip()` constructor was
+removed in v4.0.0. Use the `OudsFilterChip.icon` named constructor with its
+`icon` parameter instead.
 
-**Impact**: Low (additive — `avatar` still works but should be migrated)
+**Impact**: Medium (breaking for code that still uses the removed `avatar` parameter)
 
 **Before**:
+
+> Historical example: `avatar` was removed in v4.0.0; this example only shows
+> code that must be migrated.
+
 ```dart
 OudsFilterChip(
   label: 'Label',
@@ -552,13 +759,20 @@ OudsFilterChip.icon(
 
 **Reason for Change**: Align `OudsFilterChip`'s icon parameter naming with its own `.icon` named constructor, avoiding two different parameter names (`avatar` vs `icon`) for the same purpose
 
-#### 6. `OudsSuggestionChip` — `avatar` parameter deprecated in favor of `OudsSuggestionChip.icon`
+#### 6. `OudsSuggestionChip` — `avatar` removed in v4.0.0 in favor of `OudsSuggestionChip.icon`
 
-The `avatar` parameter of the default `OudsSuggestionChip()` constructor is now **deprecated**. Use the new `OudsSuggestionChip.icon` named constructor with its `icon` parameter instead, for consistency with `OudsFilterChip`. This named constructor also introduces a `tinted` parameter to control whether the icon is tinted with the theme color, and a `contentDescription` parameter for accessibility on icon-only chips.
+The `avatar` parameter of the default `OudsSuggestionChip()` constructor was
+removed in v4.0.0. Use the `OudsSuggestionChip.icon` named constructor with its
+`icon` parameter instead. This named constructor also provides a `tinted`
+parameter to control whether the icon is tinted with the theme color.
 
-**Impact**: Low (additive — `avatar` still works but should be migrated)
+**Impact**: Medium (breaking for code that still uses the removed `avatar` parameter)
 
 **Before**:
+
+> Historical example: `avatar` was removed in v4.0.0; this example only shows
+> code that must be migrated.
+
 ```dart
 OudsSuggestionChip(
   label: 'Label',

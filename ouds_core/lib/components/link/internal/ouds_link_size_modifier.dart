@@ -14,7 +14,7 @@
 /// @nodoc
 library;
 
-import 'package:flutter/cupertino.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:ouds_core/components/link/ouds_link.dart';
 import 'package:ouds_theme_contract/ouds_theme.dart';
 
@@ -72,40 +72,24 @@ class OudsLinkSizeModifier {
   }
 
   /// Retrieves the spaceColumnGap (double) for the Link based on the provided size enum.
-  // the param layout will be removed
-  double? getSizeColumnGap(
+  double getSizeColumnGap(
     OudsLinkSize size,
-    OudsLinkLayout layout,
     OudsLinkIndicator? indicator,
     String? icon,
   ) {
     final linkToken = OudsTheme.of(context).componentsTokens(context).link;
 
-    if (indicator == null && icon != null) {
-      //textAndIcon
-      return size == OudsLinkSize.small
-          ? linkToken.spaceColumnGapIconSmall
-          : linkToken.spaceColumnGapIconDefault;
-    } else if (indicator != null) {
+    assert(indicator != null || icon != null);
+
+    if (indicator != null) {
       return size == OudsLinkSize.small
           ? linkToken.spaceColumnGapChevronSmall
           : linkToken.spaceColumnGapChevronDefault;
     }
-    switch (layout) {
-      case OudsLinkLayout.textAndIcon:
-        return size == OudsLinkSize.small
-            ? linkToken.spaceColumnGapIconSmall
-            : linkToken.spaceColumnGapIconDefault;
-      case OudsLinkLayout.textOnly:
-        throw UnimplementedError(
-          "Error status for textOnly ColumnGap is not relevant",
-        );
-      case OudsLinkLayout.back:
-      case OudsLinkLayout.next:
-        return size == OudsLinkSize.small
-            ? linkToken.spaceColumnGapChevronSmall
-            : linkToken.spaceColumnGapChevronDefault;
-    }
+
+    return size == OudsLinkSize.small
+        ? linkToken.spaceColumnGapIconSmall
+        : linkToken.spaceColumnGapIconDefault;
   }
 
   /// Retrieves the block/inline padding ([EdgeInsetsDirectional]) for the Link based on the provided size and density.

@@ -9,13 +9,17 @@
 // Software description: Flutter library of reusable graphical components
 //
 
+/// {@category Alert}
 /// {@category Button}
+/// {@category Checkbox}
 /// {@category Chip}
 /// {@category Link}
+/// {@category Radio button}
+/// {@category Switch}
 /// {@category Text input}
 library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:ouds_core/components/chip/ouds_filter_chip.dart';
 
 /// Configuration for icon in a some component like [OudsLink], [OudsButton] and [OudsFilterChip].

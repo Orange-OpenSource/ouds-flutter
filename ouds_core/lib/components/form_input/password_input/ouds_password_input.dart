@@ -12,7 +12,8 @@
 /// {@category Password input}
 library;
 
-import 'package:flutter/material.dart';
+import 'package:ouds_core/components/card/internal/ouds_card_scope.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:ouds_core/components/button/ouds_button.dart';
 import 'package:ouds_core/components/common/ouds_icon.dart';
@@ -122,6 +123,10 @@ class OudsPasswordInput extends StatefulWidget {
 }
 
 class _OudsPasswordInputState extends State<OudsPasswordInput> {
+  // A disabled card disables its OUDS content.
+  bool? get _enabled =>
+      OudsCardScope.enabledOf(context) ? widget.enabled : false;
+
   final bool _isHovered = false;
   bool _isFocused = false;
   bool _isPasswordHidden = true;
@@ -211,7 +216,7 @@ class _OudsPasswordInputState extends State<OudsPasswordInput> {
 
     // Determine the current control state (enabled, focused, hovered, loading)
     final inputTextStateDeterminer = OudsFormFieldsControlStateDeterminer(
-      enabled: widget.enabled ?? true,
+      enabled: _enabled ?? true,
       isFocused: effectiveIsFocused,
       isHovered: _isHovered,
       isLoading: (widget.decoration.loader != null && _isTyping) ? true : false,
@@ -237,6 +242,9 @@ class _OudsPasswordInputState extends State<OudsPasswordInput> {
     final helperText = isError
         ? widget.decoration.errorText
         : widget.decoration.helperText ?? "";
+    final accessibleHelperText = helperText == null
+        ? null
+        : MarkdownSpanBuilder.toPlainText(helperText);
 
     return OudsSkeletonLayout(
       visible: widget.skeleton,
@@ -277,7 +285,7 @@ class _OudsPasswordInputState extends State<OudsPasswordInput> {
               child: Padding(
                 padding: EdgeInsetsGeometry.directional(
                   start: textInput.spacePaddingInlineDefault,
-                  end: textInput.spacePaddingInlineTrailingAction,
+                  end: textInput.spacePaddingInlineLeadingTrailingAction,
                   top: textInput.spacePaddingBlockDefault,
                   bottom: textInput.spacePaddingBlockDefault,
                 ),
@@ -294,7 +302,7 @@ class _OudsPasswordInputState extends State<OudsPasswordInput> {
                     Flexible(
                       fit: FlexFit.loose,
                       child: Semantics(
-                        hint: helperText,
+                        hint: accessibleHelperText,
                         child:
                             widget.readOnly == true ||
                                 (widget.decoration.loader != null && _isTyping)
@@ -390,7 +398,7 @@ class _OudsPasswordInputState extends State<OudsPasswordInput> {
       style: theme.typographyTokens
           .typeLabelModerateLarge(context)
           .copyWith(color: inputTextTextModifier.getTextColor(state, isError)),
-      enabled: widget.enabled,
+      enabled: _enabled,
       readOnly: widget.readOnly ?? false,
       onChanged: (value) {
         if (widget.controller != null) {
@@ -518,7 +526,7 @@ class _OudsPasswordInputState extends State<OudsPasswordInput> {
     // Return the Text widget with proper color and padding
     return Padding(
       padding: EdgeInsets.only(
-        top: textInput.spacePaddingBlockTopHelperText,
+        top: textInput.spacePaddingBlockHelperText,
         left: textInput.spacePaddingInlineDefault,
         right: textInput.spacePaddingInlineDefault,
       ),
@@ -651,7 +659,7 @@ class _OudsPasswordInputState extends State<OudsPasswordInput> {
                     ? AppAssets.icons.accessibilityAccessibilityVision
                     : AppAssets.icons.settingsAndToolsAccessibilityHide,
               ),
-              onPressed: (widget.enabled ?? true && !(widget.readOnly ?? false))
+              onPressed: (_enabled ?? true && !(widget.readOnly ?? false))
                   ? _toggleIcon
                   : null,
               package: theme.packageName,

@@ -1,0 +1,62 @@
+# Software Name: OUDS Flutter
+# SPDX-FileCopyrightText: Copyright (c) Orange SA
+# SPDX-License-Identifier: MIT
+#
+# This software is distributed under the MIT license,
+# the text of which is available at https://opensource.org/license/MIT/
+# or see the "LICENSE" file for more details.
+#
+# Software description: Flutter library of reusable graphical components
+
+# Check that the generated localization files are up to date with the ARB files.
+# Fails when an ARB file was modified without running `flutter gen-l10n`.
+
+name: Check generated localizations
+
+on:
+  pull_request:
+    branches: [develop]
+    paths:
+      - '**/*.arb'
+      - '**/l10n.yaml'
+      - '**/lib/l10n/**'
+      - '.github/workflows/check-generated-l10n.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref_name }}
+  cancel-in-progress: true
+
+jobs:
+  check-l10n:
+    name: Check generated localizations
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Setup environment
+        uses: ./.github/actions/setup
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Regenerate localizations
+        run: |
+          (cd app && flutter gen-l10n)
+          (cd ouds_core && flutter gen-l10n)
+
+      - name: Fail if generated files are out of date
+        run: |
+          if ! git diff --exit-code -- app/lib/l10n ouds_core/lib/l10n; then
+            echo "::error::Generated localization files are out of date. Run 'flutter gen-l10n' in 'app' and 'ouds_core' and commit the result."
+            exit 1
+          fi
+          untracked=$(git ls-files --others --exclude-standard -- app/lib/l10n ouds_core/lib/l10n)
+          if [ -n "$untracked" ]; then
+            echo "::error::Untracked generated files found: $untracked"
+            exit 1
+          fi

@@ -22,6 +22,57 @@ Use this skill when a user asks how to:
 
 ## Part 1 — Adoption: Native Flutter / Material → OUDS Flutter
 
+Since **v4.0.0**, all five typography widgets (`OudsDisplayText`, `OudsHeadingText`,
+`OudsBodyText`, `OudsLabelText`, `OudsCodeText`) support an optional
+`colorBuilder: (context) => ...` in plain and `.rich` constructors.
+**Breaking change:** the `color` parameter and property are removed, not
+deprecated. Replace every typography `color: ...` argument with
+`colorBuilder: (context) => ...`. Calls without color overrides are unchanged.
+Constructors remain `const`, but remove `const` from calls using inline
+callbacks (or pass a top-level/static function tear-off).
+**Use `colorBuilder` to apply OUDS color tokens.** Define the callback in the
+app and resolve the token inside it using its supplied context, not a captured
+ancestor context or pre-resolved color. The widget invokes it with its local
+context on each build, so reused widgets follow light/dark theme overrides.
+For example:
+`colorBuilder: (context) => OudsTheme.of(context).colorScheme(context).contentStatusPositive`.
+An absent callback or null result falls back to `contentDefault`.
+Annotated segment colors remain higher priority.
+For explicit fixed colors, use `colorBuilder: (_) => fixedColor`.
+For annotated segments use
+`withColor((context) => ..., ...)` with the same deferred token resolution.
+
+Since **v4.0.0**, list/card item text fields accept only `OudsListItemText`,
+replacing String arguments (breaking). Use `OudsListItemText(text: 'Title', color: optionalColor)`
+for plain/Markdown text, or `OudsListItemText.rich(text: annotatedText, color: ...)`
+for annotated segments. These immutable values are declared in
+`ouds_list_item.dart` and group text and color, without a separate widget or
+global configuration. There are no parallel rich fields or item `.rich`
+constructors. The custom `.labelContent` constructor remains available.
+Typography's `OudsLabelText.rich` handles rendering and Markdown; field sizes
+and weights are preserved for base text. Only descriptions and helper text
+interpret inline `**strong**`; labels, extra labels and overlines retain
+Markdown literally. Inline `**strong**` always uses the
+full Label/Medium/Strong token. All other Markdown syntax stays literal:
+no underline, strikethrough or link actions; nested `**strong**` is still
+interpreted. Keep strong marker pairs within a single appended segment.
+This restriction applies only to
+standard list/card text fields, not custom slots or other components.
+Choose semantic content colors, verify contrast on the actual background, and
+keep meaning understandable without color; these remain usage responsibilities.
+Omitted colors retain the field defaults. Use
+`buildOudsAnnotatedText` and `builder.withColor((context) => ..., () { ... })`
+for independently colored segments resolved against the consuming widget's
+theme. Segment colors override the field color; null inherits the field color.
+Helper text retains its default muted color regardless of field or segment
+colors; strong emphasis remains supported.
+Only label, extra label, overline and description support color customization,
+using any appropriate OUDS content color token. Disabled items use
+`contentDisabled` instead of field or segment colors. Use emphasis and color
+sparingly and consistently; neither replaces clear writing, and color must not
+be used solely for visual emphasis.
+See `MIGRATION.md` for a complete example.
+
 ### 1.1 Quick decision checklist
 
 Before touching any widget, answer these questions:
@@ -114,6 +165,8 @@ class MyApp extends StatelessWidget {
 | `NavigationBar` / `BottomNavigationBar` | `OudsNavigationBar` | `package:ouds_core/components/navigation/ouds_navigation_bar.dart` |
 | `AppBar` / `SliverAppBar` | `OudsTopBar` / `OudsTopAppBar` | `package:ouds_core/components/top_bar/` |
 | `SnackBar` / `Banner` | `OudsAlertMessage` / `OudsInlineAlert` | `package:ouds_core/components/alert/` |
+| `Card` (content container) | `OudsCard` | `package:ouds_core/components/card/ouds_card.dart` |
+| Clickable `Card` / `InkWell` around card content | `OudsActionCard` | `package:ouds_core/components/card/ouds_action_card.dart` |
 | `showModalBottomSheet` | `OudsModalBottomSheet` | `package:ouds_core/components/bottom_sheet/ouds_modal_bottom_sheet.dart` |
 | `DraggableScrollableSheet` (persistent) | `OudsBottomSheetScaffold` | `package:ouds_core/components/bottom_sheet/ouds_bottom_sheet_scaffold.dart` |
 | `CircularProgressIndicator` | `OudsCircularProgressIndicator` | `package:ouds_core/components/progress/` |
@@ -229,6 +282,9 @@ OudsTextField(
 ```
 
 State parameters: `readOnly`, `enabled`, `OudsInputDecoration(loader: true)`.
+`OudsTextField` automatically omits supported Markdown delimiters from content
+announcements outside editing, without an activation parameter. During editing,
+the original text remains accessible and unchanged.
 > **⛔ Forbidden**: `loader: true` + `errorText != null` simultaneously → assertion error.
 
 ---
@@ -590,6 +646,22 @@ class _CustomToggleState extends State<CustomToggle> {
 
 ### 2.6 Migrating custom cards and containers
 
+Use `OudsCard` for a non-interactive container with independently accessible
+children, or `OudsActionCard` for a single action covering the entire surface.
+Provide a concise, localized `semanticsLabel` when a card needs an accessible
+group or action name; do not concatenate all slot text. `OudsActionCard`
+requires this label, while it is optional on `OudsCard`. Choose a content-card
+variant with `OudsCard.elevated()`, `OudsCard.filled()` or
+`OudsCard.outlined()`. Action cards use `OudsActionCard.elevated()`,
+`OudsActionCard.filled()` or `OudsActionCard.outlined()`. Both components
+expose only named variant constructors and no `style` parameter. Both support
+`backgroundColor`, `divider` (filled only), `enabled` and `skeleton`. Action
+cards require `onPressed` and also accept
+`loader: OudsCardLoader(progress: ...)`. Their slot is presentation-only: no
+descendant focus or independent actions. Nested visual actions must reinforce
+the same primary action; their interaction styling is not automatically
+synchronized with the card.
+
 | What | Replace with |
 |------|-------------|
 | `color: const Color(0xFF...)` | `colors.bgSecondary` or `colors.bgPrimary` |
@@ -614,19 +686,30 @@ Container(
 **After:**
 
 ```dart
-final colors = OudsTheme.of(context).colorScheme(context);
 final spaces = OudsTheme.of(context).spaceScheme(context);
 
-Container(
-  padding: EdgeInsets.all(spaces.fixedMedium),
-  decoration: BoxDecoration(
-    color: colors.bgPrimary,
-    borderRadius: BorderRadius.circular(12), // keep until radius tokens are available
-    border: Border.all(color: colors.borderDefault),
+OudsThemeConfigModel(
+  card: OudsCardConfig(rounded: true),
+  child: OudsCard.outlined(
+    semanticsLabel: localizedCardName,
+    child: Padding(
+      padding: EdgeInsets.all(spaces.fixedMedium),
+      child: content,
+    ),
   ),
-  child: content,
 )
 ```
+
+Import `package:ouds_theme_contract/config/component/ouds_card_config.dart`.
+Move the former `rounded` argument on either card variant to
+`OudsThemeConfigModel.card`. Both variants share this configuration; square
+corners remain the default when it is absent.
+
+There is no implicit slot padding. `enabled: false` blocks pointer, keyboard and
+accessibility activation. Pass disabled state to child controls explicitly
+(for example, null callbacks) for appropriate visuals and announcements.
+When migrating from the former unnamed card constructors, use the named
+`.elevated` constructor or choose `.filled` or `.outlined`.
 
 ---
 
@@ -681,6 +764,7 @@ Before proposing changes:
 
 | Migration | Compatibility | Migration required | Main topics |
 |-----------|---------------|--------------------|-------------|
+| `v3.2.0 → v4.0.0` | No | Yes | Flutter SDK bumped to `>=3.47.0`; minimum supported OS raised to Android API 24 (7.0) and iOS 15.0; OUDS packages migrated from `flutter/material.dart`/`flutter/cupertino.dart` to the standalone `material_ui`/`cupertino_ui` packages;deprecated button loading, chip avatar/content-description, and link layout/icon APIs removed (breaking); `OudsColoredBox` now switches the theme mode of its content on inverse colors (non-breaking, may change rendered token values) and provides its background to descendant elevated cards | typography `color` replaced by `colorBuilder` (breaking); list/card item text fields now take `OudsListItemText` with rich text (Markdown) and colored text support (breaking) |
 | `v3.1.0 → v3.2.0` | Partial | Yes | List item icon slots (`OudsListItemLeadingIcon`, `OudsListItemTrailingIcon`, `OudsSmallListItemLeadingIcon`, `OudsSmallListItemTrailingIcon`) no longer accept the `Accent` status (breaking, use `Neutral` with a custom icon); `OudsListItemLeadingText`/`LeadingFlag`/`LeadingAvatar`/`TrailingFlag`/`TrailingAvatar` slots removed in favor of `OudsListItemLeadingContent`/`OudsListItemTrailingContent` (breaking, flag/avatar back in v1.0); non-breaking list item additions: `labelContent`, `belowTextContent`/`bottomContent`, small-item badge/tag trailing, `skeleton` parameter, async image slot `.provider` with `placeholder` |
 | `v2.1.0 → v3.0.0` | No | Yes | Shared `OudsIcon` type replacing `OudsLinkIcon`/`OudsChipIcon`/`OudsTextInputPrefixIcon`/`OudsControlItemIcon` (breaking) across `OudsButton`, `OudsLink`, `OudsFilterChip`, `OudsSuggestionChip`, `OudsCheckboxItem`, `OudsRadioButtonItem`, `OudsSwitchButtonItem`, typed `OudsTextInput`/`OudsPhoneNumberInput` prefix/suffix icons; `OudsProgressIndicator` — `semanticLabel` → `semanticsLabel`, helper text API refactored, `left`/`right` → `start`/`end` (breaking); `OudsIconStatus.Neutral`/`Accent` gained `tinted`/`backgroundColor`/`semanticsLabel` (non-breaking); `Link` v2.4.0, icon pack v2.3.0, `OudsListItem` (new component), typography tokens |
 | `v2.0.0 → v2.1.0` | Full | No | `OudsNavigationButton`, `OudsCircularProgressIndicator`, `OudsLinearProgressIndicator`, tokens v2.6.0 |
@@ -694,7 +778,61 @@ Before proposing changes:
 
 ### 3.3 High-impact migrations
 
+#### 3.3.-1 Flutter SDK bumped to `>=3.47.0` — minimum OS raised (`v3.2.0 → v4.0.0`)
+
+The Flutter SDK requirement moves from `>=3.35.0` to `>=3.47.0`. Flutter 3.47's Gradle plugin defaults `minSdkVersion` to API 24 (Android 7.0) instead of API 21 (Android 5.0), and its iOS tooling migrates the Xcode project's `IPHONEOS_DEPLOYMENT_TARGET` to 15.0 instead of 13.0.
+
+**Impact**: High (breaking for end users on devices running Android 5.0–6.0 or iOS 13–14 — the app will no longer be installable on these OS versions)
+
+**Required actions:**
+
+- Upgrade the local Flutter SDK to `>=3.47.0`.
+- Align any explicit `minSdk` override in `android/app/build.gradle` to at least `24`.
+- Align any explicit `IPHONEOS_DEPLOYMENT_TARGET` override in Xcode to at least `15.0`.
+- Update store listings (Play Store / App Store) if the app's own minimums were lower than these new floors.
+- Re-run accessibility and functional testing on the lowest OS versions now supported (Android 7.0+, iOS 15.0+).
+
+---
+
+#### 3.3.-0.5 `package:flutter/material.dart` + `package:flutter/cupertino.dart` → `package:material_ui` + `package:cupertino_ui` (`v3.2.0 → v4.0.0`)
+
+Flutter 3.47 decouples Material (and Cupertino) from the core SDK into standalone pub.dev packages (`material_ui`, `cupertino_ui`); `package:flutter/material.dart` is scheduled for formal deprecation in the Fall stable release. All OUDS Flutter packages now import `package:material_ui/material_ui.dart`. Public getters such as `OudsThemeContract.themeData`/`darkThemeData` now return `material_ui`'s `ThemeData`, a distinct type from Flutter SDK's `ThemeData`.
+
+**Impact**: High (breaking — any app passing `themeData`/`darkThemeData` to a `flutter/material.dart`-based `MaterialApp`, or mixing OUDS widgets with `flutter/material.dart` types, fails to compile)
+
+**Required actions:**
+
+- Run `dart fix --apply --code=migrate_design_widgets` in your app (after `flutter pub add material_ui`, and `flutter pub add cupertino_ui` if you use Cupertino).
+- Replace `GlobalMaterialLocalizations.delegate` / `GlobalCupertinoLocalizations.delegate` / `GlobalWidgetsLocalizations.delegate` (from `flutter_localizations`) with `...GlobalMaterialLocalizations.delegates` from `material_ui` — `flutter_localizations` still depends on the legacy `flutter/material.dart` and causes an ambiguous `GlobalMaterialLocalizations` import otherwise.
+- Replace `GetMaterialApp` (GetX) or any other third-party app-root widget still tied to `flutter/material.dart` with the plain `MaterialApp` from `material_ui`, restoring GetX's imperative navigation via `navigatorKey: Get.key` and `navigatorObservers: [GetObserver()]`. There is no compatibility bridge for a legacy app root hosting modern `material_ui` children — `MaterialUiCompatibilityBridge` only supports the reverse (modern root, legacy child subtree).
+- For other unmigrated third-party packages, wrap only their specific widget subtrees with `MaterialUiCompatibilityBridge` instead of replacing your whole app root.
+
+---
+
+#### 3.3.-0.4 Deprecated component APIs removed (`v3.2.0 → v4.0.0`)
+
+Previously deprecated parameters and types are now removed from `ouds_core`.
+They were removed in v4.0.0; update any remaining usage before upgrading.
+
+- Replace `loader: Loader(...)` on `OudsButton`/`OudsNavigationButton` with
+  `isLoading: true` or `false`. Loading progress values are no longer supported.
+- Replace `OudsLink(layout: ...)` and the default constructor's `icon` with
+  `OudsLink.previous`, `.next`, `.external`, or `.icon`. The default
+  `OudsLink` constructor is text-only; `.icon` takes an `OudsIcon`.
+- Replace chip `avatar` parameters with `.icon` constructors and move
+  `contentDescription` to `OudsIcon(semanticsLabel: ...)`.
+- Replace the internal `OudsListItemAssetBuilder.buildFlag` helper with
+  `OudsFlag(countryCode)`.
+
+**Impact**: Medium (breaking — old calls no longer compile)
+
+---
+
 #### 3.3.0 `OudsLink` → dedicated named constructors (`v1.3.1 → v2.0.0`)
+
+The deprecated `layout` parameter and `OudsLinkLayout` were removed in
+v4.0.0. The `Before` examples below are historical and do not compile on
+v4.0.0.
 
 **Before:**
 
@@ -732,7 +870,6 @@ OudsLink.external(label: 'Label')
 - Replace `OudsLink(layout: OudsLinkLayout.next)` with `OudsLink.next(...)`.
 - Use `OudsLink.external(...)` for links navigating outside the current product, service or application.
 - Text-only links keep using the default `OudsLink(...)` constructor unchanged.
-- The deprecated `layout` (`OudsLinkLayout`) parameter on the default constructor still works but should be migrated.
 
 ---
 
@@ -1012,7 +1149,10 @@ OudsListItem(
 
 ---
 
-#### 3.3.0bis `OudsFilterChip` → `avatar` deprecated in favor of `OudsFilterChip.icon` (`v1.3.1 → v2.0.0`)
+#### 3.3.0bis `OudsFilterChip` → `avatar` removed in v4.0.0; use `OudsFilterChip.icon` (`v1.3.1 → v2.0.0`)
+
+The `avatar` parameter was removed in v4.0.0. The `Before` example below is
+historical and does not compile on v4.0.0.
 
 **Before:**
 
@@ -1040,11 +1180,13 @@ OudsFilterChip.icon(
 
 - Replace `OudsFilterChip(avatar: ...)` with `OudsFilterChip.icon(icon: ...)`.
 - Text-only filter chips keep using the default `OudsFilterChip(...)` constructor unchanged.
-- The deprecated `avatar` parameter on the default constructor still works but should be migrated.
 
 ---
 
-#### 3.3.0ter `OudsSuggestionChip` → `avatar` deprecated in favor of `OudsSuggestionChip.icon` (`v1.3.1 → v2.0.0`)
+#### 3.3.0ter `OudsSuggestionChip` → `avatar` removed in v4.0.0; use `OudsSuggestionChip.icon` (`v1.3.1 → v2.0.0`)
+
+The `avatar` parameter was removed in v4.0.0. The `Before` example below is
+historical and does not compile on v4.0.0.
 
 **Before:**
 
@@ -1071,7 +1213,6 @@ OudsSuggestionChip.icon(
 
 - Replace `OudsSuggestionChip(avatar: ...)` with `OudsSuggestionChip.icon(icon: ...)`.
 - Text-only suggestion chips keep using the default `OudsSuggestionChip(...)` constructor unchanged.
-- The deprecated `avatar` parameter on the default constructor still works but should be migrated.
 
 ---
 

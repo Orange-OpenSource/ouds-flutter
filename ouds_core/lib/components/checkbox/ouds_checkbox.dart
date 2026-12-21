@@ -12,11 +12,12 @@
 /// {@category Checkbox}
 library;
 
-import 'package:flutter/material.dart';
+import 'package:ouds_core/components/card/internal/ouds_card_scope.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:ouds_accessibility_plugin/ouds_accessibility_plugin.dart';
-import 'package:ouds_core/components/common/OudsBorder.dart';
+import 'package:ouds_core/components/common/ouds_border.dart';
 import 'package:ouds_core/components/control/internal/interaction/ouds_inherited_interaction_model.dart';
 import 'package:ouds_core/components/control/internal/modifier/ouds_control_background_modifier.dart';
 import 'package:ouds_core/components/control/internal/modifier/ouds_control_border_modifier.dart';
@@ -94,6 +95,10 @@ class OudsCheckbox extends StatefulWidget {
 }
 
 class _OudsCheckboxState extends State<OudsCheckbox> {
+  // A disabled card disables its OUDS content.
+  ValueChanged<bool?>? get _onChanged =>
+      OudsCardScope.enabledOf(context) ? widget.onChanged : null;
+
   bool _isHovered = false;
   bool _isPressed = false;
   bool _isHighContrast = false;
@@ -123,10 +128,10 @@ class _OudsCheckboxState extends State<OudsCheckbox> {
     final isHoveredInherited = interactionModelHover?.state.isHovered ?? false;
     final isPressedInherited =
         interactionModelPressed?.state.isPressed ?? false;
-    final bool isReadOnly = widget.readOnly;
+    final isReadOnly = widget.readOnly && OudsCardScope.enabledOf(context);
 
     final checkboxStateDeterminer = OudsControlStateDeterminer(
-      enabled: (widget.onChanged != null) || isReadOnly,
+      enabled: (_onChanged != null) || isReadOnly,
       isPressed: (!isReadOnly) && (isPressedInherited || _isPressed),
       isHovered: (!isReadOnly) && (isHoveredInherited || _isHovered),
       isReadOnly: isReadOnly,
@@ -137,9 +142,9 @@ class _OudsCheckboxState extends State<OudsCheckbox> {
     final checkboxBackgroundModifier = OudsControlBackgroundModifier(context);
     final checkboxTickModifier = OudsControlTickModifier(context);
     final checkbox = OudsTheme.of(context).componentsTokens(context).checkbox;
-    final controlListItem = OudsTheme.of(
-      context,
-    ).componentsTokens(context).controlListItem;
+    final controlListItem = OudsTheme.of(context)
+        .componentsTokens(context)
+        .controlListItem;
     final l10n = OudsLocalizations.of(context);
 
     String? semanticValue = widget.value == true
@@ -148,7 +153,7 @@ class _OudsCheckboxState extends State<OudsCheckbox> {
         ? l10n?.core_checkbox_indeterminate_a11y
         : l10n?.core_checkbox_unchecked_a11y;
 
-    String toggleActionLabel = (widget.onChanged != null && !widget.readOnly)
+    String toggleActionLabel = (_onChanged != null && !isReadOnly)
         ? '${l10n?.core_checkbox_hint_a11y}'
         : '';
 
@@ -156,7 +161,7 @@ class _OudsCheckboxState extends State<OudsCheckbox> {
       visible: widget.skeleton,
       hasSecurityMargin: false,
       content: (context) => Semantics(
-        enabled: widget.onChanged != null && !(widget.readOnly),
+        enabled: _onChanged != null && !isReadOnly,
         value: '${l10n?.core_checkbox_trait_a11y}. $semanticValue',
         hint: widget.isError
             ? '${'${l10n!.core_common_error_a11y}, '}$toggleActionLabel'
@@ -168,10 +173,11 @@ class _OudsCheckboxState extends State<OudsCheckbox> {
           child: SizedBox(
             width: checkbox.sizeMaxHeight,
             child: InkWell(
-              onTap: (!isReadOnly && widget.onChanged != null)
+              onTap: (!isReadOnly && _onChanged != null)
                   ? () {
                       _isPressed = true;
                       SchedulerBinding.instance.addPostFrameCallback((_) {
+                        if (!mounted) return;
                         bool? newValue;
                         if (widget.tristate) {
                           if (widget.value == true) {
@@ -185,8 +191,8 @@ class _OudsCheckboxState extends State<OudsCheckbox> {
                           newValue = !widget.value!;
                         }
 
-                        widget.onChanged!(newValue);
-                        _isPressed = false;
+                        _onChanged?.call(newValue);
+                        if (mounted) _isPressed = false;
                       });
                     }
                   : null,

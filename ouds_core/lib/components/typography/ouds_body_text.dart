@@ -13,7 +13,8 @@
 /// {@category Typography}
 library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:ouds_core/components/card/internal/ouds_card_scope.dart';
 import 'package:ouds_core/components/typography/internal/ouds_typography_size_modifier.dart';
 import 'package:ouds_core/components/typography/ouds_annotated_text.dart';
 import 'package:ouds_core/components/utilities/markdown_span_builder.dart';
@@ -45,7 +46,8 @@ enum OudsBodyTextSize { large, medium, small }
 /// OudsBodyText(
 ///   text: 'Body',
 ///   size: OudsBodyTextSize.medium,
-///   color: OudsTheme.of(context).colorScheme(context).contentDefault,
+///   colorBuilder: (context) =>
+///       OudsTheme.of(context).colorScheme(context).contentDefault,
 /// )
 /// ```
 ///
@@ -83,8 +85,20 @@ class OudsBodyText extends StatelessWidget {
   /// The text to display. Empty when built via [OudsBodyText.rich].
   final String text;
 
-  /// An optional color override. When null, the theme's `contentDefault` color is used.
-  final Color? color;
+  /// Resolves the base color with this widget's context on each build.
+  ///
+  /// Use this callback for theme color tokens instead of resolving them before
+  /// constructing the widget. If absent or returning null, the theme's
+  /// `contentDefault` color is used. Annotated segment colors take priority.
+  ///
+  /// ```dart
+  /// OudsBodyText(
+  ///   text: 'Saved',
+  ///   colorBuilder: (context) =>
+  ///       OudsTheme.of(context).colorScheme(context).contentStatusPositive,
+  /// )
+  /// ```
+  final Color? Function(BuildContext context)? colorBuilder;
 
   /// The size of the body text, see [OudsBodyTextSize]. Defaults to [OudsBodyTextSize.medium].
   final OudsBodyTextSize size;
@@ -120,7 +134,7 @@ class OudsBodyText extends StatelessWidget {
   const OudsBodyText({
     super.key,
     required this.text,
-    this.color,
+    this.colorBuilder,
     this.size = OudsBodyTextSize.medium,
     this.weight = OudsTextWeight.defaultWeight,
     this.maxLines,
@@ -136,7 +150,7 @@ class OudsBodyText extends StatelessWidget {
   const OudsBodyText.rich({
     super.key,
     required OudsAnnotatedText text,
-    this.color,
+    this.colorBuilder,
     this.size = OudsBodyTextSize.medium,
     this.weight = OudsTextWeight.defaultWeight,
     this.onLinkTap,
@@ -185,16 +199,20 @@ class OudsBodyText extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final style = textStyle(context);
-    final definedColor =
-        color ?? OudsTheme.of(context).colorScheme(context).contentDefault;
+    final cardEnabled = OudsCardScope.enabledOf(context);
+    final colorScheme = OudsTheme.of(context).colorScheme(context);
+    // A disabled card always dims its text, even when a color is provided.
+    final definedColor = !cardEnabled
+        ? colorScheme.contentDisabled
+        : colorBuilder?.call(context) ??
+        colorScheme.contentDefault;
     final annotatedText = _annotatedText;
-
     final List<InlineSpan> children;
-    // Every span (or the plain text) is run through the markdown span builder so bold, line Through
-    // and links are always supported, whether the text is plain or annotated with colors.
     if (annotatedText != null) {
       children = annotatedText.resolveSpans(context).map((span) {
-        final segmentColor = span.style?.color ?? definedColor;
+        final segmentColor = cardEnabled
+            ? span.style?.color ?? definedColor
+            : definedColor;
         return MarkdownSpanBuilder.buildRichText(
           context,
           span.toPlainText(),

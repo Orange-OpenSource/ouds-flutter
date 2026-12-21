@@ -17,16 +17,27 @@ import 'package:ouds_theme_contract/theme/tokens/semantic/ouds_elevation_semanti
 import 'package:ouds_global_raw_tokens/elevation_raw_tokens.dart';
 
 class WireframeElevationSemanticTokens extends OudsElevationSemanticTokens {
+  /// Has for value token ElevationRawTokens.elevation2 (= 3)
   @override
   double get default_ => ElevationRawTokens.elevation2;
+
+  /// Has for value token ElevationRawTokens.elevation4 (= 8)
   @override
   double get drag => ElevationRawTokens.elevation4;
+
+  /// Has for value token ElevationRawTokens.elevation5 (= 12)
   @override
   double get emphasized => ElevationRawTokens.elevation5;
+
+  /// Has for value token ElevationRawTokens.elevation0 (= 0)
   @override
   double get none => ElevationRawTokens.elevation0;
+
+  /// Has for value token ElevationRawTokens.elevation1 (= 1)
   @override
   double get raised => ElevationRawTokens.elevation1;
+
+  /// Has for value token ElevationRawTokens.elevation3 (= 6)
   @override
   double get sticky => ElevationRawTokens.elevation3;
 }
