@@ -54,14 +54,16 @@
 
     
 <section class="desc markdown">
-  <p><a href="https://r.orange.fr/r/S-ouds-doc-list-item">OUDS Card Item Design Guidelines</a></p>
-<p><strong>Reference design version : 0.3.0</strong></p>
+  <p><a href="https://r.orange.fr/r/S-ouds-doc-static-card-item">OUDS Static Card Item Design Guidelines</a></p>
+<p><strong>Reference design version : 0.4.0</strong></p>
 <p>A compact card-formatted variant of <a href="../components_list_item_ouds_card_item/OudsCardItem-class.html">OudsCardItem</a>.</p>
 <p>Compared to <a href="../components_list_item_ouds_card_item/OudsCardItem-class.html">OudsCardItem</a>, this variant omits <code>overline</code> and <code>extraLabel</code>
 and reuses the restricted leading / trailing model from <a href="../components_list_item_ouds_small_list_item/OudsSmallListItem-class.html">OudsSmallListItem</a>,
 while applying the card decoration defaults.</p>
 <p>It always uses the grid margin for its horizontal padding, like an
 edge-to-edge <a href="../components_list_item_ouds_small_list_item/OudsSmallListItem-class.html">OudsSmallListItem</a>.</p>
+<p>Standard text fields use <a href="../components_list_item_ouds_list_item/OudsListItemText-class.html">OudsListItemText</a> for text and optional colors.
+See its documentation for supported emphasis and segment color precedence.</p>
 <ul>
 <li><a href="../components_list_item_ouds_small_card_item/OudsSmallCardItem/leading.html">leading</a> accepts <a href="../components_list_item_ouds_small_list_item/OudsSmallListItemLeadingIcon-class.html">OudsSmallListItemLeadingIcon</a> or
 <a href="../components_list_item_ouds_small_list_item/OudsSmallListItemLeadingImage-class.html">OudsSmallListItemLeadingImage</a>.</li>
@@ -71,13 +73,13 @@ edge-to-edge <a href="../components_list_item_ouds_small_list_item/OudsSmallList
 </ul>
 <h3 id="usage-example">Usage Example</h3>
 <pre class="language-dart"><code class="language-dart">OudsSmallCardItem(
-  label: 'Messagerie',
-  description: '3 notifications',
+  label: OudsListItemText(text: 'Messagerie'),
+  description: OudsListItemText(text: '3 notifications'),
   leading: OudsSmallListItemLeadingIcon(Info()),
 )
 
 OudsSmallCardItem(
-  label: 'Paiement',
+  label: OudsListItemText(text: 'Paiement'),
   trailing: OudsSmallListItemTrailingText('99€'),
   onTap: () {},
 )
@@ -85,7 +87,7 @@ OudsSmallCardItem(
 // Small card with an image loaded from the network and a custom
 // placeholder shown while loading (and if loading fails)
 OudsSmallCardItem(
-  label: 'Product',
+  label: OudsListItemText(text: 'Product'),
   leading: OudsSmallListItemLeadingImage.provider(
     provider: NetworkImage('https://example.com/photo.jpg'),
     semanticsLabel: 'Product photo',
@@ -126,7 +128,7 @@ OudsSmallCardItem(
     <h2>Constructors</h2>
     <dl class="constructor-summary-list">
         <dt id="OudsSmallCardItem.new" class="callable">
-          <span class="name"><a href="../components_list_item_ouds_small_card_item/OudsSmallCardItem/OudsSmallCardItem.html">OudsSmallCardItem</a></span><span class="signature">({<span class="parameter" id="param-key"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/foundation/Key-class.html">Key</a>?</span> <span class="parameter-name">key</span>, </span><span class="parameter" id="param-label"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">label</span>, </span><span class="parameter" id="param-contentAlignment"><span class="type-annotation"><a href="../components_list_item_ouds_list_item/OudsListItemContentAlignment.html">OudsListItemContentAlignment</a></span> <span class="parameter-name">contentAlignment</span> = <span class="default-value">OudsCardItemDefaults.contentAlignment</span>, </span><span class="parameter" id="param-decoration"><span class="type-annotation">OudsListItemDecoration</span> <span class="parameter-name">decoration</span> = <span class="default-value">OudsCardItemDefaults.decoration</span>, </span><span class="parameter" id="param-description"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">description</span>, </span><span class="parameter" id="param-leading"><span class="type-annotation"><a href="../components_list_item_ouds_small_list_item/OudsSmallListItemLeading-class.html">OudsSmallListItemLeading</a>?</span> <span class="parameter-name">leading</span>, </span><span class="parameter" id="param-trailing"><span class="type-annotation"><a href="../components_list_item_ouds_small_list_item/OudsSmallListItemTrailing-class.html">OudsSmallListItemTrailing</a>?</span> <span class="parameter-name">trailing</span>, </span><span class="parameter" id="param-helperText"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">helperText</span>, </span><span class="parameter" id="param-boldLabel"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">boldLabel</span> = <span class="default-value">false</span>, </span><span class="parameter" id="param-enable"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">enable</span> = <span class="default-value">true</span>, </span><span class="parameter" id="param-onTap"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-ui/VoidCallback.html">VoidCallback</a>?</span> <span class="parameter-name">onTap</span>, </span><span class="parameter" id="param-indicator"><span class="type-annotation">OudsListItemIndicator</span> <span class="parameter-name">indicator</span> = <span class="default-value">OudsCardItemDefaults.indicator</span>, </span><span class="parameter" id="param-skeleton"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">skeleton</span> = <span class="default-value">false</span></span>})</span>
+          <span class="name"><a href="../components_list_item_ouds_small_card_item/OudsSmallCardItem/OudsSmallCardItem.html">OudsSmallCardItem</a></span><span class="signature">({<span class="parameter" id="param-key"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/foundation/Key-class.html">Key</a>?</span> <span class="parameter-name">key</span>, </span><span class="parameter" id="param-label"><span>required</span> <span class="type-annotation"><a href="../components_list_item_ouds_list_item/OudsListItemText-class.html">OudsListItemText</a></span> <span class="parameter-name">label</span>, </span><span class="parameter" id="param-contentAlignment"><span class="type-annotation"><a href="../components_list_item_ouds_list_item/OudsListItemContentAlignment.html">OudsListItemContentAlignment</a></span> <span class="parameter-name">contentAlignment</span> = <span class="default-value">OudsCardItemDefaults.contentAlignment</span>, </span><span class="parameter" id="param-decoration"><span class="type-annotation">OudsListItemDecoration</span> <span class="parameter-name">decoration</span> = <span class="default-value">OudsCardItemDefaults.decoration</span>, </span><span class="parameter" id="param-description"><span class="type-annotation"><a href="../components_list_item_ouds_list_item/OudsListItemText-class.html">OudsListItemText</a>?</span> <span class="parameter-name">description</span>, </span><span class="parameter" id="param-leading"><span class="type-annotation"><a href="../components_list_item_ouds_small_list_item/OudsSmallListItemLeading-class.html">OudsSmallListItemLeading</a>?</span> <span class="parameter-name">leading</span>, </span><span class="parameter" id="param-trailing"><span class="type-annotation"><a href="../components_list_item_ouds_small_list_item/OudsSmallListItemTrailing-class.html">OudsSmallListItemTrailing</a>?</span> <span class="parameter-name">trailing</span>, </span><span class="parameter" id="param-helperText"><span class="type-annotation"><a href="../components_list_item_ouds_list_item/OudsListItemText-class.html">OudsListItemText</a>?</span> <span class="parameter-name">helperText</span>, </span><span class="parameter" id="param-boldLabel"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">boldLabel</span> = <span class="default-value">false</span>, </span><span class="parameter" id="param-enable"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">enable</span> = <span class="default-value">true</span>, </span><span class="parameter" id="param-onTap"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-ui/VoidCallback.html">VoidCallback</a>?</span> <span class="parameter-name">onTap</span>, </span><span class="parameter" id="param-indicator"><span class="type-annotation">OudsListItemIndicator</span> <span class="parameter-name">indicator</span> = <span class="default-value">OudsCardItemDefaults.indicator</span>, </span><span class="parameter" id="param-skeleton"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">skeleton</span> = <span class="default-value">false</span></span>})</span>
         </dt>
         <dd>
           Creates a compact OUDS card item.
@@ -181,7 +183,7 @@ the background without the divider.
 
         <dt id="description" class="property">
   <span class="name"><a href="../components_list_item_ouds_small_card_item/OudsSmallCardItem/description.html">description</a></span>
-  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span>
+  <span class="signature">&#8594; <a href="../components_list_item_ouds_list_item/OudsListItemText-class.html">OudsListItemText</a>?</span>
   
 
 </dt>
@@ -217,7 +219,7 @@ the background without the divider.
 
         <dt id="helperText" class="property">
   <span class="name"><a href="../components_list_item_ouds_small_card_item/OudsSmallCardItem/helperText.html">helperText</a></span>
-  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span>
+  <span class="signature">&#8594; <a href="../components_list_item_ouds_list_item/OudsListItemText-class.html">OudsListItemText</a>?</span>
   
 
 </dt>
@@ -253,7 +255,7 @@ the background without the divider.
 
         <dt id="label" class="property">
   <span class="name"><a href="../components_list_item_ouds_small_card_item/OudsSmallCardItem/label.html">label</a></span>
-  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>
+  <span class="signature">&#8594; <a href="../components_list_item_ouds_list_item/OudsListItemText-class.html">OudsListItemText</a></span>
   
 
 </dt>
@@ -514,7 +516,7 @@ tools and by <a href="https://api.flutter.dev/flutter/foundation/DiagnosticsNode
 <footer>
   <span class="no-break">
     ouds_core
-      3.2.0
+      4.0.0
   </span>
   
 </footer>
