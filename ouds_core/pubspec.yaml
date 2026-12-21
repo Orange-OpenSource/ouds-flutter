@@ -31,7 +31,7 @@ dependencies:
   cupertino_ui: ^1.1.8
 dev_dependencies:
   # dartdoc
-  dartdoc: ^9.0.11
+  dartdoc: ^10.0.0
   flutter_test:
     sdk: flutter
   flutter_lints: ^6.0.0

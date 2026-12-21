@@ -133,10 +133,10 @@ packages:
     dependency: transitive
     description:
       name: dartdoc
-      sha256: "3dfb23b7a01510d4554da221b28cbe7f37c9c07fccdba5b3133519d953c4598b"
+      sha256: "935e08363234cebfcb244fa072b2ff2c54376e389db70dfff78af900dce8ce42"
       url: "https://pub.dev"
     source: hosted
-    version: "9.0.11"
+    version: "10.0.0"
   dlibphonenumber:
     dependency: transitive
     description:
@@ -341,6 +341,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "6.1.0"
+  listen:
+    dependency: transitive
+    description:
+      name: listen
+      sha256: "47501a08016a43fcad79252439d723f50f14f88fa7bfd8a177e0a417e5c9e1f2"
+      url: "https://pub.dev"
+    source: hosted
+    version: "1.0.1"
   logging:
     dependency: transitive
     description:
@@ -606,10 +614,10 @@ packages:
     dependency: transitive
     description:
       name: test_api
-      sha256: "2a122cbe059f8b610d3a5415f42e255b6c17b1f21eee1d960f31080237fb4f11"
+      sha256: "0a10344e901e5b2e63819567951cb6a06673ed6b84f40462188ff5a0c41f371f"
       url: "https://pub.dev"
     source: hosted
-    version: "0.7.12"
+    version: "0.7.14"
   typed_data:
     dependency: transitive
     description:
