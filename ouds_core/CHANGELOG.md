@@ -7,6 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased](https://github.com/Orange-OpenSource/ouds-flutter/compare/4.0.0...develop)
 ### Added
 ### Changed
+- [Library] update tokens 2.10.0 ([#1104](https://github.com/Orange-OpenSource/ouds-flutter/issues/1104))
 ### Fixed
 
 ## [4.0.0](https://github.com/Orange-OpenSource/ouds-flutter/compare/3.2.0...4.0.0) - 2026-12-18
