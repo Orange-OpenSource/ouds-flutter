@@ -142,81 +142,84 @@ class CodeState extends State<Code> with SingleTickerProviderStateMixin {
       context,
       listen: false,
     );
-    return Padding(
-      padding: EdgeInsetsDirectional.only(
-        start: theme.currentTheme.spaceScheme(context).paddingBlockLarge,
-        end: theme.currentTheme.spaceScheme(context).paddingBlockLarge,
-        bottom: theme.currentTheme.spaceScheme(context).paddingBlockLarge,
-        top: theme.currentTheme.spaceScheme(context).paddingBlockSmall,
-      ),
-      child: Container(
-        padding: EdgeInsetsDirectional.symmetric(
-          vertical: theme.currentTheme.spaceScheme(context).paddingInlineSmall,
-          horizontal: theme.currentTheme
-              .spaceScheme(context)
-              .paddingInlineMedium,
+    return Directionality(
+      textDirection: TextDirection.ltr,
+      child: Padding(
+        padding: EdgeInsetsDirectional.only(
+          start: theme.currentTheme.spaceScheme(context).paddingBlockLarge,
+          end: theme.currentTheme.spaceScheme(context).paddingBlockLarge,
+          bottom: theme.currentTheme.spaceScheme(context).paddingBlockLarge,
+          top: theme.currentTheme.spaceScheme(context).paddingBlockSmall,
         ),
-        decoration: BoxDecoration(
-          color: theme.currentTheme.colorScheme(context).bgSecondary,
-          borderRadius: BorderRadius.circular(
-            theme.currentTheme.borderTokens.radiusDefault,
+        child: Container(
+          padding: EdgeInsetsDirectional.symmetric(
+            vertical: theme.currentTheme.spaceScheme(context).paddingInlineSmall,
+            horizontal: theme.currentTheme
+                .spaceScheme(context)
+                .paddingInlineMedium,
           ),
-          border: Border.all(
-            color: theme.currentTheme.colorScheme(context).borderDefault,
-            width: theme.currentTheme.borderTokens.widthDefault,
-          ),
-        ),
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Expanded(
-              child: Padding(
-                padding: EdgeInsetsDirectional.only(
-                  top: theme.currentTheme
-                      .spaceScheme(context)
-                      .paddingInlineSmall,
-                  bottom: theme.currentTheme
-                      .spaceScheme(context)
-                      .paddingInlineSmall,
-                ),
-                child: OudsCodeText(text: widget.code),
-              ),
+          decoration: BoxDecoration(
+            color: theme.currentTheme.colorScheme(context).bgSecondary,
+            borderRadius: BorderRadius.circular(
+              theme.currentTheme.borderTokens.radiusDefault,
             ),
-            Padding(
-              padding: EdgeInsetsDirectional.only(
-                start: theme.currentTheme
-                    .spaceScheme(context)
-                    .paddingInlineMedium,
+            border: Border.all(
+              color: theme.currentTheme.colorScheme(context).borderDefault,
+              width: theme.currentTheme.borderTokens.widthDefault,
+            ),
+          ),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(
+                child: Padding(
+                  padding: EdgeInsetsDirectional.only(
+                    top: theme.currentTheme
+                        .spaceScheme(context)
+                        .paddingInlineSmall,
+                    bottom: theme.currentTheme
+                        .spaceScheme(context)
+                        .paddingInlineSmall,
+                  ),
+                  child: OudsCodeText(text: widget.code),
+                ),
               ),
-              child: SizedBox(
-                width: 38,
-                height: 38,
-                child: IconButton(
-                  icon: Semantics(
-                    label: context.l10n.app_common_copyCode_a11y,
-                    child: ColorFiltered(
-                      colorFilter: ColorFilter.mode(
-                        theme.currentTheme.colorScheme(context).contentDefault,
-                        BlendMode.srcIn,
-                      ),
-                      child: ExcludeSemantics(
-                        child: SvgPicture.asset(
-                          AppAssets.icons.functionalActionsCopy(
-                            themeController,
+              Padding(
+                padding: EdgeInsetsDirectional.only(
+                  start: theme.currentTheme
+                      .spaceScheme(context)
+                      .paddingInlineMedium,
+                ),
+                child: SizedBox(
+                  width: 38,
+                  height: 38,
+                  child: IconButton(
+                    icon: Semantics(
+                      label: context.l10n.app_common_copyCode_a11y,
+                      child: ColorFiltered(
+                        colorFilter: ColorFilter.mode(
+                          theme.currentTheme.colorScheme(context).contentDefault,
+                          BlendMode.srcIn,
+                        ),
+                        child: ExcludeSemantics(
+                          child: SvgPicture.asset(
+                            AppAssets.icons.functionalActionsCopy(
+                              themeController,
+                            ),
+                            width: 44,
+                            height: 44,
                           ),
-                          width: 44,
-                          height: 44,
                         ),
                       ),
                     ),
+                    onPressed: () {
+                      Clipboard.setData(ClipboardData(text: widget.code));
+                    },
                   ),
-                  onPressed: () {
-                    Clipboard.setData(ClipboardData(text: widget.code));
-                  },
                 ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
