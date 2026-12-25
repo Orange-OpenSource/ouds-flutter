@@ -24,7 +24,7 @@ dependencies:
   # ouds_accessibility_plugin
   ouds_accessibility_plugin: ^0.3.0
   # phone number handling
-  dlibphonenumber: ^1.1.51
+  dlibphonenumber: ^1.1.79
   # material ui
   material_ui: ^1.13.0
   # cupertino ui
