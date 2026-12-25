@@ -39,5 +39,4 @@ class OrangeCompactCardTokens extends OudsCardTokens {
     providersTokens.colorScheme.repositoryNeutralMutedWhite,
     providersTokens.colorScheme.repositoryOpacityWhiteLowest,
   );
-
 }

@@ -1159,6 +1159,29 @@ class AppLocalizationsFr extends AppLocalizations {
       'Notification non lue';
 
   @override
+  String get app_components_tabs_tech => 'Onglets';
+
+  @override
+  String get app_components_tabs_description_text =>
+      'Les onglets permettent de naviguer entre différentes sections au sein d\'un même écran. Choisissez la variante sous forme de ligne ou contenue.';
+
+  @override
+  String get app_components_tabs_lineTabs_tech => 'Line Tabs';
+
+  @override
+  String get app_components_tabs_gridMargin_label => 'Marge de grille';
+
+  @override
+  String get app_components_tabs_dividerFullWidth_label =>
+      'Pleine largeur du séparateur';
+
+  @override
+  String get app_components_tabs_labelStrong_tech => 'Label strong';
+
+  @override
+  String get app_components_tabs_itemCount_tech => 'Item count';
+
+  @override
   String get app_components_topAppBar_label => 'Top bar';
 
   @override

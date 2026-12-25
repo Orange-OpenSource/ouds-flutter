@@ -16,10 +16,10 @@ import 'package:ouds_theme_contract/ouds_theme.dart';
 /// A customizable tabs component for demo screens.
 /// Replaces section headers with tabbed navigation between sections.
 class CustomizableTabs extends StatefulWidget {
-  /// List of tab labels.
+  /// List of tabs labels.
   final List<String> tabs;
 
-  /// List of tab contents corresponding to each tab.
+  /// List of tabs contents corresponding to each tabs.
   final List<Widget> children;
 
   const CustomizableTabs({

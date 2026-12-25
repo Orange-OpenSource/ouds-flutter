@@ -42,6 +42,7 @@ import 'package:ouds_theme_wireframe/components/wireframe_chip_tokens.dart';
 import 'package:ouds_theme_wireframe/components/wireframe_divider_tokens.dart';
 import 'package:ouds_theme_wireframe/components/wireframe_icon_tokens.dart';
 import 'package:ouds_theme_wireframe/components/wireframe_inputTag_tokens.dart';
+import 'package:ouds_theme_wireframe/components/wireframe_lineTabs_tokens.dart';
 import 'package:ouds_theme_wireframe/components/wireframe_linkMono_tokens.dart';
 import 'package:ouds_theme_wireframe/components/wireframe_link_tokens.dart';
 import 'package:ouds_theme_wireframe/components/wireframe_listItem_tokens.dart';
@@ -51,6 +52,7 @@ import 'package:ouds_theme_wireframe/components/wireframe_progressIndicator_toke
 import 'package:ouds_theme_wireframe/components/wireframe_radioButton_tokens.dart';
 import 'package:ouds_theme_wireframe/components/wireframe_skeleton_tokens.dart';
 import 'package:ouds_theme_wireframe/components/wireframe_switch_tokens.dart';
+import 'package:ouds_theme_wireframe/components/wireframe_tabs_tokens.dart';
 import 'package:ouds_theme_wireframe/components/wireframe_tag_tokens.dart';
 import 'package:ouds_theme_wireframe/components/wireframe_textArea_tokens.dart';
 import 'package:ouds_theme_wireframe/components/wireframe_textInput_tokens.dart';
@@ -252,6 +254,7 @@ class WireframeTheme implements OudsThemeContract {
       divider: WireframeDividerTokens(providersTokens(context)),
       icon: WireframeIconTokens(providersTokens(context)),
       inputTag: WireframeInputTagTokens(providersTokens(context)),
+      lineTabs: WireframeLineTabsTokens(providersTokens(context)),
       link: WireframeLinkTokens(providersTokens(context)),
       linkMono: WireframeLinkMonoTokens(providersTokens(context)),
       controlListItem: WireframeListItemTokens(providersTokens(context)),
@@ -265,6 +268,7 @@ class WireframeTheme implements OudsThemeContract {
       radioButton: WireframeRadioButtonTokens(providersTokens(context)),
       skeleton: WireframeSkeletonTokens(providersTokens(context)),
       switchButton: WireframeSwitchTokens(providersTokens(context)),
+      tabs: WireframeTabsTokens(providersTokens(context)),
       tag: WireframeTagTokens(providersTokens(context)),
       textArea: WireframeTextAreaTokens(providersTokens(context)),
       textInput: WireframeTextInputTokens(providersTokens(context)),

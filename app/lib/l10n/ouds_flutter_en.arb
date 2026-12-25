@@ -476,6 +476,15 @@
   },
   "app_components_navigationBar_badge_dot_a11y": "Unread notification",
 
+  "@_components_tabs": {},
+  "app_components_tabs_tech": "Tabs",
+  "app_components_tabs_description_text": "Tabs switch between related sections within a screen. Choose the line or contained variant",
+  "app_components_tabs_lineTabs_tech": "Line Tabs",
+  "app_components_tabs_gridMargin_label": "Grid margin",
+  "app_components_tabs_dividerFullWidth_label": "Divider full width",
+  "app_components_tabs_labelStrong_tech": "Label strong",
+  "app_components_tabs_itemCount_tech": "Item count",
+
   "@_components_topAppBar": {},
   "app_components_topAppBar_label": "Top bar",
   "app_components_topAppBar_description_text": "Top bar is a top-aligned component that displays the screen title and provides access to key actions and navigation elements.",
