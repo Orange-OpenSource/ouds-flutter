@@ -1159,6 +1159,28 @@ class AppLocalizationsAr extends AppLocalizations {
   String get app_components_navigationBar_badge_dot_a11y => 'إشعار غير مقروء';
 
   @override
+  String get app_components_tabs_tech => 'Tabs';
+
+  @override
+  String get app_components_tabs_description_text =>
+      'Tabs switch between related sections within a screen. Choose the line or contained variant';
+
+  @override
+  String get app_components_tabs_lineTabs_tech => 'Line Tabs';
+
+  @override
+  String get app_components_tabs_gridMargin_label => 'Grid margin';
+
+  @override
+  String get app_components_tabs_dividerFullWidth_label => 'Divider full width';
+
+  @override
+  String get app_components_tabs_labelStrong_tech => 'Label strong';
+
+  @override
+  String get app_components_tabs_itemCount_tech => 'Item count';
+
+  @override
   String get app_components_topAppBar_label => 'Top bar';
 
   @override

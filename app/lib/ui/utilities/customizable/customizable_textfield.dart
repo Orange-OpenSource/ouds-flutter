@@ -25,6 +25,7 @@ import 'package:ouds_flutter_demo/ui/components/link/link_customization.dart';
 import 'package:ouds_flutter_demo/ui/components/list_item/list_item_customization.dart';
 import 'package:ouds_flutter_demo/ui/components/pin_code_input/pin_code_input_customization.dart';
 import 'package:ouds_flutter_demo/ui/components/progress_indicator/progress_indicator_customization.dart';
+import 'package:ouds_flutter_demo/ui/components/tabs/tabs_customization.dart';
 import 'package:ouds_flutter_demo/ui/components/tag/tag_customization.dart';
 import 'package:ouds_flutter_demo/ui/components/top_bar/top_bar_customization.dart';
 import 'package:ouds_flutter_demo/ui/components/typography/typography_customization.dart';
@@ -126,6 +127,7 @@ class CustomizableTextFieldState extends State<CustomizableTextField> {
     final listItemState = ListItemCustomization.of(context);
     final progressIndicatorState = ProgressIndicatorCustomization.of(context);
     final typographyState = TypographyCustomization.of(context);
+    final tabsState = TabsCustomization.of(context);
 
     final value = _textController.text;
 
@@ -146,6 +148,7 @@ class CustomizableTextFieldState extends State<CustomizableTextField> {
         listItemState?.label = value;
         progressIndicatorState?.value = value;
         typographyState?.labelText = value;
+        tabsState?.labelText = value;
         break;
       case FieldType.helper:
         textInputState?.helperText = value;
@@ -171,6 +174,7 @@ class CustomizableTextFieldState extends State<CustomizableTextField> {
         controlItemState?.descriptionLabel = value;
         alertMessageState?.description = value;
         listItemState?.description = value;
+        tabsState?.descriptionText = value;
         break;
       case FieldType.error:
         controlItemState?.errorMessageLabel = value;

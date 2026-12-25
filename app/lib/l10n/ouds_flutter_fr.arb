@@ -199,6 +199,14 @@
   "app_about_details_themeWireframeCoreVersion": "Version de la bibliothèque de tokens core Wireframe :",
   "app_about_details_themeWireframeBrandVersion": "Version de la bibliothèque de tokens de la marque Wireframe :",
   "app_about_details_androidCoreVersion": "Version de la bibliothèque de tokens core Android :",
-  "app_about_details_androidSystemVersion": "Version de la bibliothèque de tokens système Android :"
+  "app_about_details_androidSystemVersion": "Version de la bibliothèque de tokens système Android :",
+
+  "@_components_tabs": {},
+  "app_components_tabs_tech": "Onglets",
+  "app_components_tabs_description_text": "Les onglets permettent de naviguer entre différentes sections au sein d'un même écran. Choisissez la variante sous forme de ligne ou contenue.",
+  "app_components_tabs_lineTabs_tech": "Line Tabs",
+  "app_components_tabs_gridMargin_label": "Marge de grille",
+  "app_components_tabs_dividerFullWidth_label": "Pleine largeur du séparateur",
+  "app_components_tabs_labelStrong_tech": "Label strong"
 
 }

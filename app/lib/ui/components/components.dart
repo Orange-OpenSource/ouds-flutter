@@ -38,6 +38,8 @@ import 'package:ouds_core/components/progress_indicator/ouds_progress_indicator.
 import 'package:ouds_core/components/radio_button/ouds_radio_button.dart';
 import 'package:ouds_core/components/skeleton/ouds_skeleton.dart';
 import 'package:ouds_core/components/switch/ouds_switch.dart';
+import 'package:ouds_core/components/tabs/ouds_tab.dart';
+import 'package:ouds_core/components/tabs/ouds_line_tabs.dart';
 import 'package:ouds_core/components/tag/ouds_tag.dart';
 import 'package:ouds_core/components/top_bar/ouds_top_bar.dart';
 import 'package:ouds_core/components/top_bar/ouds_top_bar_action_config.dart';
@@ -76,6 +78,7 @@ import 'package:ouds_flutter_demo/ui/components/radio_button/radio_button_item_d
 import 'package:ouds_flutter_demo/ui/components/skeleton/skeleton_demo_screen.dart';
 import 'package:ouds_flutter_demo/ui/components/switch/switch_demo_screen.dart';
 import 'package:ouds_flutter_demo/ui/components/switch/switch_item_demo_screen.dart';
+import 'package:ouds_flutter_demo/ui/components/tabs/line_tabs_demo_screen.dart';
 import 'package:ouds_flutter_demo/ui/components/tag/input_tag_demo_screen.dart';
 import 'package:ouds_flutter_demo/ui/components/tag/tag_demo_screen.dart';
 import 'package:ouds_flutter_demo/ui/components/top_bar/top_bar_demo_screen.dart';
@@ -612,6 +615,29 @@ List<Component> components(BuildContext context) {
           context.l10n.app_components_switch_switchItem_label,
           SwitchButtonItemDemoScreen(
             previousPageTitle: context.l10n.app_components_switch_label,
+          ),
+        ),
+      ],
+    ),
+    VariantListComponent(
+      context.l10n.app_components_tabs_tech,
+      ComponentContainer(
+        child: OudsLineTabs(
+          selectedIndex: 0,
+          tabs: const [
+            OudsTab(label: 'Tab 1'),
+            OudsTab(label: 'Tab 2'),
+            OudsTab(label: 'Tab 3'),
+          ],
+        ),
+      ),
+      context.l10n.app_components_tabs_description_text,
+      ComponentType.tabs,
+      [
+        VariantComponent(
+          context.l10n.app_components_tabs_lineTabs_tech,
+          TabsDemoScreen(
+            previousPageTitle: context.l10n.app_components_tabs_tech,
           ),
         ),
       ],
