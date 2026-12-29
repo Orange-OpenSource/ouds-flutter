@@ -1169,6 +1169,17 @@ class AppLocalizationsAr extends AppLocalizations {
   String get app_components_tabs_lineTabs_tech => 'Line Tabs';
 
   @override
+  String get app_components_tabs_lineTabs_description_text =>
+      'Line tabs are UI elements with an underline style that let users switch between related views or sections within a page, product, or app.';
+
+  @override
+  String get app_components_tabs_containedTabs_tech => 'Contained Tabs';
+
+  @override
+  String get app_components_tabs_containedTabs_description_text =>
+      'Contained tabs is UI a element with a contained style that let users switch between related views or sections within a defined container or content area.';
+
+  @override
   String get app_components_tabs_gridMargin_label => 'Grid margin';
 
   @override

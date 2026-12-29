@@ -64,6 +64,47 @@ class OudsTabStyleModifier {
     return Colors.transparent;
   }
 
+  static Color getContainedBackgroundColor(
+      BuildContext context,
+      bool selected,
+      bool enabled,
+      bool isHovered,
+      bool isPressed,
+      bool isFocused,
+      ) {
+    final lineTabsTokens = OudsTheme.of(context)
+        .componentsTokens(context)
+        .lineTabs; // TODO when containedTabs tokens will be available
+
+    if (selected) {
+      if (!enabled) {
+        return lineTabsTokens.colorBgSelectedDisabled;
+      }
+      if (isFocused) {
+        return lineTabsTokens.colorBgSelectedFocus;
+      }
+      if (isHovered) {
+        return lineTabsTokens.colorBgSelectedHover;
+      }
+      if (isPressed) {
+        return lineTabsTokens.colorBgSelectedPressed;
+      }
+      //enabled
+      return lineTabsTokens.colorBgSelectedEnabled;
+    } else {
+      if (isFocused) {
+        return lineTabsTokens.colorBgUnselectedFocus;
+      }
+      if (isHovered) {
+        return lineTabsTokens.colorBgUnselectedHover;
+      }
+      if (isPressed) {
+        return lineTabsTokens.colorBgUnselectedPressed;
+      }
+    }
+    return Colors.transparent;
+  }
+
   /// Computes the content (texts & icon) color for a tabs state.
   static Color getContentColor({
     required BuildContext context,
@@ -75,6 +116,49 @@ class OudsTabStyleModifier {
   }) {
     final theme = OudsTheme.of(context);
     final lineTabsTokens = theme.componentsTokens(context).lineTabs;
+    final colors = theme.colorScheme(context);
+
+    if (!enabled) {
+      return colors.actionDisabled;
+    }
+
+    if (selected) {
+      if (isPressed) {
+        return lineTabsTokens.colorContentSelectedPressed;
+      }
+      if (isHovered) {
+        return lineTabsTokens.colorContentSelectedHover;
+      }
+      if (isFocused) {
+        return lineTabsTokens.colorContentSelectedFocus;
+      }
+      return lineTabsTokens.colorContentSelectedEnabled;
+    }
+
+    //unselected
+    if (isPressed) {
+      return lineTabsTokens.colorContentUnselectedPressed;
+    }
+    if (isHovered) {
+      return lineTabsTokens.colorContentUnselectedHover;
+    }
+    if (isFocused) {
+      return lineTabsTokens.colorContentUnselectedFocus;
+    }
+    return lineTabsTokens.colorContentUnselectedEnabled;
+  }
+
+  /// Computes the content (texts & icon) color for a contained tabs state.
+  static Color getContainedContentColor({
+    required BuildContext context,
+    required bool selected,
+    required bool enabled,
+    required bool isHovered,
+    required bool isPressed,
+    required bool isFocused,
+  }) {
+    final theme = OudsTheme.of(context);
+    final lineTabsTokens = theme.componentsTokens(context).lineTabs; // TODO need contained tabs tokens
     final colors = theme.colorScheme(context);
 
     if (!enabled) {
@@ -231,6 +315,17 @@ class OudsTabStyleModifier {
   }
 
   static BorderRadiusGeometry getLineTabBorderRadius(BuildContext context) {
+    final lineTabs = OudsTheme.of(context).componentsTokens(context).lineTabs;
+    return BorderRadius.only(
+      topLeft: Radius.circular(lineTabs.borderRadiusTopTab),
+      topRight: Radius.circular(lineTabs.borderRadiusTopTab),
+      bottomRight: Radius.circular(lineTabs.borderRadiusBottomTab),
+      bottomLeft: Radius.circular(lineTabs.borderRadiusBottomTab),
+    );
+  }
+
+  static BorderRadiusGeometry getContainedTabBorderRadius(BuildContext context) {
+    //TODO contained tabs
     final lineTabs = OudsTheme.of(context).componentsTokens(context).lineTabs;
     return BorderRadius.only(
       topLeft: Radius.circular(lineTabs.borderRadiusTopTab),

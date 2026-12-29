@@ -14,29 +14,17 @@
 /// {@category Tabs}
 library;
 
+
 import 'package:material_ui/material_ui.dart';
 import 'package:ouds_core/components/common/ouds_border.dart';
 import 'package:ouds_core/components/tabs/internal/ouds_tab_style_modifier.dart';
 import 'package:ouds_core/components/tabs/ouds_tab_asset.dart';
+import 'package:ouds_core/components/tabs/ouds_tab_enum.dart';
 import 'package:ouds_core/components/typography/ouds_annotated_text.dart';
 import 'package:ouds_core/components/typography/ouds_body_text.dart';
 import 'package:ouds_core/components/utilities/asset_image_utils.dart';
 import 'package:ouds_theme_contract/ouds_theme.dart';
 
-/// Layout options for an individual [OudsTab].
-enum OudsTabLayout {
-  /// Displays text label only without asset.
-  textOnly,
-
-  /// Displays an asset before the label.
-  textWithLeadingAsset,
-
-  /// Displays an asset above the label.
-  textWithTopAsset,
-
-  /// Displays an asset only without a text label.
-  assetOnly,
-}
 
 /// An individual OUDS Tab item used within [OudsLineTabs].
 ///
@@ -110,8 +98,8 @@ class OudsTab extends StatefulWidget {
 }
 
 class _OudsTabState extends State<OudsTab> {
-  bool _isHovered = false;
-  bool _isPressed = false;
+  final bool _isHovered = false;
+  final bool _isPressed = false;
   bool _isFocused = false;
   late FocusNode _focusNode;
 
@@ -165,45 +153,47 @@ class _OudsTabState extends State<OudsTab> {
       isFocused: _isFocused,
     );
 
+    final accessibleName =
+        layout == OudsTabLayout.assetOnly
+            ?  null
+            : widget.semanticsLabel;
+
+
     return Semantics(
-      button: true,
       enabled: widget.enabled,
-      selected: widget.selected,
-      // label: widget.resolvedSemanticsLabel,
-      child: InkWell(
-        onTap: widget.enabled ? widget.onTap : null,
-        focusNode: _focusNode,
-        canRequestFocus: widget.enabled,
-        onHighlightChanged: _handleHighlightChange,
-        onHover: _handleHoverChange,
-        onFocusChange: _handleFocusChange,
+      label: accessibleName,
+      child: ExcludeSemantics(
+        excluding: accessibleName != null,
         child: Container(
           constraints: BoxConstraints(
             minWidth: theme.sizeSemanticTokens.minInteractiveAreaDefault,
+            minHeight: theme.sizeSemanticTokens.minInteractiveAreaDefault,
           ),
-          child: Container(
-            constraints: BoxConstraints(
-              minWidth: theme.sizeSemanticTokens.minInteractiveAreaDefault,
-              minHeight: theme.sizeSemanticTokens.minInteractiveAreaDefault,
-            ),
-            decoration: BoxDecoration(
-              color: OudsTabStyleModifier.getBackgroundColor(
-                context,
-                widget.selected,
-                widget.enabled,
-                _isHovered,
-                _isPressed,
-                _isFocused,
-              ),
-              borderRadius: OudsTabStyleModifier.getLineTabBorderRadius(
-                context,
-              ),
-            ),
-            child: _buildTabSurface(
+          decoration: BoxDecoration(
+            color: OudsTabStyleModifier.getBackgroundColor(
               context,
-              lineTabs.sizeHeightCurrentIndicator,
-              _buildLayoutContent(context, layout, contentColor),
-              underlineColor,
+              widget.selected,
+              widget.enabled,
+              _isHovered,
+              _isPressed,
+              _isFocused,
+            ),
+            borderRadius: OudsTabStyleModifier.getLineTabBorderRadius(context),
+          ),
+          child: _buildTabSurface(
+            context,
+            lineTabs.sizeHeightCurrentIndicator,
+            _buildLayoutContent(context, layout, contentColor),
+            // le trait de l'onglet sélectionné est dessiné par TabBar
+            widget.selected
+                ? Colors.transparent
+                : OudsTabStyleModifier.getUnderlineColor(
+              context: context,
+              selected: false,
+              enabled: widget.enabled,
+              isHovered: _isHovered,
+              isPressed: _isPressed,
+              isFocused: _isFocused,
             ),
           ),
         ),
@@ -211,42 +201,23 @@ class _OudsTabState extends State<OudsTab> {
     );
   }
 
-  void _handleHighlightChange(bool highlighted) {
-    if (widget.enabled) {
-      setState(() => _isPressed = highlighted);
-    }
-  }
-
-  void _handleHoverChange(bool hovered) {
-    if (widget.enabled) {
-      setState(() => _isHovered = hovered);
-    }
-  }
-
   Widget _buildTabSurface(
-    BuildContext context,
-    double indicatorHeight,
-    Widget content,
-    Color underlineColor,
-  ) {
+      BuildContext context,
+      double indicatorHeight,
+      Widget content,
+      Color underlineColor,
+      ) {
     return Stack(
       clipBehavior: Clip.none,
       children: [
-        Column(
-          children: [
-            content,
-            Container(
-              decoration: BoxDecoration(
-                borderRadius: OudsTabStyleModifier.getBorderRadius(context),
-                border: Border(
-                  bottom: BorderSide(
-                    color: underlineColor,
-                    width: indicatorHeight,
-                  ),
-                ),
-              ),
+        Container(
+          padding: EdgeInsets.only(bottom: indicatorHeight),
+          foregroundDecoration: BoxDecoration(
+            border: Border(
+              bottom: BorderSide(color: underlineColor, width: indicatorHeight),
             ),
-          ],
+          ),
+          child: content,
         ),
         if (_isFocused) _buildFocusBorder(context),
         if (_isFocused) _buildFocusInsetBorder(context),
@@ -325,7 +296,7 @@ class _OudsTabState extends State<OudsTab> {
         horizontal: lineTabsTokens.spacePaddingBlockTab,
         vertical: lineTabsTokens.spacePaddingInlineTabVerticalMobile,
       ),
-      child: _buildIcon(context),
+      child: Center(child: _buildIcon(context)),
     );
   }
 
@@ -344,7 +315,7 @@ class _OudsTabState extends State<OudsTab> {
         mainAxisAlignment: MainAxisAlignment.center,
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
-          _buildIcon(context),
+          Center(child: _buildIcon(context)),
           SizedBox(height: tabsTokens.spaceRowGapIcon),
           _buildLabelAndDescription(
             context,
@@ -360,26 +331,26 @@ class _OudsTabState extends State<OudsTab> {
     final tabsTokens = OudsTheme.of(context).componentsTokens(context).tabs;
     final iconWidget = _buildIcon(context);
 
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        final label = _buildLabelAndDescription(
-          context,
-          textAlign: TextAlign.start,
-        );
-        return Row(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.center,
-          mainAxisAlignment: MainAxisAlignment.start,
-          spacing: tabsTokens.spaceColumnGapIcon,
-          children: [
-            if (widget.icon != null) iconWidget,
-            if (constraints.maxWidth.isFinite)
-              Flexible(child: label)
-            else
-              label,
-          ],
-        );
-      },
+    return Center(
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          final label = _buildLabelAndDescription(
+            context,
+            textAlign: TextAlign.start,
+          );
+          return Row(
+            mainAxisSize: MainAxisSize.min,
+            spacing: tabsTokens.spaceColumnGapIcon,
+            children: [
+              if (widget.icon != null) iconWidget,
+              if (constraints.maxWidth.isFinite)
+                Flexible(child: label)
+              else
+                label,
+            ],
+          );
+        },
+      ),
     );
   }
 
@@ -503,7 +474,7 @@ class _OudsTabState extends State<OudsTab> {
   }
 
   Widget _buildTextOnlyLayout(BuildContext context) {
-    return _buildLabelAndDescription(context, textAlign: TextAlign.center);
+    return Center(child: _buildLabelAndDescription(context, textAlign: TextAlign.center));
   }
 
   Widget _buildLabelAndDescription(

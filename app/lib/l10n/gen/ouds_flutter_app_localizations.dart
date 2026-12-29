@@ -2127,6 +2127,24 @@ abstract class AppLocalizations {
   /// **'Line Tabs'**
   String get app_components_tabs_lineTabs_tech;
 
+  /// No description provided for @app_components_tabs_lineTabs_description_text.
+  ///
+  /// In en, this message translates to:
+  /// **'Line tabs are UI elements with an underline style that let users switch between related views or sections within a page, product, or app.'**
+  String get app_components_tabs_lineTabs_description_text;
+
+  /// No description provided for @app_components_tabs_containedTabs_tech.
+  ///
+  /// In en, this message translates to:
+  /// **'Contained Tabs'**
+  String get app_components_tabs_containedTabs_tech;
+
+  /// No description provided for @app_components_tabs_containedTabs_description_text.
+  ///
+  /// In en, this message translates to:
+  /// **'Contained tabs is UI a element with a contained style that let users switch between related views or sections within a defined container or content area.'**
+  String get app_components_tabs_containedTabs_description_text;
+
   /// No description provided for @app_components_tabs_gridMargin_label.
   ///
   /// In en, this message translates to:

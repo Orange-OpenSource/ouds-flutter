@@ -33,6 +33,7 @@ import 'package:ouds_flutter_demo/ui/utilities/sheets_bottom/customize_bottom_sh
 import 'package:ouds_theme_contract/ouds_component_version.dart';
 import 'package:ouds_theme_contract/ouds_theme.dart';
 import 'package:provider/provider.dart';
+import 'package:ouds_core/components/tabs/ouds_tab_enum.dart';
 
 /// Screen displaying a demo for [OudsLineTabs] with interactive customization.
 class TabsDemoScreen extends StatefulWidget {
@@ -76,7 +77,7 @@ class _BodyState extends State<_Body> {
     );
 
     return DetailScreenDescription(
-      description: context.l10n.app_components_tabs_description_text,
+      description: context.l10n.app_components_tabs_lineTabs_description_text,
       widget: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [

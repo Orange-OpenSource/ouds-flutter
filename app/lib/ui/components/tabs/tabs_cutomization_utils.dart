@@ -12,7 +12,7 @@
 
 import 'package:material_ui/material_ui.dart';
 import 'package:ouds_core/components/common/ouds_icon.dart';
-import 'package:ouds_core/components/tabs/ouds_tab.dart';
+import 'package:ouds_core/components/tabs/ouds_tab_enum.dart';
 import 'package:ouds_core/components/tabs/ouds_tab_asset.dart';
 import 'package:ouds_flutter_demo/ui/components/tabs/tabs_customization.dart';
 import 'package:ouds_flutter_demo/ui/theme/theme_controller.dart';

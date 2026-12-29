@@ -640,6 +640,14 @@ List<Component> components(BuildContext context) {
             previousPageTitle: context.l10n.app_components_tabs_tech,
           ),
         ),
+       /* VariantComponent(
+          context.l10n.app_components_tabs_containedTabs_tech,
+          ContainedTabsDemoScreen(
+            previousPageTitle: context.l10n.app_components_tabs_tech,
+          )
+        )
+
+        */
       ],
     ),
     VariantListComponent(
