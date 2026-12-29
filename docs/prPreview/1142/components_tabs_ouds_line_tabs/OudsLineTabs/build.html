@@ -129,27 +129,33 @@ Widget build(BuildContext context) {
         final tabsRow = Padding(
           padding: EdgeInsets.symmetric(horizontal: gridPadding),
           child: canJustify
-              ? Row(
-                  crossAxisAlignment: CrossAxisAlignment.end,
-                  spacing: tabGap,
-                  children: [
-                    for (var index = 0; index &lt; tabs.length; index++)
-                      Expanded(child: _buildTab(index)),
-                  ],
-                )
+              ? _buildTabBarSemantics(
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.end,
+              spacing: tabGap,
+              children: [
+                for (var index = 0; index &lt; tabs.length; index++)
+                  Expanded(child: _buildTab(context,index)),
+              ],
+            ),
+          )
               : SingleChildScrollView(
-                  scrollDirection: Axis.horizontal,
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    crossAxisAlignment: CrossAxisAlignment.end,
-                    spacing: lineTabsTokens
-                        .spaceColumnGapTabsContainerLeftAlignedMobile,
-                    children: [
-                      for (var index = 0; index &lt; tabs.length; index++)
-                        _buildTab(index),
-                    ],
-                  ),
-                ),
+            scrollDirection: Axis.horizontal,
+            &#47;&#47; À l&#39;intérieur du scroll : les tabs doivent être
+            &#47;&#47; les enfants sémantiques directs du tabBar.
+            child: _buildTabBarSemantics(
+              Row(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.end,
+                spacing:
+                lineTabsTokens.spaceColumnGapTabsContainerLeftAlignedMobile,
+                children: [
+                  for (var index = 0; index &lt; tabs.length; index++)
+                    _buildTab(context,index),
+                ],
+              ),
+            ),
+          ),
         );
 
         return Stack(
