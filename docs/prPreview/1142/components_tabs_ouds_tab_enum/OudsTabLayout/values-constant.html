@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1, user-scalable=no">
-  <meta name="description" content="API docs for the build method from the OudsLineTabs class, for the Dart programming language.">
-  <title>build method - OudsLineTabs class - ouds_line_tabs library - Dart API</title>
+  <meta name="description" content="API docs for the values constant from the OudsTabLayout enum, for the Dart programming language.">
+  <title>values constant - OudsTabLayout enum - ouds_tab_enum library - Dart API</title>
 
 
   
@@ -25,11 +25,11 @@
   <span id="sidenav-left-toggle" class="material-symbols-outlined" role="button" tabindex="0">menu</span>
   <ol class="breadcrumbs gt-separated dark hidden-xs">
     <li><a href="../../index.html">ouds_core</a></li>
-    <li><a href="../../components_tabs_ouds_line_tabs/">components&#47;tabs&#47;ouds_line_tabs.dart</a></li>
-    <li><a href="../../components_tabs_ouds_line_tabs/OudsLineTabs-class.html">OudsLineTabs</a></li>
-    <li class="self-crumb">build method</li>
+    <li><a href="../../components_tabs_ouds_tab_enum/">components&#47;tabs&#47;ouds_tab_enum.dart</a></li>
+    <li><a href="../../components_tabs_ouds_tab_enum/OudsTabLayout.html">OudsTabLayout</a></li>
+    <li class="self-crumb">values constant</li>
   </ol>
-  <div class="self-name">build</div>
+  <div class="self-name">values</div>
   <form class="search navbar-right" role="search">
     <input type="text" id="search-box" autocomplete="off" disabled class="form-control typeahead" placeholder="Loading search...">
   </form>
@@ -46,141 +46,32 @@
 <div
     id="dartdoc-main-content"
     class="main-content"
-    data-above-sidebar="components_tabs_ouds_line_tabs&#47;OudsLineTabs-class-sidebar.html"
+    data-above-sidebar="components_tabs_ouds_tab_enum&#47;OudsTabLayout-enum-sidebar.html"
     data-below-sidebar="">
     <div>
-<h1><span class="kind-method">build</span> method 
+<h1><span class="kind-property">values</span> constant 
 </h1></div>
 
-    <section class="multi-line-signature">
+    
+      <section class="multi-line-signature">
+        
+        <a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../../components_tabs_ouds_tab_enum/OudsTabLayout.html">OudsTabLayout</a></span>&gt;</span>
+        const <span class="name ">values</span>
+        
+
+      </section>
       
-  <div>
-    <ol class="annotation-list">
-        <li>@<a href="https://api.flutter.dev/flutter/dart-core/override-constant.html">override</a></li>
-    </ol>
-  </div>
-<span class="returntype"><a href="https://api.flutter.dev/flutter/widgets/Widget-class.html">Widget</a></span>
-<span class="name ">build</span>(<wbr><ol class="parameter-list single-line"> <li><span class="parameter" id="build-param-context"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/BuildContext-class.html">BuildContext</a></span> <span class="parameter-name">context</span></span></li>
-</ol>)
-
-      <div class="features"><span class="feature">override</span></div>
-
-    </section>
-    
 <section class="desc markdown">
-  <p>Describes the part of the user interface represented by this widget.</p>
-<p>The framework calls this method when this widget is inserted into the tree
-in a given <a href="https://api.flutter.dev/flutter/widgets/BuildContext-class.html">BuildContext</a> and when the dependencies of this widget change
-(e.g., an <a href="https://api.flutter.dev/flutter/widgets/InheritedWidget-class.html">InheritedWidget</a> referenced by this widget changes). This
-method can potentially be called in every frame and should not have any side
-effects beyond building a widget.</p>
-<p>The framework replaces the subtree below this widget with the widget
-returned by this method, either by updating the existing subtree or by
-removing the subtree and inflating a new subtree, depending on whether the
-widget returned by this method can update the root of the existing
-subtree, as determined by calling <a href="https://api.flutter.dev/flutter/widgets/Widget/canUpdate.html">Widget.canUpdate</a>.</p>
-<p>Typically implementations return a newly created constellation of widgets
-that are configured with information from this widget's constructor and
-from the given <a href="https://api.flutter.dev/flutter/widgets/BuildContext-class.html">BuildContext</a>.</p>
-<p>The given <a href="https://api.flutter.dev/flutter/widgets/BuildContext-class.html">BuildContext</a> contains information about the location in the
-tree at which this widget is being built. For example, the context
-provides the set of inherited widgets for this location in the tree. A
-given widget might be built with multiple different <a href="https://api.flutter.dev/flutter/widgets/BuildContext-class.html">BuildContext</a>
-arguments over time if the widget is moved around the tree or if the
-widget is inserted into the tree in multiple places at once.</p>
-<p>The implementation of this method must only depend on:</p>
-<ul>
-<li>the fields of the widget, which themselves must not change over time,
-and</li>
-<li>any ambient state obtained from the <code>context</code> using
-<a href="https://api.flutter.dev/flutter/widgets/BuildContext/dependOnInheritedWidgetOfExactType.html">BuildContext.dependOnInheritedWidgetOfExactType</a>.</li>
-</ul>
-<p>If a widget's <a href="../../components_tabs_ouds_line_tabs/OudsLineTabs/build.html">build</a> method is to depend on anything else, use a
-<a href="https://api.flutter.dev/flutter/widgets/StatefulWidget-class.html">StatefulWidget</a> instead.</p>
-<p>See also:</p>
-<ul>
-<li><a href="https://api.flutter.dev/flutter/widgets/StatelessWidget-class.html">StatelessWidget</a>, which contains the discussion on performance considerations.</li>
-</ul>
+  <p>A constant List of the values in this enum, in order of their declaration.</p>
 </section>
+
+      
 
 
     
-<section class="summary source-code" id="source">
-  <h2><span>Implementation</span></h2>
-  <pre class="language-dart"><code class="language-dart">@override
-Widget build(BuildContext context) {
-  final theme = OudsTheme.of(context);
-  final margin =
-      theme.gridSemanticTokens.compactMargin; &#47;&#47;TODO to confirm the token
-  final lineTabsTokens = theme.componentsTokens(context).lineTabs;
-  final double gridPadding = gridMargin ? margin : 0.0;
-
-  return OudsSkeletonLayout(
-    visible: skeleton,
-    hasSecurityMargin: false,
-    content: (context) =&gt; LayoutBuilder(
-      builder: (context, constraints) {
-        final availableWidth = constraints.maxWidth - 2 * gridPadding;
-        final tabGap = lineTabsTokens.spaceColumnGapTabsContainerJustified;
-        final requiredWidth = _requiredJustifiedWidth(context, tabGap);
-        final canJustify =
-            constraints.maxWidth.isFinite &amp;&amp; requiredWidth &lt;= availableWidth;
-
-        final tabsRow = Padding(
-          padding: EdgeInsets.symmetric(horizontal: gridPadding),
-          child: canJustify
-              ? _buildTabBarSemantics(
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.end,
-              spacing: tabGap,
-              children: [
-                for (var index = 0; index &lt; tabs.length; index++)
-                  Expanded(child: _buildTab(context,index)),
-              ],
-            ),
-          )
-              : SingleChildScrollView(
-            scrollDirection: Axis.horizontal,
-            &#47;&#47; À l&#39;intérieur du scroll : les tabs doivent être
-            &#47;&#47; les enfants sémantiques directs du tabBar.
-            child: _buildTabBarSemantics(
-              Row(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.end,
-                spacing:
-                lineTabsTokens.spaceColumnGapTabsContainerLeftAlignedMobile,
-                children: [
-                  for (var index = 0; index &lt; tabs.length; index++)
-                    _buildTab(context,index),
-                ],
-              ),
-            ),
-          ),
-        );
-
-        return Stack(
-          clipBehavior: Clip.none,
-          children: [
-            if (divider)
-              Positioned(
-                left: gridMargin &amp;&amp; !dividerFullWidth ? gridPadding : 0.0,
-                right: gridMargin &amp;&amp; !dividerFullWidth ? gridPadding : 0.0,
-                bottom: 0,
-                child: OudsDivider.horizontal(),
-              ),
-            tabsRow,
-          ],
-        );
-      },
-    ),
-  );
-}</code></pre>
-</section>
-
-
-  </div> <!-- /.main-content -->
-  <div id="dartdoc-sidebar-left" class="sidebar sidebar-offcanvas-left">
-    <!-- The search input and breadcrumbs below are only responsively visible at low resolutions. -->
+</div> <!-- /.main-content -->
+<div id="dartdoc-sidebar-left" class="sidebar sidebar-offcanvas-left">
+  <!-- The search input and breadcrumbs below are only responsively visible at low resolutions. -->
 <header id="header-search-sidebar" class="hidden-l">
   <form class="search-sidebar" role="search">
     <input type="text" id="search-sidebar" autocomplete="off" disabled class="form-control typeahead" placeholder="Loading search...">
@@ -188,15 +79,15 @@ Widget build(BuildContext context) {
 </header>
 <ol class="breadcrumbs gt-separated dark hidden-l" id="sidebar-nav">
     <li><a href="../../index.html">ouds_core</a></li>
-    <li><a href="../../components_tabs_ouds_line_tabs/">ouds_line_tabs</a></li>
-    <li><a href="../../components_tabs_ouds_line_tabs/OudsLineTabs-class.html">OudsLineTabs</a></li>
-    <li class="self-crumb">build method</li>
+    <li><a href="../../components_tabs_ouds_tab_enum/">ouds_tab_enum</a></li>
+    <li><a href="../../components_tabs_ouds_tab_enum/OudsTabLayout.html">OudsTabLayout</a></li>
+    <li class="self-crumb">values constant</li>
 </ol>
 
-    <h5>OudsLineTabs class</h5>
-    <div id="dartdoc-sidebar-left-content"></div>
-  </div><!--/.sidebar-offcanvas-->
-  <div id="dartdoc-sidebar-right" class="sidebar sidebar-offcanvas-right">
+  <h5>OudsTabLayout enum</h5>
+  <div id="dartdoc-sidebar-left-content"></div>
+</div><!--/.sidebar-offcanvas-->
+<div id="dartdoc-sidebar-right" class="sidebar sidebar-offcanvas-right">
 </div><!--/.sidebar-offcanvas-->
 </main>
 <footer>
