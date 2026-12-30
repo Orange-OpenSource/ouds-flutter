@@ -17,6 +17,7 @@ library;
 
 import 'package:material_ui/material_ui.dart';
 import 'package:ouds_core/components/common/ouds_border.dart';
+import 'package:ouds_core/components/tabs/internal/ouds_tab_scope.dart';
 import 'package:ouds_core/components/tabs/internal/ouds_tab_style_modifier.dart';
 import 'package:ouds_core/components/tabs/ouds_tab_asset.dart';
 import 'package:ouds_core/components/tabs/ouds_tab_enum.dart';
@@ -81,32 +82,32 @@ class OudsTab extends StatefulWidget {
     return OudsTabLayout.textOnly;
   }
 
-  /// Resolves the tab's accessible label from its explicit label, icon, and
-  /// text content.
-  /*String get resolvedSemanticsLabel =>
-      semanticsLabel ??
-      (label != null && label!.isNotEmpty
-          ? description != null && description!.isNotEmpty
-                ? '${label!}, ${description!}'
-                : label!
-          : icon?.resolvedSemanticsLabel ?? '');
-
-   */
-
   @override
   State<OudsTab> createState() => _OudsTabState();
 }
 
 class _OudsTabState extends State<OudsTab> {
-  final bool _isHovered = false;
-  final bool _isPressed = false;
-  bool _isFocused = false;
+  bool _isHovered = false;
+  bool _isPressed = false;
+  bool _internalIsFocused = false;
   late FocusNode _focusNode;
+
+  void _handleHoverChange(bool hovered) {
+    if (widget.enabled && _isHovered != hovered) {
+      setState(() => _isHovered = hovered);
+    }
+  }
+
+  void _handlePressChange(bool pressed) {
+    if (widget.enabled && _isPressed != pressed) {
+      setState(() => _isPressed = pressed);
+    }
+  }
 
   void _handleFocusChange(bool focus) {
     final isFocused = widget.enabled && focus;
-    if (_isFocused != isFocused) {
-      setState(() => _isFocused = isFocused);
+    if (_internalIsFocused != isFocused) {
+      setState(() => _internalIsFocused = isFocused);
     }
   }
 
@@ -122,18 +123,19 @@ class _OudsTabState extends State<OudsTab> {
     super.dispose();
   }
 
+  bool get _isFocused {
+    final scope = OudsTabScope.of(context);
+    if (scope != null) {
+      return widget.enabled && scope.focusedIndex == scope.tabIndex;
+    }
+    return widget.enabled && _internalIsFocused;
+  }
+
   @override
   Widget build(BuildContext context) {
     final theme = OudsTheme.of(context);
     final lineTabs = theme.componentsTokens(context).lineTabs;
     final layout = widget.resolvedLayout;
-    /* assert(
-      layout != OudsTabLayout.assetOnly ||
-          widget.resolvedSemanticsLabel.isNotEmpty,
-      'An asset-only tab requires a semantics label.',
-    );
-
-    */
 
     final contentColor = OudsTabStyleModifier.getContentColor(
       context: context,
@@ -142,6 +144,13 @@ class _OudsTabState extends State<OudsTab> {
       isHovered: _isHovered,
       isPressed: _isPressed,
       isFocused: _isFocused,
+    );
+
+    final descriptionColor = OudsTabStyleModifier.getDescriptionColor(
+      context: context,
+      selected: widget.selected,
+      enabled: widget.enabled,
+      isPressed: _isPressed
     );
 
     final underlineColor = OudsTabStyleModifier.getUnderlineColor(
@@ -162,38 +171,47 @@ class _OudsTabState extends State<OudsTab> {
     return Semantics(
       enabled: widget.enabled,
       label: accessibleName,
-      child: ExcludeSemantics(
-        excluding: accessibleName != null,
-        child: Container(
-          constraints: BoxConstraints(
-            minWidth: theme.sizeSemanticTokens.minInteractiveAreaDefault,
-            minHeight: theme.sizeSemanticTokens.minInteractiveAreaDefault,
-          ),
-          decoration: BoxDecoration(
-            color: OudsTabStyleModifier.getBackgroundColor(
-              context,
-              widget.selected,
-              widget.enabled,
-              _isHovered,
-              _isPressed,
-              _isFocused,
-            ),
-            borderRadius: OudsTabStyleModifier.getLineTabBorderRadius(context),
-          ),
-          child: _buildTabSurface(
-            context,
-            lineTabs.sizeHeightCurrentIndicator,
-            _buildLayoutContent(context, layout, contentColor),
-            // le trait de l'onglet sélectionné est dessiné par TabBar
-            widget.selected
-                ? Colors.transparent
-                : OudsTabStyleModifier.getUnderlineColor(
-              context: context,
-              selected: false,
-              enabled: widget.enabled,
-              isHovered: _isHovered,
-              isPressed: _isPressed,
-              isFocused: _isFocused,
+      child: Focus(
+        focusNode: _focusNode,
+        canRequestFocus: widget.enabled,
+        onFocusChange: _handleFocusChange,
+        child: MouseRegion(
+          onEnter: (_) => _handleHoverChange(true),
+          onExit: (_) => _handleHoverChange(false),
+          child: Listener(
+            onPointerDown: (_) => _handlePressChange(true),
+            onPointerUp: (_) => _handlePressChange(false),
+            onPointerCancel: (_) => _handlePressChange(false),
+            child: ExcludeSemantics(
+              excluding: accessibleName != null,
+              child: Container(
+                padding: EdgeInsetsGeometry.only(bottom: lineTabs.sizeHeightCurrentIndicator + lineTabs.spaceRowGapCurrentIndicator),
+                constraints: BoxConstraints(
+                  minWidth: theme.sizeSemanticTokens.minInteractiveAreaDefault,
+                  minHeight: theme.sizeSemanticTokens.minInteractiveAreaDefault,
+                ),
+                decoration: BoxDecoration(
+                  color: OudsTabStyleModifier.getBackgroundColor(
+                    context,
+                    widget.selected,
+                    widget.enabled,
+                    _isHovered,
+                    _isPressed,
+                    _isFocused,
+                  ),
+                 /* border: Border.all(
+                    width: theme.borderTokens.widthDefault,
+                    color: Colors.transparent,
+                  ),
+
+                  */
+                  borderRadius: OudsTabStyleModifier.getLineTabBorderRadius(context),
+                ),
+                child: _buildTabSurface(
+                  context,
+                  _buildLayoutContent(context, layout, contentColor, descriptionColor),
+                ),
+              ),
             ),
           ),
         ),
@@ -203,22 +221,12 @@ class _OudsTabState extends State<OudsTab> {
 
   Widget _buildTabSurface(
       BuildContext context,
-      double indicatorHeight,
       Widget content,
-      Color underlineColor,
       ) {
     return Stack(
       clipBehavior: Clip.none,
       children: [
-        Container(
-          padding: EdgeInsets.only(bottom: indicatorHeight),
-          foregroundDecoration: BoxDecoration(
-            border: Border(
-              bottom: BorderSide(color: underlineColor, width: indicatorHeight),
-            ),
-          ),
-          child: content,
-        ),
+        content,
         if (_isFocused) _buildFocusBorder(context),
         if (_isFocused) _buildFocusInsetBorder(context),
       ],
@@ -235,6 +243,7 @@ class _OudsTabState extends State<OudsTab> {
       right: -width,
       child: IgnorePointer(
         child: DecoratedBox(
+          key: const Key('focusBorder'),
           decoration: BoxDecoration(
             borderRadius: OudsTabStyleModifier.getLineTabBorderRadius(context),
 
@@ -270,6 +279,7 @@ class _OudsTabState extends State<OudsTab> {
     BuildContext context,
     OudsTabLayout layout,
     Color contentColor,
+      Color descriptionColor,
   ) {
     switch (layout) {
       case OudsTabLayout.assetOnly:
@@ -279,7 +289,7 @@ class _OudsTabState extends State<OudsTab> {
         return _buildTopAssetLayout(context);
 
       case OudsTabLayout.textWithLeadingAsset:
-        return _buildLeadingAssetLayout(context, contentColor);
+        return _buildLeadingAssetLayout(context);
 
       case OudsTabLayout.textOnly:
         return _buildTextOnlyLayout(context);
@@ -292,9 +302,11 @@ class _OudsTabState extends State<OudsTab> {
         .lineTabs;
 
     return Padding(
-      padding: EdgeInsetsGeometry.symmetric(
-        horizontal: lineTabsTokens.spacePaddingBlockTab,
-        vertical: lineTabsTokens.spacePaddingInlineTabVerticalMobile,
+      padding: EdgeInsetsGeometry.only(
+        top: lineTabsTokens.spacePaddingBlockTab,
+        bottom: lineTabsTokens.spacePaddingBlockTab,
+        right: lineTabsTokens.spacePaddingInlineTabVerticalMobile,
+        left: lineTabsTokens.spacePaddingInlineTabVerticalMobile,
       ),
       child: Center(child: _buildIcon(context)),
     );
@@ -306,9 +318,11 @@ class _OudsTabState extends State<OudsTab> {
         .componentsTokens(context)
         .lineTabs;
     return Container(
-      padding: EdgeInsetsGeometry.symmetric(
-        horizontal: lineTabsTokens.spacePaddingBlockTab,
-        vertical: lineTabsTokens.spacePaddingInlineTabVerticalMobile,
+      padding: EdgeInsetsGeometry.only(
+        top: lineTabsTokens.spacePaddingBlockTab,
+        bottom: lineTabsTokens.spacePaddingBlockTab,
+        //left: lineTabsTokens.spacePaddingInlineTabVerticalMobile, // todo tablet
+        //right: lineTabsTokens.spacePaddingInlineTabVerticalMobile,// todo tablet
       ),
       child: Column(
         mainAxisSize: MainAxisSize.min,
@@ -327,29 +341,29 @@ class _OudsTabState extends State<OudsTab> {
     );
   }
 
-  Widget _buildLeadingAssetLayout(BuildContext context, Color contentColor) {
+  Widget _buildLeadingAssetLayout(BuildContext context) {
     final tabsTokens = OudsTheme.of(context).componentsTokens(context).tabs;
+    final lineTabsTokens = OudsTheme.of(context).componentsTokens(context).lineTabs;
     final iconWidget = _buildIcon(context);
-
-    return Center(
-      child: LayoutBuilder(
-        builder: (context, constraints) {
-          final label = _buildLabelAndDescription(
-            context,
-            textAlign: TextAlign.start,
-          );
-          return Row(
+    final label = _buildLabelAndDescription(
+      context,
+      textAlign: TextAlign.start,
+      padding: false
+    );
+    return Container(
+      padding: EdgeInsetsGeometry.only(
+        top: lineTabsTokens.spacePaddingBlockTab,
+        bottom: lineTabsTokens.spacePaddingBlockTab,
+        left: lineTabsTokens.spacePaddingInlineTabHorizontalIconStartMobile,// todo tablet
+        right: lineTabsTokens.spacePaddingInlineTabHorizontalMobile// todo tablet
+      ),
+      child: Row(
             mainAxisSize: MainAxisSize.min,
             spacing: tabsTokens.spaceColumnGapIcon,
             children: [
               if (widget.icon != null) iconWidget,
-              if (constraints.maxWidth.isFinite)
                 Flexible(child: label)
-              else
-                label,
             ],
-          );
-        },
       ),
     );
   }
@@ -490,6 +504,13 @@ class _OudsTabState extends State<OudsTab> {
       isPressed: _isPressed,
       isFocused: _isFocused,
     );
+
+    final descriptionColor = OudsTabStyleModifier.getDescriptionColor(
+      context: context,
+      selected: widget.selected,
+      enabled: widget.enabled,
+      isPressed: _isPressed,
+    );
     final weight = widget.labelStrong
         ? OudsTextWeight.strong
         : OudsTextWeight.defaultWeight;
@@ -512,31 +533,22 @@ class _OudsTabState extends State<OudsTab> {
       //no need to padding when top assets is provided
       return padding
           ? Padding(
-              padding: EdgeInsetsGeometry.only(
-                top: lineTabsTokens.spacePaddingBlockTab,
-                bottom: lineTabsTokens.spacePaddingBlockTab,
+              padding: EdgeInsetsGeometry.symmetric(
+                vertical: lineTabsTokens.spacePaddingBlockTab,
+                horizontal: lineTabsTokens.spacePaddingInlineTabHorizontalMobile,
               ),
               child: labelWidget,
             )
           : labelWidget;
     }
 
-    final descColor = OudsTabStyleModifier.getContentColor(
-      context: context,
-      selected: widget.selected,
-      enabled: widget.enabled,
-      isHovered: _isHovered,
-      isPressed: _isPressed,
-      isFocused: _isFocused,
-    );
-
     //no need to padding when top assets is provided
     return Padding(
       padding: padding
-          ? EdgeInsetsGeometry.only(
-              top: lineTabsTokens.spacePaddingBlockTab,
-              bottom: lineTabsTokens.spacePaddingBlockTab,
-            )
+          ? EdgeInsetsGeometry.symmetric(
+        vertical: lineTabsTokens.spacePaddingBlockTab,
+        //horizontal: lineTabsTokens.spacePaddingInlineTabHorizontalMobile,
+      )
           : EdgeInsetsGeometry.all(0.0),
       child: Column(
         mainAxisSize: MainAxisSize.min,
@@ -544,6 +556,7 @@ class _OudsTabState extends State<OudsTab> {
         crossAxisAlignment: textAlign == TextAlign.start
             ? CrossAxisAlignment.start
             : CrossAxisAlignment.center,
+        spacing: OudsTheme.of(context).componentsTokens(context).tabs.spaceRowGapLabelDescription,
         children: [
           labelWidget,
           OudsBodyText(
@@ -551,7 +564,7 @@ class _OudsTabState extends State<OudsTab> {
             size: OudsBodyTextSize.medium,
             weight: OudsTextWeight.defaultWeight,
             textAlign: textAlign,
-            colorBuilder: (_) => descColor,
+            colorBuilder: (_) => descriptionColor,
           ),
         ],
       ),

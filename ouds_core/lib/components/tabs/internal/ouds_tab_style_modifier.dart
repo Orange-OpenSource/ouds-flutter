@@ -105,6 +105,31 @@ class OudsTabStyleModifier {
     return Colors.transparent;
   }
 
+  static Color getDescriptionColor({
+    required BuildContext context,
+    required bool selected,
+    required bool enabled,
+    required bool isPressed,
+  }) {
+    final theme = OudsTheme.of(context);
+    final lineTabsTokens = theme.componentsTokens(context).lineTabs;
+    final colors = theme.colorScheme(context);
+
+    if(isPressed){
+      return lineTabsTokens.colorContentSelectedPressed;
+    }
+    if(!enabled){
+      return colors.actionDisabled;
+    }
+
+    if(!selected) {
+      return lineTabsTokens.colorContentUnselectedEnabledDescription;
+    }
+
+    return lineTabsTokens.colorContentSelectedEnabledDescription;
+
+  }
+
   /// Computes the content (texts & icon) color for a tabs state.
   static Color getContentColor({
     required BuildContext context,
@@ -304,7 +329,7 @@ class OudsTabStyleModifier {
     );
   }
 
-  static BorderRadiusGeometry getBorderRadius(BuildContext context) {
+  static BorderRadiusGeometry getLineTabIndicatorBorderRadius(BuildContext context) {
     final lineTabs = OudsTheme.of(context).componentsTokens(context).lineTabs;
     return BorderRadius.only(
       topLeft: Radius.circular(lineTabs.borderRadiusTopCurrentIndicator),

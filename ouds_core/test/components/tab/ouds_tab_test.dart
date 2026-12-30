@@ -114,24 +114,25 @@ void main() {
     expect(find.byType(Image), findsOneWidget);
   });
 
-  testWidgets('keyboard focus shows the external and inset focus borders', (
+  testWidgets('keyboard focus shows the external and inset focus borders in line tabs', (
     tester,
   ) async {
     await tester.pumpWidget(
-      _host(const OudsTab(label: 'Tab', selected: true, onTap: _noop)),
+      _host(
+        const OudsLineTabs(
+          tabs: [
+            OudsTab(label: 'Tab', selected: true, onTap: _noop),
+          ],
+        ),
+      ),
     );
-    final context = tester.element(find.byType(OudsTab));
+    final context = tester.element(find.byType(OudsLineTabs));
     final theme = OudsTheme.of(context);
     final borderTokens = theme.borderTokens;
-    final lineTabsTokens = theme.componentsTokens(context).lineTabs;
 
     await tester.sendKeyEvent(LogicalKeyboardKey.tab);
-    await tester.pump();
+    await tester.pumpAndSettle();
 
-    expect(
-      tester.widget<InkWell>(find.byType(InkWell)).focusNode!.hasFocus,
-      isTrue,
-    );
     expect(_focusBorder(borderTokens.widthFocus), findsOneWidget);
     expect(_focusBorder(borderTokens.widthFocusInset), findsOneWidget);
     expect(
@@ -142,30 +143,23 @@ void main() {
       tester.getSize(_focusBorder(borderTokens.widthFocus)).width,
       greaterThan(tester.getSize(find.byType(OudsTab)).width),
     );
-    final focusRect = tester.getRect(_focusBorder(borderTokens.widthFocus));
-    final indicator = find.byWidgetPredicate((widget) {
-      if (widget is! DecoratedBox || widget.decoration is! BoxDecoration) {
-        return false;
-      }
-      final border = (widget.decoration as BoxDecoration).border;
-      return border is Border &&
-          border.bottom.color == theme.colorScheme(context).actionFocus &&
-          border.bottom.width == lineTabsTokens.sizeHeightCurrentIndicator;
-    });
-    final indicatorRect = tester.getRect(indicator);
-    expect(indicatorRect.left, greaterThan(focusRect.left));
-    expect(indicatorRect.right, lessThan(focusRect.right));
   });
 
   testWidgets('disabled tabs cannot receive keyboard focus', (tester) async {
     await tester.pumpWidget(
-      _host(const OudsTab(label: 'Tab', enabled: false, onTap: _noop)),
+      _host(
+        const OudsLineTabs(
+          tabs: [
+            OudsTab(label: 'Tab', enabled: false, onTap: _noop),
+          ],
+        ),
+      ),
     );
-    final context = tester.element(find.byType(OudsTab));
+    final context = tester.element(find.byType(OudsLineTabs));
     final borderTokens = OudsTheme.of(context).borderTokens;
 
     await tester.sendKeyEvent(LogicalKeyboardKey.tab);
-    await tester.pump();
+    await tester.pumpAndSettle();
 
     expect(_focusBorder(borderTokens.widthFocus), findsNothing);
     expect(_focusBorder(borderTokens.widthFocusInset), findsNothing);

@@ -17,6 +17,7 @@ library;
 import 'package:material_ui/material_ui.dart';
 import 'package:ouds_core/components/divider/ouds_divider.dart';
 import 'package:ouds_core/components/skeleton/internal/ouds_skeleton_layout.dart';
+import 'package:ouds_core/components/tabs/internal/ouds_tab_scope.dart';
 import 'package:ouds_core/components/tabs/internal/ouds_tab_style_modifier.dart';
 import 'package:ouds_core/components/tabs/ouds_tab.dart';
 import 'package:ouds_core/components/tabs/ouds_tab_enum.dart';
@@ -206,7 +207,7 @@ class _OudsLineTabsState extends State<OudsLineTabs>
       controller: _controller,
       isScrollable: !canJustify,
       tabAlignment: canJustify ? TabAlignment.fill : TabAlignment.start,
-      padding: EdgeInsets.only(right: side,left: side),
+      padding: EdgeInsets.only(right: side,left: side,),
       labelPadding: EdgeInsets.zero,
       indicatorPadding: EdgeInsets.zero,
       indicatorSize: TabBarIndicatorSize.tab,
@@ -223,7 +224,7 @@ class _OudsLineTabsState extends State<OudsLineTabs>
             isFocused: _focused == selected,
           ),
         ),
-        borderRadius: OudsTabStyleModifier.getBorderRadius(context)
+        borderRadius: OudsTabStyleModifier.getLineTabIndicatorBorderRadius(context)
             .resolve(Directionality.of(context)),
       ),
       dividerColor: Colors.transparent,
@@ -254,11 +255,17 @@ class _OudsLineTabsState extends State<OudsLineTabs>
       selected: index == _controller.index,
     );
 
+    final scopedTab = OudsTabScope(
+      focusedIndex: _focused,
+      tabIndex: index,
+      child: tab,
+    );
+
     return Listener(
       onPointerDown: (_) => setState(() => _pressed = index),
       onPointerUp: (_) => setState(() => _pressed = null),
       onPointerCancel: (_) => setState(() => _pressed = null),
-      child: canJustify ? SizedBox(width: double.infinity, child: tab) : tab,
+      child: canJustify ? SizedBox(width: double.infinity, child: scopedTab) : scopedTab,
     );
   }
   double _requiredJustifiedWidth(BuildContext context, double gap) {

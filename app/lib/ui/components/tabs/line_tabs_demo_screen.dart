@@ -114,16 +114,13 @@ class _TabsDemoState extends State<_TabsDemo> {
     final customizationState = TabsCustomization.of(context)!;
     final layout = customizationState.selectedLayout;
     final tabCount = customizationState.tabCount;
-    final labelText = customizationState.labelText.isNotEmpty
-        ? customizationState.labelText
-        : 'Tab';
     final descriptionText = customizationState.descriptionText;
     final enabled = customizationState.hasEnabled;
 
     final generatedTabs = List.generate(tabCount, (index) {
       final tabNumber = index + 1;
       return OudsTab(
-        label: layout == OudsTabLayout.assetOnly ? null : labelText,
+        label: layout == OudsTabLayout.assetOnly ? null : customizationState.labelText,
         labelStrong: customizationState.labelStrong,
         description: descriptionText.isNotEmpty ? descriptionText : null,
         layout: layout,
@@ -135,7 +132,7 @@ class _TabsDemoState extends State<_TabsDemo> {
           "semanticsLabel",
         ),
         semanticsLabel: layout == OudsTabLayout.assetOnly
-            ? '$labelText $tabNumber'
+            ? '${customizationState.labelText} $tabNumber'
             : null,
       );
     });
