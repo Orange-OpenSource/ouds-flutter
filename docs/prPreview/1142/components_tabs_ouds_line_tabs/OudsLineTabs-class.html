@@ -54,14 +54,17 @@
 
     
 <section class="desc markdown">
-  <p>OUDS Line Tabs component following OUDS design specifications (v0.1 - Justified).</p>
-<p>Features equal width distribution (<code>justified</code>) across all visible tabs,
-support for page grid margins, a configurable bottom divider, and a
-skeleton state for loading content.</p>
+  <p><a href="https://r.orange.fr/r/S-ouds-doc-line-tabs">OUDS Line Tabs Design Guidelines</a></p>
+<p><strong>Reference design version : 0.1.0</strong></p>
+<p>Line tabs is a UI element with an underline style that lets users switch
+between related views or sections within a page, product, or app</p>
+<p>When the available width is too small to display every label on a single
+line (long labels, text zoom), the justified distribution automatically
+switches to start aligned with horizontal scrolling.</p>
 <p>Example usage:</p>
 <pre class="language-dart"><code class="language-dart">OudsLineTabs(
   selectedIndex: _currentIndex,
-  onTabSelected: (index) =&gt; setState(() =&gt; _currentIndex = index),
+  onTap: (index) =&gt; setState(() =&gt; _currentIndex = index),
   skeleton: isLoading,
   tabs: const [
     OudsTab(label: 'Tab 1'),
@@ -103,10 +106,10 @@ skeleton state for loading content.</p>
     <h2>Constructors</h2>
     <dl class="constructor-summary-list">
         <dt id="OudsLineTabs.new" class="callable">
-          <span class="name"><a href="../components_tabs_ouds_line_tabs/OudsLineTabs/OudsLineTabs.html">OudsLineTabs</a></span><span class="signature">({<span class="parameter" id="param-key"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/foundation/Key-class.html">Key</a>?</span> <span class="parameter-name">key</span>, </span><span class="parameter" id="param-tabs"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../components_tabs_ouds_tab/OudsTab-class.html">OudsTab</a></span>&gt;</span></span> <span class="parameter-name">tabs</span>, </span><span class="parameter" id="param-selectedIndex"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">selectedIndex</span> = <span class="default-value">0</span>, </span><span class="parameter" id="param-onTabSelected"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/foundation/ValueChanged.html">ValueChanged</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span>&gt;</span>?</span> <span class="parameter-name">onTabSelected</span>, </span><span class="parameter" id="param-gridMargin"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">gridMargin</span> = <span class="default-value">true</span>, </span><span class="parameter" id="param-divider"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">divider</span> = <span class="default-value">true</span>, </span><span class="parameter" id="param-dividerFullWidth"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">dividerFullWidth</span> = <span class="default-value">true</span>, </span><span class="parameter" id="param-skeleton"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">skeleton</span> = <span class="default-value">false</span>, </span><span class="parameter" id="param-semanticsLabel"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">semanticsLabel</span> = <span class="default-value">&quot;&quot;</span></span>})</span>
+          <span class="name"><a href="../components_tabs_ouds_line_tabs/OudsLineTabs/OudsLineTabs.html">OudsLineTabs</a></span><span class="signature">({<span class="parameter" id="param-key"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/foundation/Key-class.html">Key</a>?</span> <span class="parameter-name">key</span>, </span><span class="parameter" id="param-tabs"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../components_tabs_ouds_tab/OudsTab-class.html">OudsTab</a></span>&gt;</span></span> <span class="parameter-name">tabs</span>, </span><span class="parameter" id="param-selectedIndex"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span> <span class="parameter-name">selectedIndex</span> = <span class="default-value">0</span>, </span><span class="parameter" id="param-onTap"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/foundation/ValueChanged.html">ValueChanged</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span>&gt;</span>?</span> <span class="parameter-name">onTap</span>, </span><span class="parameter" id="param-gridMargin"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">gridMargin</span> = <span class="default-value">true</span>, </span><span class="parameter" id="param-divider"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">divider</span> = <span class="default-value">true</span>, </span><span class="parameter" id="param-dividerFullWidth"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">dividerFullWidth</span> = <span class="default-value">true</span>, </span><span class="parameter" id="param-skeleton"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">skeleton</span> = <span class="default-value">false</span>, </span><span class="parameter" id="param-distribution"><span class="type-annotation"><a href="../components_tabs_ouds_tab_enum/Distribution.html">Distribution</a></span> <span class="parameter-name">distribution</span> = <span class="default-value">Distribution.justified</span>, </span><span class="parameter" id="param-semanticsLabel"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">semanticsLabel</span> = <span class="default-value">&quot;&quot;</span></span>})</span>
         </dt>
         <dd>
-          Creates an OUDS Line Tabs component (v0.1 Justified).
+          Creates an OUDS Line Tabs component (v0.1).
             <div class="constructor-modifier features">const</div>
         </dd>
     </dl>
@@ -117,6 +120,19 @@ skeleton state for loading content.</p>
       id="instance-properties">
     <h2>Properties</h2>
     <dl class="properties">
+        <dt id="distribution" class="property">
+  <span class="name"><a href="../components_tabs_ouds_line_tabs/OudsLineTabs/distribution.html">distribution</a></span>
+  <span class="signature">&#8594; <a href="../components_tabs_ouds_tab_enum/Distribution.html">Distribution</a></span>
+  
+
+</dt>
+<dd>
+  Distribution of the tabs (<a href="../components_tabs_ouds_tab_enum/Distribution.html">Distribution.justified</a> or <a href="../components_tabs_ouds_tab_enum/Distribution.html">Distribution.startAligned</a>).
+Defaults to <a href="../components_tabs_ouds_tab_enum/Distribution.html">Distribution.justified</a>.
+  <div class="features"><span class="feature">final</span></div>
+
+</dd>
+
         <dt id="divider" class="property">
   <span class="name"><a href="../components_tabs_ouds_line_tabs/OudsLineTabs/divider.html">divider</a></span>
   <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span>
@@ -177,8 +193,8 @@ skeleton state for loading content.</p>
 
 </dd>
 
-        <dt id="onTabSelected" class="property">
-  <span class="name"><a href="../components_tabs_ouds_line_tabs/OudsLineTabs/onTabSelected.html">onTabSelected</a></span>
+        <dt id="onTap" class="property">
+  <span class="name"><a href="../components_tabs_ouds_line_tabs/OudsLineTabs/onTap.html">onTap</a></span>
   <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/foundation/ValueChanged.html">ValueChanged</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span>&gt;</span>?</span>
   
 
