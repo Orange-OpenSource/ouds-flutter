@@ -29,6 +29,7 @@ class OudsComponentVersion {
   static const inlineAlert = '1.0.0';
   static const inputTag = '1.2.0';
   static const linearProgressIndicator = '1.1.0';
+  static const lineTabs = '0.1.0';
   static const link = '2.4.0';
   static const navigationBar = '1.0.0';
   static const navigationButton = '3.4.0';

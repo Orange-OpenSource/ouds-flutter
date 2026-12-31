@@ -24,6 +24,7 @@ import 'package:ouds_theme_contract/theme/tokens/components/ouds_chip_tokens.dar
 import 'package:ouds_theme_contract/theme/tokens/components/ouds_divider_tokens.dart';
 import 'package:ouds_theme_contract/theme/tokens/components/ouds_icon_tokens.dart';
 import 'package:ouds_theme_contract/theme/tokens/components/ouds_inputTag_tokens.dart';
+import 'package:ouds_theme_contract/theme/tokens/components/ouds_lineTabs_tokens.dart';
 import 'package:ouds_theme_contract/theme/tokens/components/ouds_linkMono_tokens.dart';
 import 'package:ouds_theme_contract/theme/tokens/components/ouds_link_tokens.dart';
 import 'package:ouds_theme_contract/theme/tokens/components/ouds_listItem_tokens.dart';
@@ -33,6 +34,7 @@ import 'package:ouds_theme_contract/theme/tokens/components/ouds_progressIndicat
 import 'package:ouds_theme_contract/theme/tokens/components/ouds_radioButton_tokens.dart';
 import 'package:ouds_theme_contract/theme/tokens/components/ouds_skeleton_tokens.dart';
 import 'package:ouds_theme_contract/theme/tokens/components/ouds_switch_tokens.dart';
+import 'package:ouds_theme_contract/theme/tokens/components/ouds_tabs_tokens.dart';
 import 'package:ouds_theme_contract/theme/tokens/components/ouds_tag_tokens.dart';
 import 'package:ouds_theme_contract/theme/tokens/components/ouds_textArea_tokens.dart';
 import 'package:ouds_theme_contract/theme/tokens/components/ouds_textInput_tokens.dart';
@@ -53,6 +55,7 @@ class OudsComponentsTokens {
   final OudsDividerTokens divider;
   final OudsIconTokens icon;
   final OudsInputTagTokens inputTag;
+  final OudsLineTabsTokens lineTabs;
   final OudsLinkTokens link;
   final OudsLinkMonoTokens linkMono;
   final OudsListItemTokens controlListItem;
@@ -62,6 +65,7 @@ class OudsComponentsTokens {
   final OudsRadioButtonTokens radioButton;
   final OudsSkeletonTokens skeleton;
   final OudsSwitchTokens switchButton;
+  final OudsTabsTokens tabs;
   final OudsTagTokens tag;
   final OudsTextAreaTokens textArea;
   final OudsTextInputTokens textInput;
@@ -82,6 +86,7 @@ class OudsComponentsTokens {
     required this.divider,
     required this.icon,
     required this.inputTag,
+    required this.lineTabs,
     required this.link,
     required this.linkMono,
     required this.controlListItem,
@@ -91,6 +96,7 @@ class OudsComponentsTokens {
     required this.radioButton,
     required this.skeleton,
     required this.switchButton,
+    required this.tabs,
     required this.tag,
     required this.textArea,
     required this.textInput,

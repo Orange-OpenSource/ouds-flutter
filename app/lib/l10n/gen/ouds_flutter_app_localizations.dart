@@ -2109,6 +2109,66 @@ abstract class AppLocalizations {
   /// **'Unread notification'**
   String get app_components_navigationBar_badge_dot_a11y;
 
+  /// No description provided for @app_components_tabs_tech.
+  ///
+  /// In en, this message translates to:
+  /// **'Tabs'**
+  String get app_components_tabs_tech;
+
+  /// No description provided for @app_components_tabs_description_text.
+  ///
+  /// In en, this message translates to:
+  /// **'Tabs switch between related sections within a screen. Choose the line or contained variant'**
+  String get app_components_tabs_description_text;
+
+  /// No description provided for @app_components_tabs_lineTabs_tech.
+  ///
+  /// In en, this message translates to:
+  /// **'Line Tabs'**
+  String get app_components_tabs_lineTabs_tech;
+
+  /// No description provided for @app_components_tabs_lineTabs_description_text.
+  ///
+  /// In en, this message translates to:
+  /// **'Line tabs are UI elements with an underline style that let users switch between related views or sections within a page, product, or app.'**
+  String get app_components_tabs_lineTabs_description_text;
+
+  /// No description provided for @app_components_tabs_containedTabs_tech.
+  ///
+  /// In en, this message translates to:
+  /// **'Contained Tabs'**
+  String get app_components_tabs_containedTabs_tech;
+
+  /// No description provided for @app_components_tabs_containedTabs_description_text.
+  ///
+  /// In en, this message translates to:
+  /// **'Contained tabs is UI a element with a contained style that let users switch between related views or sections within a defined container or content area.'**
+  String get app_components_tabs_containedTabs_description_text;
+
+  /// No description provided for @app_components_tabs_gridMargin_label.
+  ///
+  /// In en, this message translates to:
+  /// **'Grid margin'**
+  String get app_components_tabs_gridMargin_label;
+
+  /// No description provided for @app_components_tabs_dividerFullWidth_label.
+  ///
+  /// In en, this message translates to:
+  /// **'Divider full width'**
+  String get app_components_tabs_dividerFullWidth_label;
+
+  /// No description provided for @app_components_tabs_labelStrong_tech.
+  ///
+  /// In en, this message translates to:
+  /// **'Label strong'**
+  String get app_components_tabs_labelStrong_tech;
+
+  /// No description provided for @app_components_tabs_itemCount_tech.
+  ///
+  /// In en, this message translates to:
+  /// **'Item count'**
+  String get app_components_tabs_itemCount_tech;
+
   /// No description provided for @app_components_topAppBar_label.
   ///
   /// In en, this message translates to:

@@ -43,6 +43,7 @@ import 'package:ouds_theme_orange/components/orange_chip_tokens.dart';
 import 'package:ouds_theme_orange/components/orange_divider_tokens.dart';
 import 'package:ouds_theme_orange/components/orange_icon_tokens.dart';
 import 'package:ouds_theme_orange/components/orange_inputTag_tokens.dart';
+import 'package:ouds_theme_orange/components/orange_lineTabs_tokens.dart';
 import 'package:ouds_theme_orange/components/orange_linkMono_tokens.dart';
 import 'package:ouds_theme_orange/components/orange_link_tokens.dart';
 import 'package:ouds_theme_orange/components/orange_listItem_tokens.dart';
@@ -52,6 +53,7 @@ import 'package:ouds_theme_orange/components/orange_progressIndicator_tokens.dar
 import 'package:ouds_theme_orange/components/orange_radioButton_tokens.dart';
 import 'package:ouds_theme_orange/components/orange_skeleton_tokens.dart';
 import 'package:ouds_theme_orange/components/orange_switch_tokens.dart';
+import 'package:ouds_theme_orange/components/orange_tabs_tokens.dart';
 import 'package:ouds_theme_orange/components/orange_tag_tokens.dart';
 import 'package:ouds_theme_orange/components/orange_textArea_tokens.dart';
 import 'package:ouds_theme_orange/components/orange_textInput_tokens.dart';
@@ -404,6 +406,7 @@ class OrangeTheme implements OudsThemeContract {
       divider: OrangeDividerTokens(providersTokens(context)),
       icon: OrangeIconTokens(providersTokens(context)),
       inputTag: OrangeInputTagTokens(providersTokens(context)),
+      lineTabs: OrangeLineTabsTokens(providersTokens(context)),
       link: OrangeLinkTokens(providersTokens(context)),
       linkMono: OrangeLinkMonoTokens(providersTokens(context)),
       controlListItem: OrangeListItemTokens(providersTokens(context)),
@@ -417,6 +420,7 @@ class OrangeTheme implements OudsThemeContract {
       radioButton: OrangeRadioButtonTokens(providersTokens(context)),
       skeleton: OrangeSkeletonTokens(providersTokens(context)),
       switchButton: OrangeSwitchTokens(providersTokens(context)),
+      tabs: OrangeTabsTokens(providersTokens(context)),
       tag: OrangeTagTokens(providersTokens(context)),
       textArea: OrangeTextAreaTokens(providersTokens(context)),
       textInput: OrangeTextInputTokens(providersTokens(context)),

@@ -83,6 +83,10 @@ It is intended to replace internal frameworks and the previous [ODS](https://git
       <td>3.4.0</td>
     </tr>
     <tr>
+      <td style="padding:10px;">Card</td>
+      <td>1.0.0</td>
+    </tr>
+    <tr>
       <td style="padding:10px;">Checkbox</td>
       <td>2.4.0</td>
     </tr>
@@ -105,6 +109,10 @@ It is intended to replace internal frameworks and the previous [ODS](https://git
     <tr>
       <td style="padding:10px;">Input tag</td>
       <td>1.2.0</td>
+    </tr>
+    <tr>
+      <td style="padding:10px;">Line tabs</td>
+      <td>0.1.0</td>
     </tr>
     <tr>
       <td style="padding:10px;">Linear progress indicator</td>

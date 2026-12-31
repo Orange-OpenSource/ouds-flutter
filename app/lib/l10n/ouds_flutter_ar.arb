@@ -189,6 +189,9 @@
   "app_components_typography_headingAndDisplayText_annotatedText_text": "نص مع [اللون:contentBrandPrimary]",
   "app_components_typography_bodyAndLabelText_annotatedText_text": "الحساب [بنجاح:contentStatusPositive] تم الإنشاء ",
 
+  "@_components_tabs": {},
+  "app_components_tabs_labelStrong_tech": "Label strong",
+
   "@_about_screen": {},
   "app_about_name_label": "أداة نظام التصميم",
   "app_about_privacyPolicy_label": "سياسة الخصوصية",

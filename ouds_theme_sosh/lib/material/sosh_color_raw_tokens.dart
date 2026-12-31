@@ -1,14 +1,14 @@
-// 
+//
 // Software Name: OUDS Flutter
 // SPDX-FileCopyrightText: Copyright (c) Orange SA
 // SPDX-License-Identifier: MIT
-// 
+//
 // This software is distributed under the MIT license,
 // the text of which is available at https://opensource.org/license/MIT/
 // or see the "LICENSE" file for more details.
-// 
+//
 // Software description: Flutter library of reusable graphical components
-// 
+//
 
 // OUDS Core tokens version 1.2.0
 //
@@ -140,11 +140,13 @@ class SoshColorRawTokens {
   static const colorMagenta200 = Color(0xfff2a6b9);
   static const colorMagenta300 = Color(0xffeb7a96);
   static const colorMagenta400 = Color(0xffe55277);
-  static const colorMagenta500 = Color(0xffd5204e); /** Test for support Figma */
+  static const colorMagenta500 = Color(0xffd5204e);
+  /** Test for support Figma */
   static const colorMagenta600 = Color(0xffb61b42);
   static const colorMagenta700 = Color(0xff851430);
   static const colorMagenta800 = Color(0xff590d20);
   static const colorMagenta900 = Color(0xff2c0710);
   static const colorMagenta950 = Color(0xff160308);
-  static const colorOpacityMagenta = Color(0x1ad5204e); /** Test for support Figma */
+  static const colorOpacityMagenta = Color(0x1ad5204e);
+  /** Test for support Figma */
 }

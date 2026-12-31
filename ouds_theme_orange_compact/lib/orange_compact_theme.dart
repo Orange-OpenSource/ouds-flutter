@@ -42,6 +42,7 @@ import 'package:ouds_theme_orange_compact/components/orangeCompact_chip_tokens.d
 import 'package:ouds_theme_orange_compact/components/orangeCompact_divider_tokens.dart';
 import 'package:ouds_theme_orange_compact/components/orangeCompact_icon_tokens.dart';
 import 'package:ouds_theme_orange_compact/components/orangeCompact_inputTag_tokens.dart';
+import 'package:ouds_theme_orange_compact/components/orangeCompact_lineTabs_tokens.dart';
 import 'package:ouds_theme_orange_compact/components/orangeCompact_linkMono_tokens.dart';
 import 'package:ouds_theme_orange_compact/components/orangeCompact_link_tokens.dart';
 import 'package:ouds_theme_orange_compact/components/orangeCompact_listItem_tokens.dart';
@@ -51,6 +52,7 @@ import 'package:ouds_theme_orange_compact/components/orangeCompact_progressIndic
 import 'package:ouds_theme_orange_compact/components/orangeCompact_radioButton_tokens.dart';
 import 'package:ouds_theme_orange_compact/components/orangeCompact_skeleton_tokens.dart';
 import 'package:ouds_theme_orange_compact/components/orangeCompact_switch_tokens.dart';
+import 'package:ouds_theme_orange_compact/components/orangeCompact_tabs_tokens.dart';
 import 'package:ouds_theme_orange_compact/components/orangeCompact_tag_tokens.dart';
 import 'package:ouds_theme_orange_compact/components/orangeCompact_textArea_tokens.dart';
 import 'package:ouds_theme_orange_compact/components/orangeCompact_textInput_tokens.dart';
@@ -331,6 +333,7 @@ class OrangeCompactTheme implements OudsThemeContract {
       divider: OrangeCompactDividerTokens(providersTokens(context)),
       icon: OrangeCompactIconTokens(providersTokens(context)),
       inputTag: OrangeCompactInputTagTokens(providersTokens(context)),
+      lineTabs: OrangeCompactLineTabsTokens(providersTokens(context)),
       link: OrangeCompactLinkTokens(providersTokens(context)),
       linkMono: OrangeCompactLinkMonoTokens(providersTokens(context)),
       controlListItem: OrangeCompactListItemTokens(providersTokens(context)),
@@ -344,6 +347,7 @@ class OrangeCompactTheme implements OudsThemeContract {
       radioButton: OrangeCompactRadioButtonTokens(providersTokens(context)),
       skeleton: OrangeCompactSkeletonTokens(providersTokens(context)),
       switchButton: OrangeCompactSwitchTokens(providersTokens(context)),
+      tabs: OrangeCompactTabsTokens(providersTokens(context)),
       tag: OrangeCompactTagTokens(providersTokens(context)),
       textArea: OrangeCompactTextAreaTokens(providersTokens(context)),
       textInput: OrangeCompactTextInputTokens(providersTokens(context)),

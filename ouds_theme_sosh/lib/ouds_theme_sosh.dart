@@ -42,6 +42,7 @@ import 'package:ouds_theme_sosh/components/sosh_chip_tokens.dart';
 import 'package:ouds_theme_sosh/components/sosh_divider_tokens.dart';
 import 'package:ouds_theme_sosh/components/sosh_icon_tokens.dart';
 import 'package:ouds_theme_sosh/components/sosh_inputTag_tokens.dart';
+import 'package:ouds_theme_sosh/components/sosh_lineTabs_tokens.dart';
 import 'package:ouds_theme_sosh/components/sosh_linkMono_tokens.dart';
 import 'package:ouds_theme_sosh/components/sosh_link_tokens.dart';
 import 'package:ouds_theme_sosh/components/sosh_listItem_tokens.dart';
@@ -51,6 +52,7 @@ import 'package:ouds_theme_sosh/components/sosh_progressIndicator_tokens.dart';
 import 'package:ouds_theme_sosh/components/sosh_radioButton_tokens.dart';
 import 'package:ouds_theme_sosh/components/sosh_skeleton_tokens.dart';
 import 'package:ouds_theme_sosh/components/sosh_switch_tokens.dart';
+import 'package:ouds_theme_sosh/components/sosh_tabs_tokens.dart';
 import 'package:ouds_theme_sosh/components/sosh_tag_tokens.dart';
 import 'package:ouds_theme_sosh/components/sosh_textArea_tokens.dart';
 import 'package:ouds_theme_sosh/components/sosh_textInput_tokens.dart';
@@ -246,6 +248,7 @@ class SoshTheme implements OudsThemeContract {
       divider: SoshDividerTokens(providersTokens(context)),
       icon: SoshIconTokens(providersTokens(context)),
       inputTag: SoshInputTagTokens(providersTokens(context)),
+      lineTabs: SoshLineTabsTokens(providersTokens(context)),
       link: SoshLinkTokens(providersTokens(context)),
       linkMono: SoshLinkMonoTokens(providersTokens(context)),
       controlListItem: SoshListItemTokens(providersTokens(context)),
@@ -257,6 +260,7 @@ class SoshTheme implements OudsThemeContract {
       radioButton: SoshRadioButtonTokens(providersTokens(context)),
       skeleton: SoshSkeletonTokens(providersTokens(context)),
       switchButton: SoshSwitchTokens(providersTokens(context)),
+      tabs: SoshTabsTokens(providersTokens(context)),
       tag: SoshTagTokens(providersTokens(context)),
       textArea: SoshTextAreaTokens(providersTokens(context)),
       textInput: SoshTextInputTokens(providersTokens(context)),

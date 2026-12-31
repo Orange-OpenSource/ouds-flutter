@@ -10,15 +10,10 @@
  * // Software description: Flutter library of reusable graphical components
  * //
  */
-enum OudsTextInputConfigBorder {
-  radiusDefault,
-  radiusRounded;
-}
+enum OudsTextInputConfigBorder { radiusDefault, radiusRounded }
 
 class OudsTextInputConfig {
   final bool? rounded;
 
-  const OudsTextInputConfig({
-    this.rounded = true,
-  });
+  const OudsTextInputConfig({this.rounded = true});
 }

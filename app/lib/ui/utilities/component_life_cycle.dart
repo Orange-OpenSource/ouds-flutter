@@ -66,6 +66,9 @@ enum ComponentType {
   /// Switch button component.
   switchButton,
 
+  /// Tabs component.
+  tabs,
+
   /// Tag and input tag components.
   tag,
 
@@ -168,6 +171,7 @@ class ComponentLifeCycle {
       ComponentType.radioButton => [OudsComponentVersion.radioButton],
       ComponentType.skeleton => [OudsComponentVersion.skeleton],
       ComponentType.switchButton => [OudsComponentVersion.switchButton],
+      ComponentType.tabs => [OudsComponentVersion.lineTabs],
       ComponentType.tag => [
         OudsComponentVersion.tag,
         OudsComponentVersion.inputTag,
