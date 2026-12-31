@@ -28,3 +28,15 @@ enum OudsTabLayout {
   /// Displays an asset only without a text label.
   assetOnly,
 }
+
+/// Distribution options for [OudsLineTabs].
+enum Distribution {
+  /// Tabs are justified (equal width, non-scrollable).
+  justified,
+
+  /// Tabs are start aligned (natural width, scrollable).
+  startAligned,
+}
+
+/// Type alias for [Distribution].
+typedef OudsLineTabsDistribution = Distribution;

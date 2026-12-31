@@ -31,38 +31,35 @@ class OudsGridScheme {
     required OudsGridSemanticTokens gridTokens,
   }) {
     final sizeClass = OudsWindowSizeClassUtil.of(context);
-    return OudsGridScheme._(
-      gridTokens: gridTokens,
-      sizeClass: sizeClass,
-    );
+    return OudsGridScheme._(gridTokens: gridTokens, sizeClass: sizeClass);
   }
 
   /// Returns the gap depending on the window size class.
   int get minWidth => OudsWindowSizeClassUtil.select(
-        sizeClass: sizeClass,
-        extraCompact: gridTokens.extraCompactMinWidth,
-        compact: gridTokens.compactMinWidth,
-        medium: gridTokens.mediumMinWidth,
-      );
+    sizeClass: sizeClass,
+    extraCompact: gridTokens.extraCompactMinWidth,
+    compact: gridTokens.compactMinWidth,
+    medium: gridTokens.mediumMinWidth,
+  );
 
   int get maxWidth => OudsWindowSizeClassUtil.select(
-        sizeClass: sizeClass,
-        extraCompact: gridTokens.extraCompactMaxWidth,
-        compact: gridTokens.compactMaxWidth,
-        medium: gridTokens.mediumMaxWidth,
-      );
+    sizeClass: sizeClass,
+    extraCompact: gridTokens.extraCompactMaxWidth,
+    compact: gridTokens.compactMaxWidth,
+    medium: gridTokens.mediumMaxWidth,
+  );
 
   double get margin => OudsWindowSizeClassUtil.select(
-        sizeClass: sizeClass,
-        extraCompact: gridTokens.extraCompactMargin,
-        compact: gridTokens.extraCompactMargin,
-        medium: gridTokens.mediumMargin,
-      );
+    sizeClass: sizeClass,
+    extraCompact: gridTokens.extraCompactMargin,
+    compact: gridTokens.compactMargin,
+    medium: gridTokens.mediumMargin,
+  );
 
   double get columnGap => OudsWindowSizeClassUtil.select(
-        sizeClass: sizeClass,
-        extraCompact: gridTokens.extraCompactColumnGap,
-        compact: gridTokens.compactColumnGap,
-        medium: gridTokens.mediumColumnGap,
-      );
+    sizeClass: sizeClass,
+    extraCompact: gridTokens.extraCompactColumnGap,
+    compact: gridTokens.compactColumnGap,
+    medium: gridTokens.mediumColumnGap,
+  );
 }

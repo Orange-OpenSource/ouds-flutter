@@ -23,6 +23,7 @@ import 'package:ouds_theme_contract/ouds_theme.dart';
 class OudsTabStyleModifier {
   const OudsTabStyleModifier._();
 
+  /// Computes the background color for a line tab based on its state.
   static Color getBackgroundColor(
     BuildContext context,
     bool selected,
@@ -64,14 +65,15 @@ class OudsTabStyleModifier {
     return Colors.transparent;
   }
 
+  /// Computes the background color for a contained tab based on its state.
   static Color getContainedBackgroundColor(
-      BuildContext context,
-      bool selected,
-      bool enabled,
-      bool isHovered,
-      bool isPressed,
-      bool isFocused,
-      ) {
+    BuildContext context,
+    bool selected,
+    bool enabled,
+    bool isHovered,
+    bool isPressed,
+    bool isFocused,
+  ) {
     final lineTabsTokens = OudsTheme.of(context)
         .componentsTokens(context)
         .lineTabs; // TODO when containedTabs tokens will be available
@@ -105,6 +107,7 @@ class OudsTabStyleModifier {
     return Colors.transparent;
   }
 
+  /// Computes the description text color for a tab state.
   static Color getDescriptionColor({
     required BuildContext context,
     required bool selected,
@@ -115,19 +118,18 @@ class OudsTabStyleModifier {
     final lineTabsTokens = theme.componentsTokens(context).lineTabs;
     final colors = theme.colorScheme(context);
 
-    if(isPressed){
+    if (isPressed) {
       return lineTabsTokens.colorContentSelectedPressed;
     }
-    if(!enabled){
+    if (!enabled) {
       return colors.actionDisabled;
     }
 
-    if(!selected) {
+    if (!selected) {
       return lineTabsTokens.colorContentUnselectedEnabledDescription;
     }
 
     return lineTabsTokens.colorContentSelectedEnabledDescription;
-
   }
 
   /// Computes the content (texts & icon) color for a tabs state.
@@ -183,7 +185,9 @@ class OudsTabStyleModifier {
     required bool isFocused,
   }) {
     final theme = OudsTheme.of(context);
-    final lineTabsTokens = theme.componentsTokens(context).lineTabs; // TODO need contained tabs tokens
+    final lineTabsTokens = theme
+        .componentsTokens(context)
+        .lineTabs; // TODO need contained tabs tokens
     final colors = theme.colorScheme(context);
 
     if (!enabled) {
@@ -302,6 +306,7 @@ class OudsTabStyleModifier {
     );
   }
 
+  /// Builds and returns the icon widget with proper tinting and dimensions.
   static Widget getIcon(
     BuildContext context,
     OudsIcon icon, {
@@ -329,7 +334,10 @@ class OudsTabStyleModifier {
     );
   }
 
-  static BorderRadiusGeometry getLineTabIndicatorBorderRadius(BuildContext context) {
+  /// Computes the border radius geometry for the line tab indicator.
+  static BorderRadiusGeometry getLineTabIndicatorBorderRadius(
+    BuildContext context,
+  ) {
     final lineTabs = OudsTheme.of(context).componentsTokens(context).lineTabs;
     return BorderRadius.only(
       topLeft: Radius.circular(lineTabs.borderRadiusTopCurrentIndicator),
@@ -339,6 +347,7 @@ class OudsTabStyleModifier {
     );
   }
 
+  /// Computes the border radius geometry for a line tab.
   static BorderRadiusGeometry getLineTabBorderRadius(BuildContext context) {
     final lineTabs = OudsTheme.of(context).componentsTokens(context).lineTabs;
     return BorderRadius.only(
@@ -349,7 +358,10 @@ class OudsTabStyleModifier {
     );
   }
 
-  static BorderRadiusGeometry getContainedTabBorderRadius(BuildContext context) {
+  /// Computes the border radius geometry for a contained tab.
+  static BorderRadiusGeometry getContainedTabBorderRadius(
+    BuildContext context,
+  ) {
     //TODO contained tabs
     final lineTabs = OudsTheme.of(context).componentsTokens(context).lineTabs;
     return BorderRadius.only(

@@ -120,7 +120,9 @@ class _TabsDemoState extends State<_TabsDemo> {
     final generatedTabs = List.generate(tabCount, (index) {
       final tabNumber = index + 1;
       return OudsTab(
-        label: layout == OudsTabLayout.assetOnly ? null : customizationState.labelText,
+        label: layout == OudsTabLayout.assetOnly
+            ? null
+            : customizationState.labelText,
         labelStrong: customizationState.labelStrong,
         description: descriptionText.isNotEmpty ? descriptionText : null,
         layout: layout,
@@ -140,13 +142,14 @@ class _TabsDemoState extends State<_TabsDemo> {
     return LightDarkBox(
       child: OudsLineTabs(
         selectedIndex: _selectedIndex,
-        onTabSelected: (index) {
+        onTap: (index) {
           setState(() => _selectedIndex = index);
         },
         gridMargin: customizationState.hasGridMargin,
         divider: customizationState.hasDivider,
         dividerFullWidth: customizationState.hasDividerFullWidth,
         skeleton: customizationState.skeletonEnabled,
+        distribution: customizationState.distribution,
         tabs: generatedTabs,
       ),
     );
@@ -229,11 +232,27 @@ class _CustomizationContent extends StatelessWidget {
         ],
         CustomizableChips<int>(
           title: context.l10n.app_components_tabs_itemCount_tech,
-          options: const [2, 3, 4, 5],
+          options:
+              customizationState.distribution ==
+                  OudsLineTabsDistribution.justified
+              ? const [2, 3]
+              : const [2, 3, 4, 5],
           selectedOption: customizationState.tabCount,
           getText: (val) => val.toString(),
           onSelected: (val) {
             customizationState.tabCount = val;
+          },
+        ),
+        CustomizableChips<Distribution>(
+          title: 'Distribution',
+          options: Distribution.values,
+          selectedOption: customizationState.distribution,
+          getText: (dist) => switch (dist) {
+            Distribution.justified => 'Justified',
+            Distribution.startAligned => 'Start aligned',
+          },
+          onSelected: (val) {
+            customizationState.distribution = val;
           },
         ),
         CustomizableSwitch(
@@ -285,31 +304,6 @@ class _CustomizationContent extends StatelessWidget {
           },
         ),
       ],
-    );
-  }
-
-  /// Builds demo content for widget slots.
-  ///
-  /// Displays a colored box with "Content" text, adapting to the control state.
-  static Widget _buildDemoContent(BuildContext context, bool enabled) {
-    final oudsTheme = OudsTheme.of(context);
-    final theme = oudsTheme.colorScheme(context);
-    final space = oudsTheme.spaceScheme(context);
-    final color = enabled ? theme.surfaceStatusInfoMuted : theme.actionDisabled;
-    final textColor = enabled
-        ? theme.contentOnStatusInfoMuted
-        : theme.contentOnActionDisabled;
-
-    return Container(
-      padding: EdgeInsets.all(space.fixedExtraSmall),
-      decoration: BoxDecoration(color: color),
-      alignment: Alignment.center,
-      child: Text(
-        context.l10n.app_components_common_content_tech,
-        style: oudsTheme.typographyTokens
-            .typeLabelDefaultSmall(context)
-            .copyWith(color: textColor, fontWeight: FontWeight.bold),
-      ),
     );
   }
 }

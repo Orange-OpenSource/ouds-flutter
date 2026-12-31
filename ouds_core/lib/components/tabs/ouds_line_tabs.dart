@@ -23,17 +23,22 @@ import 'package:ouds_core/components/tabs/ouds_tab.dart';
 import 'package:ouds_core/components/tabs/ouds_tab_enum.dart';
 import 'package:ouds_theme_contract/ouds_theme.dart';
 
-/// OUDS Line Tabs component following OUDS design specifications (v0.1 - Justified).
+/// [OUDS Line Tabs Design Guidelines](https://r.orange.fr/r/S-ouds-doc-line-tabs)
 ///
-/// Features equal width distribution (`justified`) across all visible tabs,
-/// support for page grid margins, a configurable bottom divider, and a
-/// skeleton state for loading content.
+/// **Reference design version : 0.1.0**
+///
+/// Line tabs is a UI element with an underline style that lets users switch
+/// between related views or sections within a page, product, or app
+///
+/// When the available width is too small to display every label on a single
+/// line (long labels, text zoom), the justified distribution automatically
+/// switches to start aligned with horizontal scrolling.
 ///
 /// Example usage:
 /// ```dart
 /// OudsLineTabs(
 ///   selectedIndex: _currentIndex,
-///   onTabSelected: (index) => setState(() => _currentIndex = index),
+///   onTap: (index) => setState(() => _currentIndex = index),
 ///   skeleton: isLoading,
 ///   tabs: const [
 ///     OudsTab(label: 'Tab 1'),
@@ -50,7 +55,7 @@ class OudsLineTabs extends StatefulWidget {
   final int selectedIndex;
 
   /// Callback fired when a tabs is selected.
-  final ValueChanged<int>? onTabSelected;
+  final ValueChanged<int>? onTap;
 
   /// Whether the tabs component spans the page frame and aligns with grid margins.
   final bool gridMargin;
@@ -64,20 +69,26 @@ class OudsLineTabs extends StatefulWidget {
   /// Whether the line tabs display a skeleton while their content is loading.
   final bool skeleton;
 
+  /// Distribution of the tabs ([Distribution.justified] or [Distribution.startAligned]).
+  /// Defaults to [Distribution.justified].
+  final Distribution distribution;
+
   final String? semanticsLabel;
 
-  /// Creates an OUDS Line Tabs component (v0.1 Justified).
+  /// Creates an OUDS Line Tabs component (v0.1).
   const OudsLineTabs({
     super.key,
     required this.tabs,
     this.selectedIndex = 0,
-    this.onTabSelected,
+    this.onTap,
     this.gridMargin = true,
     this.divider = true,
     this.dividerFullWidth = true,
     this.skeleton = false,
+    this.distribution = Distribution.justified,
     this.semanticsLabel = "",
   });
+
   @override
   State<OudsLineTabs> createState() => _OudsLineTabsState();
 }
@@ -95,10 +106,11 @@ class _OudsLineTabsState extends State<OudsLineTabs>
   TabController _createController([int? index]) => TabController(
     length: tabs.length,
     initialIndex: index ?? widget.selectedIndex,
-    animationDuration: _reduceMotion != null && _reduceMotion! ? Duration.zero : kTabScrollDuration,
+    animationDuration: _reduceMotion != null && _reduceMotion!
+        ? Duration.zero
+        : kTabScrollDuration,
     vsync: this,
   );
-
 
   @override
   void initState() {
@@ -109,7 +121,8 @@ class _OudsLineTabsState extends State<OudsLineTabs>
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    final reduceMotion = MediaQuery.disableAnimationsOf(context) ||
+    final reduceMotion =
+        MediaQuery.disableAnimationsOf(context) ||
         View.of(context).platformDispatcher.accessibilityFeatures.reduceMotion;
     if (reduceMotion == _reduceMotion) return;
 
@@ -145,15 +158,16 @@ class _OudsLineTabsState extends State<OudsLineTabs>
       return;
     }
     item.onTap?.call();
-    widget.onTabSelected?.call(index);
+    widget.onTap?.call(index);
   }
 
   @override
   Widget build(BuildContext context) {
     final theme = OudsTheme.of(context);
     final lineTabs = theme.componentsTokens(context).lineTabs;
-    final gridPadding =
-    widget.gridMargin ? theme.gridSemanticTokens.compactMargin : 0.0;
+    final gridPadding = widget.gridMargin
+        ? theme.gridScheme(context).margin
+        : 0.0;
     final dividerInset = widget.dividerFullWidth ? 0.0 : gridPadding;
 
     return OudsSkeletonLayout(
@@ -163,30 +177,36 @@ class _OudsLineTabsState extends State<OudsLineTabs>
         label: "${widget.semanticsLabel}, LineTabs",
         child: LayoutBuilder(
           builder: (context, constraints) {
-            final justifiedGap = lineTabs.spaceColumnGapTabsContainerJustified;
-            final canJustify = constraints.maxWidth.isFinite &&
-                _requiredJustifiedWidth(context, justifiedGap) <=
-                    constraints.maxWidth - 2 * gridPadding;
-            final gap = canJustify
-                ? justifiedGap
-                : lineTabs.spaceColumnGapTabsContainerLeftAlignedMobile;
-            final side = gridPadding > gap / 2 ? gridPadding - gap / 2 : 0.0;
+            final side = widget.gridMargin ? gridPadding : 0.0;
 
-            return Stack(
-              children: [
-                if (widget.divider)
-                  Positioned(
-                    left: dividerInset,
-                    right: dividerInset,
-                    bottom: 0,
-                    child: OudsDivider.horizontal(),
+            // Repli automatique en Start aligned si un libellé ne tient pas.
+            final isJustified =
+                widget.distribution == Distribution.justified &&
+                _requiredJustifiedWidth(
+                      context,
+                      lineTabs.spaceColumnGapTabsContainerJustified,
+                    ) <=
+                    constraints.maxWidth - 2 * side;
+
+            // Toute la largeur, même quand le TabBar défilable est plus étroit.
+            return SizedBox(
+              width: constraints.hasBoundedWidth ? constraints.maxWidth : null,
+              child: Stack(
+                children: [
+                  if (widget.divider)
+                    Positioned(
+                      left: dividerInset,
+                      right: dividerInset,
+                      bottom: 0,
+                      child: OudsDivider.horizontal(),
+                    ),
+                  ListenableBuilder(
+                    listenable: _controller,
+                    builder: (context, _) =>
+                        _buildLineTabsBar(context, isJustified, side),
                   ),
-                ListenableBuilder(
-                  listenable: _controller,
-                  builder: (context, _) =>
-                      _buildLineTabsBar(context, canJustify, gap, side),
-                ),
-              ],
+                ],
+              ),
             );
           },
         ),
@@ -195,21 +215,26 @@ class _OudsLineTabsState extends State<OudsLineTabs>
   }
 
   Widget _buildLineTabsBar(
-      BuildContext context,
-      bool canJustify,
-      double gap,
-      double side,
-      ) {
+    BuildContext context,
+    bool isJustified,
+    double side,
+  ) {
     final lineTabs = OudsTheme.of(context).componentsTokens(context).lineTabs;
     final selected = _controller.index;
+    final gapPadding = EdgeInsetsDirectional.only(
+      end: isJustified
+          ? lineTabs.spaceColumnGapTabsContainerJustified
+          : lineTabs.spaceColumnGapTabsContainerLeftAlignedMobile,
+    );
 
     return TabBar(
+      key: ValueKey(isJustified), // reconstruit la barre au changement de mode
       controller: _controller,
-      isScrollable: !canJustify,
-      tabAlignment: canJustify ? TabAlignment.fill : TabAlignment.start,
-      padding: EdgeInsets.only(right: side,left: side,),
-      labelPadding: EdgeInsets.zero,
-      indicatorPadding: EdgeInsets.zero,
+      isScrollable: !isJustified,
+      tabAlignment: isJustified ? TabAlignment.fill : TabAlignment.start,
+      padding: EdgeInsets.only(right: side, left: side),
+      labelPadding: gapPadding,
+      indicatorPadding: gapPadding,
       indicatorSize: TabBarIndicatorSize.tab,
       indicatorWeight: 0,
       indicator: UnderlineTabIndicator(
@@ -224,8 +249,9 @@ class _OudsLineTabsState extends State<OudsLineTabs>
             isFocused: _focused == selected,
           ),
         ),
-        borderRadius: OudsTabStyleModifier.getLineTabIndicatorBorderRadius(context)
-            .resolve(Directionality.of(context)),
+        borderRadius: OudsTabStyleModifier.getLineTabIndicatorBorderRadius(
+          context,
+        ).resolve(Directionality.of(context)),
       ),
       dividerColor: Colors.transparent,
       overlayColor: const WidgetStatePropertyAll(Colors.transparent),
@@ -235,13 +261,11 @@ class _OudsLineTabsState extends State<OudsLineTabs>
           setState(() => _hovered = value ? index : null),
       onFocusChange: (value, index) =>
           setState(() => _focused = value ? index : null),
-      tabs: [
-        for (var i = 0; i < tabs.length; i++) _buildTab(i, canJustify),
-      ],
+      tabs: [for (var i = 0; i < tabs.length; i++) _buildTab(i, isJustified)],
     );
   }
 
-  Widget _buildTab(int index, bool canJustify) {
+  Widget _buildTab(int index, bool isJustified) {
     final item = tabs[index];
     final tab = OudsTab(
       key: item.key,
@@ -265,78 +289,84 @@ class _OudsLineTabsState extends State<OudsLineTabs>
       onPointerDown: (_) => setState(() => _pressed = index),
       onPointerUp: (_) => setState(() => _pressed = null),
       onPointerCancel: (_) => setState(() => _pressed = null),
-      child: canJustify ? SizedBox(width: double.infinity, child: scopedTab) : scopedTab,
+      child: isJustified
+          ? SizedBox(width: double.infinity, child: scopedTab)
+          : scopedTab,
     );
   }
+
+  /// Width needed to display all justified tabs with single-line texts.
   double _requiredJustifiedWidth(BuildContext context, double gap) {
     if (tabs.isEmpty) return 0;
-    final typography = OudsTheme.of(context).typographyTokens;
+
+    final theme = OudsTheme.of(context);
+    final typography = theme.typographyTokens;
+    final lineTabs = theme.componentsTokens(context).lineTabs;
+    final iconGap = theme.componentsTokens(context).tabs.spaceColumnGapIcon;
+    final iconSize = theme.sizeScheme(context).iconWithBodyMediumSizeLarge;
+    final minWidth = theme.sizeSemanticTokens.minInteractiveAreaDefault;
     final textScaler = MediaQuery.textScalerOf(context);
-    final textDirection = Directionality.of(context);
+    final boldText = MediaQuery.boldTextOf(context);
+    final direction = Directionality.of(context);
     final locale = Localizations.maybeLocaleOf(context);
-    final minTabWidth = OudsTheme.of(context)
-        .sizeSemanticTokens
-        .minInteractiveAreaDefault;
 
-    var widestTab = 0.0;
-    for (final tab in tabs) {
-      final style = tab.labelStrong
-          ? typography.typeBodyStrongLarge(context)
-          : typography.typeBodyDefaultLarge(context);
-      final labelWidth = _measureText(
-        tab.label ?? '',
-        style,
+    double measure(String? text, TextStyle style) {
+      if (text == null || text.isEmpty) return 0;
+      return _measureText(
+        text,
+        boldText ? style.copyWith(fontWeight: FontWeight.bold) : style,
         textScaler,
-        textDirection,
+        direction,
         locale,
       );
-      final descriptionWidth = tab.description == null
-          ? 0.0
-          : _measureText(
-        tab.description!,
-        typography.typeBodyDefaultMedium(context),
-        textScaler,
-        textDirection,
-        locale,
-      );
-
-      var tabWidth = labelWidth > descriptionWidth
-          ? labelWidth
-          : descriptionWidth;
-      if (tabWidth < minTabWidth) tabWidth = minTabWidth;
-      final layout = tab.resolvedLayout;
-      if (layout == OudsTabLayout.textWithLeadingAsset && tab.icon != null) {
-        final iconSize = OudsTheme.of(context)
-            .sizeScheme(context)
-            .iconWithBodyMediumSizeLarge;
-        tabWidth +=
-            iconSize +
-                OudsTheme.of(context)
-                    .componentsTokens(context)
-                    .tabs
-                    .spaceColumnGapIcon;
-      } else if (layout == OudsTabLayout.textWithTopAsset ||
-          layout == OudsTabLayout.assetOnly) {
-        tabWidth +=
-            2 *
-                OudsTheme.of(context)
-                    .componentsTokens(context)
-                    .lineTabs
-                    .spacePaddingBlockTab;
-      }
-      widestTab = tabWidth > widestTab ? tabWidth : widestTab;
     }
 
-    return widestTab * tabs.length + gap * (tabs.length - 1);
+    var widest = 0.0;
+    for (final tab in tabs) {
+      final labelWidth = measure(
+        tab.label,
+        tab.labelStrong
+            ? typography.typeBodyStrongLarge(context)
+            : typography.typeBodyDefaultLarge(context),
+      );
+      final descriptionWidth = measure(
+        tab.description,
+        typography.typeBodyDefaultMedium(context),
+      );
+      final textWidth = labelWidth > descriptionWidth
+          ? labelWidth
+          : descriptionWidth;
+
+      var width = switch (tab.resolvedLayout) {
+        OudsTabLayout.textOnly =>
+          textWidth + 2 * lineTabs.spacePaddingInlineTabHorizontalMobile,
+        OudsTabLayout.textWithLeadingAsset =>
+          textWidth +
+              (tab.icon != null ? iconSize + iconGap : 0) +
+              lineTabs.spacePaddingInlineTabHorizontalIconStartMobile +
+              lineTabs.spacePaddingInlineTabHorizontalMobile,
+        OudsTabLayout.textWithTopAsset =>
+          (textWidth > iconSize ? textWidth : iconSize) +
+              2 * lineTabs.spacePaddingInlineTabVerticalMobile,
+        OudsTabLayout.assetOnly =>
+          textScaler.scale(iconSize) +
+              2 * lineTabs.spacePaddingInlineTabVerticalMobile,
+      };
+      if (width < minWidth) width = minWidth;
+      if (width > widest) widest = width;
+    }
+
+    // En mode fill, chaque onglet (dernier compris) porte un gap en fin.
+    return (widest + gap) * tabs.length;
   }
 
   double _measureText(
-      String text,
-      TextStyle style,
-      TextScaler textScaler,
-      TextDirection textDirection,
-      Locale? locale,
-      ) {
+    String text,
+    TextStyle style,
+    TextScaler textScaler,
+    TextDirection textDirection,
+    Locale? locale,
+  ) {
     final painter = TextPainter(
       text: TextSpan(text: text, style: style),
       maxLines: 1,
@@ -344,6 +374,8 @@ class _OudsLineTabsState extends State<OudsLineTabs>
       textDirection: textDirection,
       locale: locale,
     )..layout();
-    return painter.width;
+    final width = painter.width;
+    painter.dispose();
+    return width;
   }
 }

@@ -55,6 +55,7 @@ class TabsCustomizationState
   bool _skeleton = false;
   bool _roundedImage = false;
   bool _labelStrong = true;
+  Distribution _distribution = Distribution.justified;
   TabsDemoIconType _iconType = TabsDemoIconType.icon;
   int _tabCount = 3;
   String _labelText = 'Label';
@@ -129,6 +130,11 @@ class TabsCustomizationState
   bool get labelStrong => _labelStrong;
   set labelStrong(bool value) {
     setState(() => _labelStrong = value);
+  }
+
+  Distribution get distribution => _distribution;
+  set distribution(Distribution value) {
+    setState(() => _distribution = value);
   }
 
   @override

@@ -25,58 +25,63 @@ class TabsCodeGenerator {
     }
 
     final layout = state.selectedLayout;
-    final tabCount = state.tabCount;
-    final labelText = state.labelText.isNotEmpty ? state.labelText : 'Tab';
-    final descriptionText = state.descriptionText;
-    final enabled = state.hasEnabled;
+    final labelText = _escape(
+      state.labelText.isNotEmpty ? state.labelText : 'Tab',
+    );
+    final descriptionText = _escape(state.descriptionText);
+    final hasText = layout != OudsTabLayout.assetOnly;
 
-    final tabsCode = List.generate(tabCount, (index) {
-      final tabNumber = index + 1;
-      final props = <String>[];
+    final tabsCode = List.generate(state.tabCount, (index) {
+      final props = <String>[
+        if (hasText) "label: '$labelText'",
+        if (hasText && !state.labelStrong) 'labelStrong: false',
+        if (hasText && descriptionText.isNotEmpty)
+          "description: '$descriptionText'",
+        if (layout != OudsTabLayout.textOnly) ...[
+          'icon: ${_iconCode(state.selectedIconType, tinted: state.selectedTintedIcon == TintedEnum.tinted, rounded: state.roundedImage)}',
+          'layout: OudsTabLayout.${layout.name}',
+        ],
+        if (!hasText) "semanticsLabel: '$labelText ${index + 1}'",
+        if (!state.hasEnabled) 'enabled: false',
+      ];
 
-      if (layout != OudsTabLayout.assetOnly) {
-        props.add("label: '$labelText'");
-      }
-      if (!state.labelStrong) {
-        props.add('labelStrong: false');
-      }
-      if (descriptionText.isNotEmpty) {
-        props.add("description: '$descriptionText'");
-      }
-      if (layout != OudsTabLayout.textOnly) {
-        final isTinted = state.selectedTintedIcon == TintedEnum.tinted;
-        final iconCode = switch (state.selectedIconType) {
-          TabsDemoIconType.icon =>
-            "OudsTabIcon(OudsIcon('assets/icon.svg', tinted: $isTinted))",
-          TabsDemoIconType.image =>
-            "OudsTabImage(asset: 'assets/image.png'${state.roundedImage ? ', rounded: true' : ''})",
-          TabsDemoIconType.content => "OudsTabWidget((context) => SizedBox(width: 50, height: 50, child: Image.asset('assets/image.png')))",
-        };
-        props.add('icon: $iconCode');
-        props.add('layout: OudsTabLayout.${layout.name}');
-      }
-      if (layout == OudsTabLayout.assetOnly) {
-        props.add("semanticsLabel: '$labelText $tabNumber'");
-      }
-      if (!enabled) {
-        props.add('enabled: false');
-      }
-
-      return '    OudsTab(${props.join(', ')})';
-    }).join(',\n');
+      return '    OudsTab(${props.join(', ')}),';
+    }).join('\n');
 
     final properties = <String>[
-      'onTabSelected: (index) {',
-      '  // Handle selection',
-      '},',
+      'selectedIndex: _selectedIndex,',
+      'onTap: (index) => setState(() => _selectedIndex = index),',
       if (!state.hasGridMargin) 'gridMargin: false,',
       if (!state.hasDivider) 'divider: false,',
       if (state.hasDivider && state.hasGridMargin && !state.hasDividerFullWidth)
         'dividerFullWidth: false,',
       if (state.skeletonEnabled) 'skeleton: true,',
-      'tabs: [\n$tabsCode,\n  ],',
+      if (state.distribution != Distribution.justified)
+        'distribution: Distribution.${state.distribution.name},',
+      'tabs: [\n$tabsCode\n  ],',
     ];
 
     return 'OudsLineTabs(\n${properties.map((p) => '  $p').join('\n')}\n);';
   }
+
+  static String _iconCode(
+    TabsDemoIconType type, {
+    required bool tinted,
+    required bool rounded,
+  }) {
+    return switch (type) {
+      TabsDemoIconType.icon =>
+        "OudsTabIcon(OudsIcon('assets/icon.svg', tinted: $tinted))",
+      TabsDemoIconType.image =>
+        "OudsTabImage(asset: 'assets/image.png'${rounded ? ', rounded: true' : ''})",
+      TabsDemoIconType.content => "OudsTabWidget((context) => Image.asset('assets/image.png', width: 50, height: 50))",
+    };
+  }
+
+  /// Keeps the generated string literals valid.
+  static String _escape(String value) => value
+      .replaceAll(r'\', r'\\')
+      .replaceAll("'", r"\'")
+      .replaceAll(r'$', r'\$')
+      .replaceAll('\n', r'\n');
 }

@@ -13,6 +13,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:ouds_core/components/common/ouds_icon.dart';
 import 'package:ouds_core/components/tabs/ouds_line_tabs.dart';
 import 'package:ouds_core/components/tabs/ouds_tab.dart';
+import 'package:ouds_core/components/tabs/ouds_tab_enum.dart';
 import 'package:ouds_core/components/skeleton/ouds_skeleton.dart';
 import 'package:ouds_core/components/tabs/ouds_tab_asset.dart';
 import 'package:ouds_theme_contract/ouds_theme.dart';
@@ -114,44 +115,41 @@ void main() {
     expect(find.byType(Image), findsOneWidget);
   });
 
-  testWidgets('keyboard focus shows the external and inset focus borders in line tabs', (
-    tester,
-  ) async {
-    await tester.pumpWidget(
-      _host(
-        const OudsLineTabs(
-          tabs: [
-            OudsTab(label: 'Tab', selected: true, onTap: _noop),
-          ],
+  testWidgets(
+    'keyboard focus shows the external and inset focus borders in line tabs',
+    (tester) async {
+      await tester.pumpWidget(
+        _host(
+          const OudsLineTabs(
+            tabs: [OudsTab(label: 'Tab', selected: true, onTap: _noop)],
+          ),
         ),
-      ),
-    );
-    final context = tester.element(find.byType(OudsLineTabs));
-    final theme = OudsTheme.of(context);
-    final borderTokens = theme.borderTokens;
+      );
+      final context = tester.element(find.byType(OudsLineTabs));
+      final theme = OudsTheme.of(context);
+      final borderTokens = theme.borderTokens;
 
-    await tester.sendKeyEvent(LogicalKeyboardKey.tab);
-    await tester.pumpAndSettle();
+      await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+      await tester.pumpAndSettle();
 
-    expect(_focusBorder(borderTokens.widthFocus), findsOneWidget);
-    expect(_focusBorder(borderTokens.widthFocusInset), findsOneWidget);
-    expect(
-      tester.getSize(_focusBorder(borderTokens.widthFocus)).width,
-      greaterThan(tester.getSize(find.text('Tab')).width),
-    );
-    expect(
-      tester.getSize(_focusBorder(borderTokens.widthFocus)).width,
-      greaterThan(tester.getSize(find.byType(OudsTab)).width),
-    );
-  });
+      expect(_focusBorder(borderTokens.widthFocus), findsOneWidget);
+      expect(_focusBorder(borderTokens.widthFocusInset), findsOneWidget);
+      expect(
+        tester.getSize(_focusBorder(borderTokens.widthFocus)).width,
+        greaterThan(tester.getSize(find.text('Tab')).width),
+      );
+      expect(
+        tester.getSize(_focusBorder(borderTokens.widthFocus)).width,
+        greaterThan(tester.getSize(find.byType(OudsTab)).width),
+      );
+    },
+  );
 
   testWidgets('disabled tabs cannot receive keyboard focus', (tester) async {
     await tester.pumpWidget(
       _host(
         const OudsLineTabs(
-          tabs: [
-            OudsTab(label: 'Tab', enabled: false, onTap: _noop),
-          ],
+          tabs: [OudsTab(label: 'Tab', enabled: false, onTap: _noop)],
         ),
       ),
     );
@@ -189,43 +187,42 @@ void main() {
     expect(tapCount, 0);
   });
 
-  testWidgets(
-    'line tabs switch to start-aligned scrolling when labels do not fit',
-    (tester) async {
-      await tester.pumpWidget(
-        _host(
-          MediaQuery(
-            data: const MediaQueryData(textScaler: TextScaler.linear(2)),
-            child: OudsLineTabs(
-              gridMargin: false,
-              divider: false,
-              tabs: const [
-                OudsTab(label: 'First long tabs label'),
-                OudsTab(label: 'Second long tabs label'),
-                OudsTab(label: 'Third long tabs label'),
-              ],
-            ),
+  testWidgets('line tabs with start-aligned distribution are scrollable', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      _host(
+        MediaQuery(
+          data: const MediaQueryData(textScaler: TextScaler.linear(2)),
+          child: OudsLineTabs(
+            gridMargin: false,
+            divider: false,
+            distribution: Distribution.startAligned,
+            tabs: const [
+              OudsTab(label: 'First long tabs label'),
+              OudsTab(label: 'Second long tabs label'),
+              OudsTab(label: 'Third long tabs label'),
+            ],
           ),
         ),
-      );
+      ),
+    );
 
-      expect(find.byType(SingleChildScrollView), findsOneWidget);
-      for (final label in [
-        'First long tabs label',
-        'Second long tabs label',
-        'Third long tabs label',
-      ]) {
-        final richText = tester.widget<RichText>(
-          find.byWidgetPredicate(
-            (widget) =>
-                widget is RichText && widget.text.toPlainText() == label,
-          ),
-        );
-        expect(richText.maxLines, 1);
-        expect(richText.softWrap, isFalse);
-      }
-    },
-  );
+    expect(find.byType(SingleChildScrollView), findsOneWidget);
+    for (final label in [
+      'First long tabs label',
+      'Second long tabs label',
+      'Third long tabs label',
+    ]) {
+      final richText = tester.widget<RichText>(
+        find.byWidgetPredicate(
+          (widget) => widget is RichText && widget.text.toPlainText() == label,
+        ),
+      );
+      expect(richText.maxLines, 1);
+      expect(richText.softWrap, isFalse);
+    }
+  });
 
   testWidgets('line tabs remain justified when scaled labels fit', (
     tester,
@@ -245,6 +242,48 @@ void main() {
 
     expect(find.byType(SingleChildScrollView), findsNothing);
     expect(find.byType(Expanded), findsNWidgets(2));
+  });
+
+  testWidgets(
+    'line tabs with justified distribution are not scrollable and fill width',
+    (tester) async {
+      await tester.pumpWidget(
+        _host(
+          OudsLineTabs(
+            gridMargin: false,
+            divider: false,
+            distribution: Distribution.justified,
+            tabs: const [
+              OudsTab(label: 'Home'),
+              OudsTab(label: 'News'),
+            ],
+          ),
+        ),
+      );
+
+      expect(find.byType(SingleChildScrollView), findsNothing);
+      expect(find.byType(Expanded), findsNWidgets(2));
+    },
+  );
+
+  testWidgets('line tabs with startAligned distribution are scrollable', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      _host(
+        OudsLineTabs(
+          gridMargin: false,
+          divider: false,
+          distribution: Distribution.startAligned,
+          tabs: const [
+            OudsTab(label: 'Home'),
+            OudsTab(label: 'News'),
+          ],
+        ),
+      ),
+    );
+
+    expect(find.byType(SingleChildScrollView), findsOneWidget);
   });
 }
 
